@@ -8,6 +8,8 @@
 // charged, and scripts/v2-spider-measure.mjs uses that as the billed cost of those calls.
 //
 //   node --experimental-strip-types scripts/v2-spider-reconcile.mjs [--drift-window <fromISO> <toISO>]
+//   ... --tracks scrape --out results/measure-v2-spider-scrape/reconciliation.json     the later scrape run
+// --drift-window may be given more than once, for each stretch of fetches that went through the proxy.
 //
 // Needs SPIDER_API_KEY. It calls only api.spider.cloud. The log holds every call on the account, so only the rows
 // matched to these runs are written out.
@@ -16,10 +18,12 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pricing } from '../src/adapters/pricing.ts';
 
-const out = 'results/measure-v2-spider/reconciliation.json';
+const option = name => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : null; };
+const out = option('out') ?? 'results/measure-v2-spider/reconciliation.json';
+const wantedTracks = (option('tracks') ?? 'search,map,crawl').split(',');
 const USD_PER_CREDIT = pricing.spider.credit;
-const ENDPOINT = { search: '/search', map: '/links', crawl: '/crawl' };
-const runs = ['search', 'map', 'crawl'].flatMap(track => ['smoke', 'core'].map(kind => ({ track, kind, runId: `wb-v2-${kind}-${track}-spider-v1` })));
+const ENDPOINT = { search: '/search', map: '/links', crawl: '/crawl', scrape: '/scrape' };
+const runs = wantedTracks.flatMap(track => ['smoke', 'core'].map(kind => ({ track, kind, runId: `wb-v2-${kind}-${track}-spider-v1` })));
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const readLines = async path => (await readFile(path, 'utf8')).split('\n').filter(Boolean).map(line => JSON.parse(line));
 const key = process.env.SPIDER_API_KEY;
@@ -53,7 +57,7 @@ for (let page = 0; page < 60; page++) {
 }
 logRows.sort((a, b) => a.time.localeCompare(b.time));
 const seen = new Set();
-const mine = logRows.filter(r => { const id = `${r.time}|${r.api_endpoint}|${r.url}`; if (seen.has(id)) return false; seen.add(id); return Object.values(ENDPOINT).includes(r.api_endpoint); });
+const mine = logRows.filter(r => { const id = `${r.time}|${r.api_endpoint}|${r.url}|${r.credits_used}`; if (seen.has(id)) return false; seen.add(id); return Object.values(ENDPOINT).includes(r.api_endpoint); });
 
 const report = { checkedAt: new Date().toISOString(), source: 'GET https://api.spider.cloud/data/crawl_logs (the account\'s request log) and GET /data/credits (the wallet), read with the run\'s own key', usdPerCredit: USD_PER_CREDIT, runs: [], unreported: [] };
 const used = new Set();
@@ -66,7 +70,7 @@ for (const run of ledger) {
   let reservedUsd = 0;
   let unreportedCalls = 0;
   for (const call of run.calls) {
-    const wanted = norm(run.track === 'search' ? call.request.query : call.request.site);
+    const wanted = norm(run.track === 'search' ? call.request.query : run.track === 'scrape' ? call.request.url : call.request.site);
     const row = window.find(r => !used.has(r) && norm(r.url) === wanted);
     const reported = call.billing?.basis === 'reported';
     if (reported) reportedUsd += call.billing.usd; else { unreportedCalls++; reservedUsd += call.billing?.usd ?? 0; }
@@ -91,14 +95,13 @@ const logUsd = sum(r => r.requestLog.usd);
 const reportedUsd = sum(r => r.ledger.reportedUsd);
 const unreportedUsd = round(report.unreported.reduce((s, u) => s + u.usd, 0));
 const walletUsd = sum(r => r.wallet.usd);
-const driftAt = process.argv.indexOf('--drift-window');
+const windows = process.argv.flatMap((a, i) => (a === '--drift-window' ? [[process.argv[i + 1], process.argv[i + 2]]] : []));
 let drift = null;
-if (driftAt > 0) {
-  const [from, to] = [process.argv[driftAt + 1], process.argv[driftAt + 2]];
-  const rows = logRows.filter(r => r.api_endpoint === 'proxy' && r.time >= from && r.time <= to);
+if (windows.length) {
+  const rows = logRows.filter(r => r.api_endpoint === 'proxy' && windows.some(([from, to]) => r.time >= from && r.time <= to));
   const seenProxy = new Set();
   const unique = rows.filter(r => { const id = `${r.time}|${r.url}`; if (seenProxy.has(id)) return false; seenProxy.add(id); return true; });
-  drift = { what: 'key drift check, fetched through the forward proxy on the same account', from, to, proxyRowsInWindow: unique.length, upperBoundUsd: round(unique.reduce((s, r) => s + Number(r.credits_used), 0) * USD_PER_CREDIT), note: 'Another Web Data Bench run used the proxy on this account in the same window, so this is an upper bound.' };
+  drift = { what: 'key drift check and reference page copies, fetched through the forward proxy on the same account', windows: windows.map(([from, to]) => ({ from, to })), proxyRowsInWindow: unique.length, upperBoundUsd: round(unique.reduce((s, r) => s + Number(r.credits_used), 0) * USD_PER_CREDIT), note: 'Other Web Data Bench runs may have used the proxy on this account in the same windows, so this is an upper bound.' };
 }
 report.totals = { providerCalls: calls, matchedToRequestLog: matched, requestLogUsd: logUsd, reportedInResponsesUsd: reportedUsd, chargedForCallsWithNoReportedCostUsd: unreportedUsd, walletDifferenceUsd: walletUsd, driftCheck: drift };
 report.match = {
@@ -106,6 +109,6 @@ report.match = {
   spendUsd: `${logUsd} in the request log = ${round(logUsd - unreportedUsd)} for calls whose response reported a cost (the responses reported ${reportedUsd}) + ${unreportedUsd} for calls whose response reported none`,
   wallet: `The balance fell by ${walletUsd} across the runs. Another Web Data Bench run drew on the same account while these ran, so the balance is an upper bound and the request log is the record.`,
 };
-report.summary = `Spider's request log holds a row for ${matched} of the ${calls} calls these runs made, and charged ${logUsd.toFixed(4)} USD for them. The responses themselves reported ${reportedUsd.toFixed(4)} USD; search responses report no cost, and the log shows ${unreportedUsd.toFixed(4)} USD for those calls. The account balance fell by ${walletUsd.toFixed(4)} USD between the first and last reading of each run. Another Web Data Bench run drew on the same account at the same time, so the balance is an upper bound.${drift ? ` The key drift check went through the forward proxy on the same account and cost at most ${drift.upperBoundUsd.toFixed(4)} USD.` : ''} reconciliation.json has each run.`;
+report.summary = `Spider's request log holds a row for ${matched} of the ${calls} calls these runs made, and charged ${logUsd.toFixed(4)} USD for them. The responses themselves reported ${reportedUsd.toFixed(4)} USD${report.unreported.length ? `; ${report.unreported.length} calls reported no cost, and the log shows ${unreportedUsd.toFixed(4)} USD for those` : ''}. The account balance fell by ${walletUsd.toFixed(4)} USD between the first and last reading of each run. Other Web Data Bench runs draw on the same account, so the balance is an upper bound.${drift ? ` The key drift check and the reference page copies went through the forward proxy on the same account and cost at most ${drift.upperBoundUsd.toFixed(4)} USD.` : ''} reconciliation.json has each run.`;
 await writeFile(out, `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify({ calls, matched, logUsd, reportedUsd, unreportedUsd, walletUsd, drift }));

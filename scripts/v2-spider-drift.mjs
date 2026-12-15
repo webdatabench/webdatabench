@@ -5,6 +5,9 @@
 // It never changes a score or a key; the frozen-rule numbers stay the headline. It follows scripts/v2-string-drift.mjs.
 // Run from an empty directory, since recipe resolution caches under ./tasks/cache:
 //   cd "$(mktemp -d)" && node --experimental-strip-types <worktree>/scripts/v2-spider-drift.mjs <worktree> --refresh
+// For the later scrape run, which sits beside Spider's posted row, name the build, the run, the row's id in rows.jsonl
+// and the posted row. Every task the two rows disagree on is then checked too, pass or miss:
+//   ... --refresh --build measure-v2-spider-scrape --runs scrape=wb-v2-core-scrape-spider-v1 --row spider-20261215 --against spider
 //
 // Every fetch here goes to a key's own source. To send them through a forward proxy set HTTPS_PROXY and
 // NODE_USE_ENV_PROXY=1; WDB_REQUIRE_PROXY=1 refuses to run without one.
@@ -28,9 +31,17 @@ globalThis.fetch = (input, init = {}) => send(input, { ...init, headers: { ...in
 const results = join(worktree, 'results');
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const readLines = async path => (await readFile(path, 'utf8')).split('\n').filter(Boolean).map(line => JSON.parse(line));
-const runs = { search: 'wb-v2-core-search-spider-v1', map: 'wb-v2-core-map-spider-v1', crawl: 'wb-v2-core-crawl-spider-v1' };
+const option = name => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : null; };
+const build = option('build') ?? 'measure-v2-spider';
+const rowId = option('row') ?? 'spider';
+const against = option('against');
+const runs = option('runs') ? Object.fromEntries(option('runs').split(',').map(pair => pair.split('='))) : { search: 'wb-v2-core-search-spider-v1', map: 'wb-v2-core-map-spider-v1', crawl: 'wb-v2-core-crawl-spider-v1' };
 const recipes = (await readJson(join(results, 'campaign-v2', 'banks', 'provenance.json'))).recipes;
-const rows = (await readLines(join(results, 'measure-v2-spider', 'rows.jsonl'))).filter(r => r.provider === 'spider' && r.track in runs);
+const allRows = await readLines(join(results, build, 'rows.jsonl'));
+const rows = allRows.filter(r => r.provider === rowId && r.track in runs);
+// With --against, a task the earlier row and this one disagree on is checked even where this one passed.
+const earlier = new Map(against ? allRows.filter(r => r.provider === against && r.core && r.track in runs).map(r => [`${r.track} ${r.taskId}`, r.agent?.success ?? null]) : []);
+const disagrees = r => earlier.has(`${r.track} ${r.taskId}`) && earlier.get(`${r.track} ${r.taskId}`) !== (r.agent?.success ?? null);
 
 /**
  * The release recipe refuses a release older than 14 days, a rule for picking fresh tasks. Asked weeks later it would
@@ -46,7 +57,7 @@ const report = { at: new Date().toISOString(), keysFrozen: '2026-10-19', checked
 for (const [track, runId] of Object.entries(runs)) {
   const frozen = new Map((await readJson(join(results, 'campaign-v2', `test-${track}.json`))).map(t => [t.id, t]));
   const events = (await readLines(join(results, runId, 'calls.jsonl'))).filter(e => e.kind === 'provider' && e.mode === 'agent');
-  for (const row of rows.filter(r => r.track === track && (r.retrieval === false || (r.core && r.agent && !r.agent.success)))) {
+  for (const row of rows.filter(r => r.track === track && (r.retrieval === false || (r.core && r.agent && !r.agent.success) || disagrees(r)))) {
     const task = frozen.get(row.taskId);
     const recipe = recipes[row.taskId];
     const entry = { taskId: row.taskId, track, core: row.core, agentPass: row.agent?.success ?? null, retrievalPass: row.retrieval };
@@ -78,5 +89,5 @@ for (const [track, runId] of Object.entries(runs)) {
     process.stderr.write(`${entry.drifted ? 'DRIFT' : entry.error ? 'ERROR' : 'same '} ${row.taskId}\n`);
   }
 }
-await writeFile(join(results, 'measure-v2-spider', 'drift.json'), `${JSON.stringify(report, null, 2)}\n`);
+await writeFile(join(results, build, 'drift.json'), `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify({ checked: report.checked, drifted: report.drifted, errors: report.errors }));
