@@ -71,7 +71,9 @@ export async function startAuthRelay(upstream: { readonly server: string; readon
       tunnel.off("data", onData);
       const status = /^HTTP\/1\.[01] (\d{3})/.exec(buffered.subarray(0, end).toString("latin1"))?.[1] ?? "502";
       if (status !== "200") {
-        client.end(`HTTP/1.1 ${status === "407" || status === "401" ? "407 Proxy Authentication Required" : "502 Bad Gateway"}\r\n\r\n`);
+        // Any refusal reaches the browser as a failed tunnel (the render's own retry handles a transient one); a bare
+        // 407 without a challenge header would read to Chromium as an unsupported authentication scheme.
+        client.end(`HTTP/1.1 502 Bad Gateway\r\nX-Upstream-Status: ${status}\r\n\r\n`);
         tunnel.destroy();
         return;
       }

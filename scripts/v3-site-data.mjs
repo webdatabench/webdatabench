@@ -459,6 +459,10 @@ for (const a of addonArgs) {
     fidelity: aManifest.fidelity ?? null,
     eligibleTasks: aSummary.eligible.tasks,
     notes: aSummary.fairness?.settingsNotes ?? [],
+    // The same shape as `rerun` (site/src/lib/v3.ts rerunSchema): the default-lane entry and scores, without tier or gap.
+    entry: (aSummary.fairness?.entries ?? []).find((e) => e.provider === a.provider && e.lane === 'default') ?? fail(`add-on ${a.dir} has no default-lane entry`),
+    raw: lanes.find((l) => l.lane === 'default')?.raw ?? fail(`add-on ${a.dir} has no default-lane raw row`),
+    agent: lanes.find((l) => l.lane === 'default')?.agent ?? fail(`add-on ${a.dir} has no default-lane agent row`),
     entries: (aSummary.fairness?.entries ?? []).filter((e) => e.provider === a.provider),
     lanes,
     headline: aSummary.headline.find((h) => h.provider === a.provider),

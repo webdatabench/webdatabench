@@ -51,7 +51,7 @@ test("the relay adds proxy credentials to every CONNECT, so a proxy that answers
     assert.match(ok, /echo:ping/);
     assert.equal(seen.length, 1);
     const wrong = await startAuthRelay({ server: `http://127.0.0.1:${upPort}`, username: "user-1", password: "bad" });
-    assert.match(await tunnel(wrong.server), /^HTTP\/1\.1 407/, "a refused CONNECT reaches the browser as 407, never as a tunnel");
+    assert.match(await tunnel(wrong.server), /^HTTP\/1\.1 502 Bad Gateway\r\nX-Upstream-Status: 401/, "a refused CONNECT reaches the browser as a failed tunnel, never as a tunnel");
     await wrong.close();
   } finally {
     await relay.close();
