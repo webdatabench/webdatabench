@@ -50,7 +50,7 @@ async function freezeRendered(c: RenderedCandidate, get: Get, log: FreezeLog[]):
   const scripts = sameOriginScripts(page.text, page.url);
   const bodies = [page.text, ...(await Promise.all(scripts.map(async s => (await get(s)).text)))];
   for (const a of c.accept) if (bodies.some(b => b.includes(a))) throw new Error(`${c.id}: "${a}" is already in the initial HTML or a same-origin script`);
-  const api = await get(c.api.url, { Accept: 'application/json', 'User-Agent': 'web-bench SCB-16 freeze (github.com/opencoredev/scraping-bench)' });
+  const api = await get(c.api.url, { Accept: 'application/json', 'User-Agent': 'webdatabench SCB-16 freeze (github.com/webdatabench/webdatabench)' });
   const raw = at(JSON.parse(api.text), c.api.path);
   const value = c.api.transform === 'date' && typeof raw === 'string' ? raw.slice(0, 10) : raw;
   if (typeof value !== 'string' || !c.accept.includes(value)) throw new Error(`${c.id}: API value ${JSON.stringify(value)} is not an accepted spelling`);
@@ -74,7 +74,7 @@ export async function freezeManifest(args: { readonly providers: readonly Provid
   const tasks: ExpansionTask[] = [...liveHardened];
   for (const c of liveRendered) tasks.push(await freezeRendered(c, get, log));
   for (const t of liveApi) {
-    const r = await get(t.url, { Accept: 'application/json', 'User-Agent': 'web-bench SCB-16 freeze (github.com/opencoredev/scraping-bench)' });
+    const r = await get(t.url, { Accept: 'application/json', 'User-Agent': 'webdatabench SCB-16 freeze (github.com/webdatabench/webdatabench)' });
     const integrity = bodyIntegrity(r.text);
     if (r.status !== t.expectStatus || integrity.kind !== 'json') throw new Error(`${t.id}: direct GET ${r.status}, ${integrity.kind}`);
     const failed = t.assertions.map(a => checkJson(a, integrity.value)).filter(c => !c.pass);

@@ -8,7 +8,7 @@ import { parse } from "parse5";
 import { z } from "zod";
 import { normalizeText } from "../src/grade/index.ts";
 
-export const USER_AGENT = "scrapingbench-measure/1.0 (+https://www.scrapingbench.com; leodoesdev@gmail.com)";
+export const USER_AGENT = "webdatabench-measure/1.0 (+https://webdatabench.org)";
 const SKIP = new Set(["script", "style", "noscript", "template", "nav", "header", "footer", "aside", "svg"]);
 const BLOCK = new Set(["p", "div", "section", "article", "main", "li", "ul", "ol", "table", "tr", "td", "th", "pre", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "br", "figcaption"]);
 

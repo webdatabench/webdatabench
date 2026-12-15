@@ -19,7 +19,8 @@
     "measure:efficiency": "node --experimental-strip-types measure/efficiency-cli.ts",
     "v21": "node --experimental-strip-types src/expansion/cli.ts",
     "v21:live": "node --experimental-strip-types src/expansion/live-cli.ts",
-    "v3": "node --experimental-strip-types src/v3/cli.ts"
+    "v3": "node --experimental-strip-types src/v3/cli.ts",
+    "leak-scan": "node scripts/leak-scan.mjs"
   },
   "engines": {
     "node": ">=24"

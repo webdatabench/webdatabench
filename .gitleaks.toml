@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Task answer-key hashes and test fixtures are not secrets"
+regexTarget = "line"
+regexes = [
+  '''"keySha256"\s*:\s*"[0-9a-f]{64}"''',
+  '''keySha256:\s*'[0-9a-f]{64}'''',
+  '''"[\w./-]+\.(ts|mjs|json)"\s*:\s*"[0-9a-f]{64}"''',
+  '''popularity=1\.0''',
+]
+paths = [
+  '''(^|/)[^/]+\.test\.ts$''',
+  '''^results/campaign-v3/screen\.log$''',
+]
