@@ -113,14 +113,17 @@ const isMeasured = (file: unknown): boolean => typeof file === "object" && file 
  * rows. The build must be the posted one with those providers added and nothing else moved, so every other row in the
  * file has to be the row the site already shows: same tasks, same score, same tier.
  */
-function measuredRows(id: string, file: unknown, added: readonly string[], where: string): AddonTrack {
+function measuredRows(id: string, file: unknown, added: readonly string[], where: string, rowIds: Readonly<Record<string, string>> = {}): AddonTrack {
   const t = measuredTrackSchema.parse(file);
+  // A provider that already has a posted row keeps it in the file under its own id. Its later row has another id.
+  const idIn = (provider: string): string => rowIds[provider] ?? provider;
+  const providerOf = (row: string): string => added.find((p) => idIn(p) === row) ?? row;
   if (t.track !== id) throw new Error(`${where} holds the ${t.track} track, not ${id}.`);
   const posted = results.tracks.find((x) => x.id === id);
   if (!posted) throw new Error(`${where}: the v2 campaign has no ${id} track.`);
   if (posted.tasks !== t.coreTasks) throw new Error(`${where} scores ${t.coreTasks} tasks and the posted ${id} track has ${posted.tasks}, so it is not the same frozen set.`);
   for (const p of posted.providers) {
-    if (!p.agent || added.includes(p.id)) continue;
+    if (!p.agent || (added.includes(p.id) && idIn(p.id) === p.id)) continue;
     const now = t.providers.find((x) => x.provider === p.id);
     if (!now || now.agent.successes !== p.agent.successes || now.agent.tasks !== p.agent.tasks) throw new Error(`${where}: ${p.id}'s ${id} score differs from the posted one. A later run must leave every other row as it was.`);
     const tier = posted.detected.some((d) => d.provider === p.label) ? "below" : "top";
@@ -128,28 +131,28 @@ function measuredRows(id: string, file: unknown, added: readonly string[], where
   }
   // The posted gaps are measured against the posted leader. If an added provider now leads, they no longer hold.
   const leader = t.providers.find((p) => !t.gaps.some((g) => g.provider === p.provider))?.provider;
-  if (leader && added.includes(leader) && posted.detected.length) throw new Error(`${where}: ${leader} now leads ${id}, and the posted gaps are measured against another provider. Rebuild src/data/results.json from this build so the whole track changes together.`);
+  if (leader && added.some((p) => idIn(p) === leader) && posted.detected.length) throw new Error(`${where}: ${leader} now leads ${id}, and the posted gaps are measured against another provider. Rebuild src/data/results.json from this build so the whole track changes together.`);
   const rows = added.map((provider) => {
-    const p = t.providers.find((x) => x.provider === provider);
-    if (!p || p.agent.rate === null) throw new Error(`${where} has no ${id} score for ${provider}.`);
+    const p = t.providers.find((x) => x.provider === idIn(provider));
+    if (!p || p.agent.rate === null) throw new Error(`${where} has no ${id} score for ${idIn(provider)}.`);
     return unmarked({ ...blank, provider, rate: p.agent.rate, successes: p.agent.successes, tasks: p.agent.tasks, ci: pair(p.agent.ci), tier: p.tier, costUsd: p.costPerSuccessUsd, medianMs: p.medianMs, responseRate: p.retrieval.rate });
   });
   const gaps = t.gaps.flatMap((g) => {
     const ci = pair(g.ci);
-    return added.includes(g.provider) && g.resolved && g.difference !== null && ci ? [{ provider: g.provider, reference: g.reference, difference: g.difference, ci }] : [];
+    return added.some((p) => idIn(p) === g.provider) && g.resolved && g.difference !== null && ci ? [{ provider: providerOf(g.provider), reference: providerOf(g.reference), difference: g.difference, ci }] : [];
   });
   return { id, rows, ...(gaps.length ? { gaps } : {}) };
 }
 
 const isProbe = (file: unknown): boolean => typeof file === "object" && file !== null && "probe" in file;
-function reportRows(id: string, file: unknown, added: readonly string[], where: string): AddonTrack {
-  if (isMeasured(file)) return measuredRows(id, file, added, where);
+function reportRows(id: string, file: unknown, added: readonly string[], where: string, rowIds: Readonly<Record<string, string>> = {}): AddonTrack {
+  if (isMeasured(file)) return measuredRows(id, file, added, where, rowIds);
   if (id === "scrape") return { id, rows: [unmarked(laterScrape(typeof file === "object" && file !== null && "lanes" in file ? addonRunSchema.parse(file) : rerunSchema.parse(file)))] };
   if (isProbe(file)) return probeRows(id, probeSchema.parse(file));
   return { id, rows: trackSchema.parse(file).providers.filter((p) => p.status === "ranked").map((p) => unmarked(taskRow(p))) };
 }
 
-const meta = z.object({ addsTo: z.string(), campaign: z.string(), date: z.string(), note: z.string(), providers: addonSchema.shape.providers, tracks: z.record(z.string(), z.string()), sources: z.array(z.string()).default([]), notes: z.record(z.string(), z.array(z.string())).default({}) });
+const meta = z.object({ addsTo: z.string(), campaign: z.string(), date: z.string(), note: z.string(), providers: addonSchema.shape.providers, tracks: z.record(z.string(), z.string()), sources: z.array(z.string()).default([]), notes: z.record(z.string(), z.array(z.string())).default({}), rowIds: z.record(z.string(), z.string()).default({}) });
 /** What a folder of separate-run files may say about itself. Only a provider the site has no name for needs it. */
 const separateMeta = z.strictObject({ providers: addonSchema.shape.providers });
 
@@ -207,12 +210,12 @@ export function readAddons(root: string): [string, Addon][] {
     const source = `site/src/data/addons/${folder}`;
     const about = aboutOf(dir);
     if (typeof about === "object" && about !== null && "tracks" in about) {
-      const { tracks, sources, notes, ...rest } = meta.parse(about);
+      const { tracks, sources, notes, rowIds, ...rest } = meta.parse(about);
       const stray = Object.keys(notes).find((id) => !(id in tracks));
       if (stray) throw new Error(`${source}/addon.json has notes for ${stray}, a track it does not add.`);
       const noted = (t: AddonTrack): AddonTrack => (notes[t.id]?.length ? { ...t, notes: [...(t.notes ?? []), ...(notes[t.id] ?? [])] } : t);
       const added = rest.providers.map((p) => p.id);
-      return [[`addon-${folder}`, addonSchema.parse({ format: 1, ...rest, tracks: Object.entries(tracks).map(([id, file]) => noted(reportRows(id, read(join(dir, file)), added, `${source}/${file}`))), sources: [source, ...sources] })]];
+      return [[`addon-${folder}`, addonSchema.parse({ format: 1, ...rest, tracks: Object.entries(tracks).map(([id, file]) => noted(reportRows(id, read(join(dir, file)), added, `${source}/${file}`, rowIds))), sources: [source, ...sources] })]];
     }
     const named = separateMeta.parse(about).providers;
     const runs = foldersIn(dir);

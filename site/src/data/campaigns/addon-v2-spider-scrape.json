@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "addsTo": "v2",
+ "campaign": "measure-v2-spider-scrape",
+ "date": "2026-12-15",
+ "note": "Web Data Bench ran Spider again on December 15, 2026, on the same 40 frozen tasks with the same harness and grader, against the keys frozen on October 19, 2026. OpenCore's run of October 19, 2026 is kept under it as the earlier run. 8 of the 40 tasks came out differently in the two runs. On 3 of the 5 tasks the later run missed, the answer had changed since the keys were frozen, and on 3 of those its answer matches the new one. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+ "providers": [
+  {
+   "id": "spider",
+   "name": "Spider"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "scrape",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 0.875,
+     "successes": 35,
+     "tasks": 40,
+     "ci": [
+      0.7209302325581395,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.009732112892448574,
+     "medianMs": 6727.279083999991,
+     "p95Ms": null,
+     "responseRate": 1,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "sources": [
+  "site/src/data/addons/v2-spider-scrape",
+  "results/measure-v2-spider-scrape",
+  "results/wb-v2-core-scrape-spider-v1"
+ ]
+}

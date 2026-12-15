@@ -3,8 +3,13 @@
 // v2 scrape row only, because its free wallet could not fund a bounded multi-page or search call in October. These
 // runs came later, on a standard paid account, and never touch selected-runs.json or another provider's budget.
 //
-//   node --experimental-strip-types scripts/v2-spider.mjs <search|map|crawl> smoke|core
-//   node --experimental-strip-types scripts/v2-spider.mjs <search|map|crawl> controls
+//   node --experimental-strip-types scripts/v2-spider.mjs <search|map|crawl|scrape> smoke|core
+//   node --experimental-strip-types scripts/v2-spider.mjs <search|map|crawl|scrape> controls
+//
+// Scrape is a later run of a track Spider already has a posted row on (wb-v2-full-scrape-spider-v1, 2026-10-19). The
+// posted run read the wallet before and after each call to cost it (SPIDER_METER_BALANCE=1), because it was the only
+// user of its account. This run shares its account with other runs, so a wallet reading would charge it for their
+// calls. It leaves the meter off and takes the cost each response reports.
 //
 // "controls" reruns the model-alone control on the same core tasks through the model endpoint in use, so its scores
 // can be compared with the posted wb-v2-controls-<track>-none-v1 before any provider row is published
@@ -18,13 +23,14 @@ import { bearer, Session } from '../src/adapters/http.ts';
 import { root, read, save, config } from './v2-common.mjs';
 if (process.env.WEB_BENCH_ENV_FILE) process.loadEnvFile(process.env.WEB_BENCH_ENV_FILE);
 if (!process.env.ANTHROPIC_AUTH_TOKEN) throw Error('ANTHROPIC_AUTH_TOKEN is required');
-const track = z.enum(['search', 'map', 'crawl']).parse(process.argv[2]);
+const track = z.enum(['search', 'map', 'crawl', 'scrape']).parse(process.argv[2]);
 const kind = z.enum(['smoke', 'core', 'controls']).parse(process.argv[3]);
 const modelBaseUrl = process.env.WDB_MODEL_BASE_URL ?? 'http://127.0.0.1:8317';
 // Reservations per call, set before any call was made. A reported cost replaces the reservation; where Spider reports
 // none, the reservation stays as the recorded cost. Search: the frozen Spider scrape bound. Map: the bound String's
 // 1,000-URL sitemap call used, which fits the task limit with room for a second call. Crawl: Firecrawl's crawl bound.
-const bounds = { search: { maxCallUsd: 0.02, apiMaxUsd: 3 }, map: { maxCallUsd: 0.12, apiMaxUsd: 4 }, crawl: { maxCallUsd: 0.15, apiMaxUsd: 3 } }[track];
+// Scrape: the bound frozen for Spider's posted scrape run (results/campaign-v2/config.json).
+const bounds = { scrape: { maxCallUsd: config.bounds.scrape.spider, apiMaxUsd: 3 }, search: { maxCallUsd: 0.02, apiMaxUsd: 3 }, map: { maxCallUsd: 0.12, apiMaxUsd: 4 }, crawl: { maxCallUsd: 0.15, apiMaxUsd: 3 } }[track];
 const core = z.array(taskSchema).parse(await read(`${root}/core-${track}.json`));
 const tasks = kind === 'smoke' ? core.slice(0, 1) : core;
 const rev = process.env.WEB_BENCH_REV ?? 'v1';
@@ -50,6 +56,7 @@ const note = async entry => { wallet.push({ at: new Date().toISOString(), ...ent
 const backend = await modelBackend();
 if (kind !== 'controls') await note({ phase: 'before', modelBackend: backend, credits: await credits() });
 process.env.SPIDER_AUTH_MODE = 'key';
+delete process.env.SPIDER_METER_BALANCE;
 process.env.WEB_BENCH_SMOKE = '1';
 console.log(JSON.stringify({ runId, provider, track, tasks: tasks.length, modelBackend: backend, ...providerConfig[provider] }));
 try {

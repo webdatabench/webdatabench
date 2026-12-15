@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { addonSchema, campaignSchema, siteSchema, type Addon, type Campaign, type CampaignTrack, type Row, type SeparateRun, type Upcoming } from "@/lib/campaign-schema";
+import { addonSchema, campaignSchema, siteSchema, type Addon, type Campaign, type CampaignTrack, type EarlierRun, type Row, type SeparateRun, type Upcoming } from "@/lib/campaign-schema";
 import { day, listText, pct, seconds } from "@/lib/format";
 import { trackInfo, TRACK_IDS } from "@/lib/tracks";
 
@@ -29,7 +29,8 @@ export const separateByProvider = (track: CampaignTrack): { newest: SeparateRow;
 /**
  * Puts an add-on's rows into its campaign and drops those providers from "not run". A row that says it is from a
  * separate run stays marked as one, and leaves the provider's ranked row and its other separate runs alone. Every other
- * row is marked as a later run and takes the place of the provider's earlier row.
+ * row is marked as a later run and takes the place of the provider's earlier row. When the provider already had a
+ * ranked row, that row is not lost: it goes under the new one as `earlier`, with its own date, and the newest run ranks.
  */
 export function withAddon(campaign: Campaign, addon: Addon): Campaign {
   const laterRun = { campaign: addon.campaign, date: addon.date, note: addon.note };
@@ -46,7 +47,17 @@ export function withAddon(campaign: Campaign, addon: Addon): Campaign {
     tracks: campaign.tracks.map((track) => {
       const { rows = [], notes = [], gaps = [] } = addon.tracks.find((t) => t.id === track.id) ?? {};
       if (!rows.length) return track;
-      const added = rows.map((r) => ({ ...r, laterRun: r.separateRun ? null : laterRun }));
+      const before = (provider: string): EarlierRun[] =>
+        track.rows.flatMap((old) => {
+          if (old.provider !== provider || old.separateRun) return [];
+          const { earlier = [], ...row } = old;
+          return [{ ...row, date: old.laterRun?.date ?? track.date, campaign: old.laterRun?.campaign ?? track.campaign }, ...earlier];
+        });
+      const added = rows.map((r): Row => {
+        if (r.separateRun) return { ...r, laterRun: null };
+        const earlier = before(r.provider);
+        return { ...r, laterRun, ...(earlier.length ? { earlier } : {}) };
+      });
       const replaced = (provider: string, run: string | null): boolean => rows.some((r) => r.provider === provider && (r.separateRun?.campaign ?? null) === run);
       const all = { ...track, rows: [...track.rows.filter((r) => !replaced(r.provider, r.separateRun?.campaign ?? null)), ...added] };
       return {
@@ -230,6 +241,10 @@ export function separateText(rows: readonly Separate[]): { shared: string; own: 
     own: parts.every((p) => p.same) ? [] : newest.map(({ track, row }) => ({ track, text: parts.filter((p) => !p.same).map((p) => sentence(row.separateRun[p.key])).join(" ") })),
   };
 }
+
+/** One line for each earlier run of a ranked provider: when it ran and what it scored. The chart draws them smaller. */
+export const earlierNotes = (track: CampaignTrack): string[] =>
+  ranked(track).flatMap((r) => (r.earlier ?? []).map((e) => `${providerName(r.provider)}'s earlier run, on ${day(e.date)}, campaign ${e.campaign}: ${scoreText(track, { ...e, earlier: undefined })}${e.successes !== null && Number.isInteger(e.successes) ? `, ${e.successes} of ${e.tasks}` : ""}. The row above it is the newest run on the same tasks.`));
 
 const rightOf = (r: Row): string => `${r.successes ?? Math.round(r.rate * r.tasks)} of ${r.tasks}`;
 
