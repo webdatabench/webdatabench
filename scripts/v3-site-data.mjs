@@ -552,7 +552,7 @@ const out = {
   providers: [...run, ...addons.map((a) => ({ id: a.provider, name: nameOf(a.provider), status: 'run-later', settings: a.settings })), ...notRanked, ...notRun],
   summary,
   rerun,
-  addons,
+  ...(addons.length ? { addons } : {}),
   recommended,
 };
 await writeFile(OUT, `${JSON.stringify(out, null, 2)}\n`);
