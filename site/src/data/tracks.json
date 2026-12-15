@@ -1,0 +1,166 @@
+[
+ {
+  "id": "scrape",
+  "name": "Scrape",
+  "kind": "agent",
+  "does": "Read one page and return facts from it.",
+  "grading": "Every field must match the key. Text ignores case, punctuation and spacing.",
+  "sample": {
+   "taskId": "github/chartjs/Chart.js",
+   "question": "Read the Chart.js repository page. Return its latest release, license and main language.",
+   "instruction": "Read this GitHub repository page and return one JSON object with exactly these fields. \"release\" (a JSON string, exactly as written): the tag name of the repository's latest release (the tag itself, not the release title); \"license\" (a JSON string, exactly as written): the repository's license, as its SPDX license identifier without the word \"license\"; \"language\" (a JSON string): the repository's primary programming language. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+   "input": "https://github.com/chartjs/Chart.js",
+   "key": [
+    {
+     "name": "release",
+     "value": "v4.6.1"
+    },
+    {
+     "name": "license",
+     "value": "MIT"
+    },
+    {
+     "name": "language",
+     "value": "JavaScript"
+    }
+   ],
+   "keyText": "v4.6.1, MIT, JavaScript",
+   "keySource": "GitHub's API",
+   "set": "v3 set",
+   "file": "results/campaign-v3/20261125/core-tasks-repair1.json"
+  }
+ },
+ {
+  "id": "search",
+  "name": "Search",
+  "kind": "agent",
+  "does": "Find the right page from a question and return facts from it.",
+  "grading": "Every field must match the key. Dates compare by day.",
+  "sample": {
+   "taskId": "search-fresh-neovim-neovim",
+   "question": "Find Neovim's latest stable release. Return the tag and the day it was published.",
+   "instruction": "Find the latest stable GitHub release of neovim/neovim. Return JSON fields \"tag\" (exact release tag, including any v prefix) and \"publishedDate\" (UTC YYYY-MM-DD). Exclude prereleases.",
+   "input": "neovim/neovim latest stable GitHub release tag publication date",
+   "key": [
+    {
+     "name": "tag",
+     "value": "v0.12.6"
+    },
+    {
+     "name": "publishedDate",
+     "value": "2026-10-09"
+    }
+   ],
+   "keyText": "v0.12.6, 2026-10-09",
+   "keySource": "GitHub's API",
+   "set": "v2 set",
+   "file": "results/wb-v2-corrected/tasks/search.json"
+  }
+ },
+ {
+  "id": "documents",
+  "name": "Documents",
+  "kind": "agent",
+  "does": "Read a published document, PDFs included, and return facts from it.",
+  "grading": "Every field must match the key.",
+  "sample": null
+ },
+ {
+  "id": "map",
+  "name": "Map",
+  "kind": "agent",
+  "does": "List every URL in one section of a site.",
+  "grading": "The list needs at least 90% precision and 90% recall against the key.",
+  "sample": {
+   "taskId": "map-docs-marimo-io-guides-configuration",
+   "question": "List every documentation page under marimo's configuration guide.",
+   "instruction": "Discover every canonical HTML documentation URL at or below this scope, including the scope root. Return JSON with \"urls\" as an array of absolute URLs. Exclude assets, query strings, fragments, translations outside the scope, and external links.",
+   "input": "https://docs.marimo.io/guides/configuration/",
+   "key": [
+    {
+     "name": "urls",
+     "value": "https://docs.marimo.io/guides/configuration/\nhttps://docs.marimo.io/guides/configuration/html_head/\nhttps://docs.marimo.io/guides/configuration/internationalization/\nhttps://docs.marimo.io/guides/configuration/llm_providers/\nhttps://docs.marimo.io/guides/configuration/runtime_configuration/\nhttps://docs.marimo.io/guides/configuration/snippets/\nhttps://docs.marimo.io/guides/configuration/theming/"
+    }
+   ],
+   "keyText": "7 URLs",
+   "keySource": "The site's sitemap, checked by a crawl",
+   "set": "v2 set",
+   "file": "results/wb-v2-corrected/tasks/map.json"
+  }
+ },
+ {
+  "id": "crawl",
+  "name": "Crawl",
+  "kind": "agent",
+  "does": "Return every page in one section of a site, each with its title.",
+  "grading": "Every URL and every title in the key must be there.",
+  "sample": {
+   "taskId": "crawl-docs-deno-com-sandbox",
+   "question": "Crawl Deno's sandbox docs. Return each page's URL with its title.",
+   "instruction": "Crawl every HTML documentation page at or below this scope, including the scope root. Return JSON fields \"urls\" (absolute canonical URL array) and \"records\" (array of strings formatted exactly \"URL | HTML document title\"). Use the <title> text with HTML entities decoded and whitespace collapsed. Exclude assets, query strings, fragments and external links.",
+   "input": "https://docs.deno.com/sandbox/",
+   "key": [
+    {
+     "name": "urls",
+     "value": "https://docs.deno.com/sandbox/\nhttps://docs.deno.com/sandbox/apps/\nhttps://docs.deno.com/sandbox/cli/\nhttps://docs.deno.com/sandbox/create/\nhttps://docs.deno.com/sandbox/expose_http/\nhttps://docs.deno.com/sandbox/getting_started/\nhttps://docs.deno.com/sandbox/promote/\nhttps://docs.deno.com/sandbox/security/\nhttps://docs.deno.com/sandbox/ssh/\nhttps://docs.deno.com/sandbox/timeouts/\nhttps://docs.deno.com/sandbox/volumes/"
+    },
+    {
+     "name": "records",
+     "value": "https://docs.deno.com/sandbox/ | Deno Sandbox | Deno Docs\nhttps://docs.deno.com/sandbox/apps/ | Programmatic management of Deno Deploy Apps | Deno Docs\nhttps://docs.deno.com/sandbox/cli/ | Management via CLI | Deno Docs\nhttps://docs.deno.com/sandbox/create/ | Create a Deno Sandbox | Deno Docs\nhttps://docs.deno.com/sandbox/expose_http/ | Expose HTTP | Deno Docs\nhttps://docs.deno.com/sandbox/getting_started/ | Getting started | Deno Docs\nhttps://docs.deno.com/sandbox/promote/ | Promote Deno Sandbox to Deploy Apps | Deno Docs\nhttps://docs.deno.com/sandbox/security/ | Security | Deno Docs\nhttps://docs.deno.com/sandbox/ssh/ | SSH | Deno Docs\nhttps://docs.deno.com/sandbox/timeouts/ | Sandbox Timeouts | Deno Docs\nhttps://docs.deno.com/sandbox/volumes/ | Volumes & Snapshots | Deno Docs"
+    }
+   ],
+   "keyText": "11 pages, 11 titles",
+   "keySource": "The site's sitemap, checked by a crawl",
+   "set": "v2 set",
+   "file": "results/wb-v2-corrected/tasks/crawl.json"
+  }
+ },
+ {
+  "id": "speed",
+  "name": "Speed",
+  "kind": "api",
+  "does": "Return a hosted page, timed from request to response.",
+  "grading": "A response counts only when a script finds the page's known content in it.",
+  "sample": null
+ },
+ {
+  "id": "rendering",
+  "name": "JavaScript rendering",
+  "kind": "api",
+  "does": "Return content that appears only after the page's scripts run.",
+  "grading": "A script looks for the rendered value in the response.",
+  "sample": null
+ },
+ {
+  "id": "fidelity",
+  "name": "Output fidelity",
+  "kind": "api",
+  "does": "Keep a page's tables and links and leave out its boilerplate.",
+  "grading": "A script checks what the output kept and what it dropped.",
+  "sample": null
+ },
+ {
+  "id": "freshness",
+  "name": "Freshness",
+  "kind": "api",
+  "does": "Return a page's new version right after it changes.",
+  "grading": "A script checks which version came back, with the cache on and off.",
+  "sample": null
+ },
+ {
+  "id": "extraction",
+  "name": "Extraction",
+  "kind": "api",
+  "does": "Fill a schema from a clean hosted page.",
+  "grading": "Every schema field must match.",
+  "sample": null
+ },
+ {
+  "id": "extraction-hard",
+  "name": "Extraction, hard pages",
+  "kind": "api",
+  "does": "Fill a schema from a page with decoy prices, old specs and units to convert.",
+  "grading": "Every schema field must match.",
+  "sample": null
+ }
+]

@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { indexablePaths } from "@/lib/routes";
-import { boardRows, byName, labelTier, scrapeCharts, v3, V3_PATH, V3_RESULTS_DIR, v3Schema, type V3 } from "@/lib/v3";
+import { boardRows, byName, labelTier, v3, V3_RESULTS_DIR, v3Schema, type V3 } from "@/lib/v3";
 
 /** The default-lane fairness entry for one provider, parsed the way the site parses its own. */
 const fairnessEntryOf = (summary: unknown, provider: string) => {
@@ -144,28 +143,6 @@ test("a billing-stopped provider gets no bar and sorts last, from a synthetic st
   assert.match(last?.def.status.kind === "incomplete" ? last.def.status.reason : "", /ran out of credits/);
 });
 
-test("the home page's v3.1 scrape charts show each provider once, at the board's config, and never a provider v3.1 didn't run", () => {
-  const charts = scrapeCharts(v3);
-  const board = boardRows(v3);
-  const notRun = new Set(v3.summary.notRun.map((n) => n.provider));
-  for (const [name, rows] of Object.entries({ answers: charts.answers, done: charts.done, cost: charts.cost, time: charts.time, errors: charts.errors })) {
-    const providerRows = rows.filter((r) => r.id !== "oracle" && r.id !== "none");
-    assert.equal(new Set(providerRows.map((r) => r.id)).size, providerRows.length, `${name}: one row per provider`);
-    for (const r of providerRows) {
-      const b = board.find((x) => x.id === r.id);
-      assert.ok(b?.best, `${name}: ${r.id} is ranked on the board`);
-      assert.ok(r.extra.endsWith(b.config), `${name}: ${r.id} names its config`);
-      assert.ok(!notRun.has(r.id) && !WITHHELD.includes(r.id), `${name}: ${r.id} ran in v3.1`);
-    }
-  }
-  for (const r of charts.answers) assert.equal(r.value, board.find((x) => x.id === r.id)?.best?.raw.rate);
-  const string = charts.done.find((r) => r.id === "string");
-  assert.equal(string?.value, board.find((x) => x.id === "string")?.best?.agent.mean, "String's agent bar is its recommended lane, like its raw bar");
-  const correctPage = v3.summary.controls.find((c) => c.control === "correct-page")?.onEligible.rate;
-  assert.equal(charts.done.find((r) => r.id === "oracle")?.value, correctPage);
-  assert.deepEqual(charts.notTested, byName(v3.summary.notRun.map((n) => n.provider)));
-});
-
 test("the run's sittings cover every task in the frozen core once", () => {
   assert.equal(v3.run.sessions.reduce((n, x) => n + x.tasks, 0), v3.summary.frozenCore);
 });
@@ -174,10 +151,6 @@ test("every source's tasks add up to the frozen core", () => {
   const sum = v3.design.sources.reduce((n, s) => n + s.coreTasks, 0);
   assert.equal(sum, v3.design.core.tasks);
   for (const s of v3.design.sources) assert.equal(s.labels.static + s.labels.js + s.labels.protected, s.coreTasks);
-});
-
-test("/v3 is indexable only once it shows core results", () => {
-  assert.equal(indexablePaths.includes(V3_PATH), v3.phase === "core");
 });
 
 test("ranked labels' tiers match the report", () => {

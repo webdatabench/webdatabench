@@ -76,23 +76,3 @@ export const publishable = (input: unknown): Results => {
 };
 
 export const results: Results = publishable(raw);
-
-export const formatPct = (rate: number): string => `${Math.round(rate * 100)}%`;
-
-export const formatSeconds = (ms: number): string => `${(ms / 1000).toFixed(ms >= 10_000 ? 0 : 1)} s`;
-
-/** Costs here are fractions of a cent to a few cents, so cents read better than dollars. */
-export const formatCents = (usd: number): string => {
-  if (usd === 0) return "free";
-  const cents = usd * 100;
-  return `${cents >= 10 ? cents.toFixed(1) : cents.toFixed(2)}¢`;
-};
-
-/** Which published run a results file is: v2 on the home page, v1 on /v1. Keyed on runId so a page can never label one run as the other. */
-export type Edition = { kind: "v2" } | { kind: "v1" };
-
-export const editionOf = (r: Results): Edition => {
-  if (r.campaignVersion === 1) return { kind: "v1" };
-  if (r.runId === "wb-v2") return { kind: "v2" };
-  throw new Error(`Unknown v2 run ${r.runId}: add it to editionOf before publishing.`);
-};

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "brightdata",
+  "kind": null,
+  "adapter": "src/adapters/brightdata.ts",
+  "settings": "providers/brightdata.config.md"
+ },
+ {
+  "id": "browserbase",
+  "kind": "Browser infrastructure",
+  "adapter": "src/adapters/browserbase.ts",
+  "settings": "providers/browserbase.config.md"
+ },
+ {
+  "id": "contextdev",
+  "kind": "Content API",
+  "adapter": "src/adapters/contextdev.ts",
+  "settings": "providers/contextdev.config.md"
+ },
+ {
+  "id": "exa",
+  "kind": null,
+  "adapter": "src/adapters/exa.ts",
+  "settings": "providers/exa.config.md"
+ },
+ {
+  "id": "firecrawl",
+  "kind": "Content API",
+  "adapter": "src/adapters/firecrawl.ts",
+  "settings": "providers/firecrawl.config.md"
+ },
+ {
+  "id": "jina",
+  "kind": "Content API",
+  "adapter": "src/adapters/jina.ts",
+  "settings": "providers/jina.config.md"
+ },
+ {
+  "id": "linkup",
+  "kind": "Content API",
+  "adapter": "src/adapters/linkup.ts",
+  "settings": "providers/linkup.config.md"
+ },
+ {
+  "id": "perplexity",
+  "kind": null,
+  "adapter": "src/adapters/perplexity.ts",
+  "settings": "providers/perplexity.config.md"
+ },
+ {
+  "id": "scrapfly",
+  "kind": "Scraping infrastructure",
+  "adapter": "src/adapters/scrapfly.ts",
+  "settings": "providers/scrapfly.config.md"
+ },
+ {
+  "id": "spider",
+  "kind": "Content API",
+  "adapter": "src/adapters/spider.ts",
+  "settings": "providers/spider.config.md"
+ },
+ {
+  "id": "string",
+  "kind": "Scraping infrastructure",
+  "adapter": "src/adapters/string.ts",
+  "settings": null
+ },
+ {
+  "id": "tavily",
+  "kind": null,
+  "adapter": "src/adapters/tavily.ts",
+  "settings": "providers/tavily.config.md"
+ },
+ {
+  "id": "tinyfish",
+  "kind": "Content API",
+  "adapter": "src/adapters/tinyfish.ts",
+  "settings": "providers/tinyfish.config.md"
+ },
+ {
+  "id": "you",
+  "kind": "Search index",
+  "adapter": "src/adapters/you.ts",
+  "settings": null
+ }
+]

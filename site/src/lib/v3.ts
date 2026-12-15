@@ -4,8 +4,8 @@ import raw from "@/data/v3.json";
 /**
  * The v3 scrape campaign, as written by `node scripts/v3-site-data.mjs results/wb-v3-<campaign>-<phase>` from the
  * report of `npm run v3 -- report`. `summary` is summary-v3.json unchanged (measure/v3.ts `summarizeV3`); the rest is
- * the frozen design, settings matrix and run facts the page explains it with. Separate from results.json: v3 tasks
- * never enter the v2 scoreboard.
+ * the frozen design, settings matrix and run facts. scripts/campaigns.mts turns it into data/campaigns/v3.json, which
+ * the pages read.
  */
 
 const PHASES = ["pilot", "core"] as const;
@@ -156,6 +156,9 @@ const rerun = z.object({
   agent: laneScore,
 });
 
+export const rerunSchema = rerun;
+export type V3Rerun = z.infer<typeof rerun>;
+
 const setting = z.object({ sent: z.boolean(), note: z.string() });
 const settingsRow = z.object({
   lane: z.object({ value: z.literal("default"), note: z.string() }),
@@ -239,56 +242,10 @@ export type V3FairnessEntry = z.infer<typeof fairnessEntry>;
 
 export const v3: V3 = v3Schema.parse(raw);
 
-export const V3_PATH = "/v3";
 export const V3_RESULTS_DIR = `results/${v3.runId}`;
 
 const names = new Map(v3.providers.map((p) => [p.id, p.name]));
 export const providerName = (id: string): string => names.get(id) ?? id;
-
-/** Whole percent, or "n/a" when there is nothing to divide by. */
-export const pct = (rate: number | null): string => (rate === null ? "n/a" : `${Math.round(rate * 100)}%`);
-/** An interval in whole percent, or null when the label or score has none. */
-export const ciText = (ci: V3Interval): string | null => (ci[0] === null || ci[1] === null ? null : `${Math.round(ci[0] * 100)}–${Math.round(ci[1] * 100)}%`);
-/** A gap in signed percentage points. */
-export const pointsText = (x: number): string => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(Math.round(x * 100))}`;
-export const gapCiText = (ci: V3Interval): string | null => (ci[0] === null || ci[1] === null ? null : `${pointsText(ci[0])} to ${pointsText(ci[1])} pts`);
-export const dayText = (iso: string): string => new Date(iso).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-export const timeText = (iso: string): string => new Date(iso).toISOString().slice(11, 16);
-
-export const SOURCE_NAMES: Readonly<Record<string, string>> = {
-  shopify: "Shopify stores",
-  mastodon: "Mastodon",
-  appstore: "App Store",
-  steam: "Steam",
-  github: "GitHub",
-  hn: "Hacker News",
-  crates: "crates.io",
-  npm: "npm",
-  bluesky: "Bluesky",
-  huggingface: "Hugging Face",
-};
-export const sourceName = (id: string): string => SOURCE_NAMES[id] ?? id;
-
-export const LABEL_TEXT: Readonly<Record<V3Label["label"], { readonly name: string; readonly rule: string }>> = {
-  static: { name: "Static", rule: "every field is visible with JavaScript off" },
-  js: { name: "JS-rendered", rule: "a plain request is not challenged, and at least one field appears only after JavaScript runs" },
-  protected: { name: "Bot-protected", rule: "a plain request gets a bot challenge, and a real browser shows every field" },
-};
-
-export const EXCLUSION_TEXT: Readonly<Record<V3Summary["exclusions"]["windows"][number]["category"], string>> = {
-  unstable: "The official API gave different answers during the task's window",
-  "page-lag": "The page and the official API disagreed in the harness's own render",
-  "reference-unavailable": "The harness's own browser couldn't load the page, so nothing could be checked",
-  "oracle-unavailable": "The official API failed before the task started, and again on retry",
-  "window-interrupted": "The task's window never finished, so it was dropped for every provider",
-};
-
-const LABEL_NAMES = new Map<string, string>(Object.entries(LABEL_TEXT).map(([k, v]) => [k, v.name.toLowerCase()]));
-/** A label id from a count map, as lower-case text. */
-export const labelName = (id: string): string => LABEL_NAMES.get(id) ?? id;
-
-/** Field names as the page shows them. */
-export const fieldName = (name: string): string => name.replace(/_/g, " ");
 
 /** Sorted, alphabetical by display name: used wherever a list must not read as a ranking. */
 export const byName = (ids: readonly string[]): string[] => [...ids].sort((a, b) => providerName(a).localeCompare(providerName(b), "en"));
@@ -343,64 +300,3 @@ export function labelTier(label: V3Label, provider: string): "top" | "below" {
   const g = label.gaps.find((x) => x.provider === provider);
   return !g || g.verdict === "unresolved difference" ? "top" : "below";
 }
-
-/** A row the site's dithered bar chart draws (components/bench/charts.tsx BarRow). */
-type ChartRow = { id: string; label: string; sub: string; value: number; text: string; extra: string; detail: string };
-
-export const cents = (usd: number): string => (usd === 0 ? "free" : `${usd * 100 >= 10 ? (usd * 100).toFixed(1) : (usd * 100).toFixed(2)}¢`);
-export const seconds = (ms: number): string => `${(ms / 1000).toFixed(ms >= 10_000 ? 0 : 1)} s`;
-const CONTROL_ROWS = [
-  { control: "correct-page", id: "oracle", label: "Correct page given" },
-  { control: "no-tool", id: "none", label: "Model alone" },
-] as const;
-
-/**
- * The home page's v3.1 scrape charts, in the v2 track layout. Every provider row is the board's lane (its best complete
- * raw lane, boardRows), so each chart reads one config per provider and names it. Controls run in agent mode only.
- */
-export function scrapeCharts(data: V3) {
-  const board = boardRows(data).flatMap((r) => (r.best ? [{ ...r, best: r.best }] : []));
-  const label = (r: BoardRow): string => `${providerName(r.id)}${r.rerun ? "†" : ""}`;
-  const by = <T extends ChartRow>(rows: T[], better: "higher" | "lower"): T[] => rows.sort((a, b) => (better === "higher" ? b.value - a.value : a.value - b.value));
-  const answers = by(
-    board.map((r) => ({ id: r.id, label: label(r), sub: "", value: r.best.raw.rate ?? 0, text: pct(r.best.raw.rate), extra: r.config, detail: `${label(r)}: every answer in the response on ${r.best.raw.successes} of ${r.best.raw.tasks} pages, ${r.config}` })),
-    "higher",
-  );
-  const agentTasks = (e: V3FairnessEntry): number => e.agent.runs[0]?.score.tasks ?? 0;
-  const done = by(
-    [
-      ...board.flatMap((r) =>
-        r.best.agentStatus.kind === "complete" && r.best.agent.mean !== null
-          ? [{ id: r.id, label: label(r), sub: "", value: r.best.agent.mean, text: pct(r.best.agent.mean), extra: r.config, detail: `${label(r)}: the agent got every answer on ${pct(r.best.agent.mean)} of ${agentTasks(r.best)} pages, mean of ${r.best.agent.runs.length} runs (${r.best.agent.runs.map((x) => pct(x.score.rate)).join(", ")}), ${r.config}` }]
-          : [],
-      ),
-      ...CONTROL_ROWS.flatMap((c) => {
-        const s = data.summary.controls.find((x) => x.control === c.control)?.onEligible;
-        return s && s.rate !== null ? [{ id: c.id, label: c.label, sub: "control", value: s.rate, text: pct(s.rate), extra: "", detail: `${c.label}: ${s.successes} of ${s.tasks} pages, the same model with no provider` }] : [];
-      }),
-    ],
-    "higher",
-  );
-  const cost = by(
-    board.flatMap((r) => (r.best.cost.perSolvedAgent === null ? [] : [{ id: r.id, label: label(r), sub: "", value: r.best.cost.perSolvedAgent, text: cents(r.best.cost.perSolvedAgent), extra: r.config, detail: `${label(r)}: ${cents(r.best.cost.perSolvedAgent)} of provider spend per finished task, ${r.config}` }])),
-    "lower",
-  );
-  const time = by(
-    board.flatMap((r) => (r.best.latency.p50Ms === null ? [] : [{ id: r.id, label: label(r), sub: "", value: r.best.latency.p50Ms, text: seconds(r.best.latency.p50Ms), extra: r.config, detail: `${label(r)}: median call ${seconds(r.best.latency.p50Ms)}${r.best.latency.p95Ms === null ? "" : `, p95 ${seconds(r.best.latency.p95Ms)}`}, over ${r.best.latency.calls} calls, ${r.config}` }])),
-    "lower",
-  );
-  const errors = by(
-    board.flatMap((r) => (r.best.errors.rate === null ? [] : [{ id: r.id, label: label(r), sub: "", value: r.best.errors.rate, text: pct(r.best.errors.rate), extra: `${r.best.errors.failed}/${r.best.errors.calls} · ${r.config}`, detail: `${label(r)}: ${r.best.errors.failed} of ${r.best.errors.calls} calls failed, ${r.config}` }])),
-    "lower",
-  );
-  return {
-    answers,
-    done,
-    cost,
-    time,
-    errors,
-    unranked: boardRows(data).filter((r) => !r.best).map((r) => r.id),
-    notTested: byName(data.providers.filter((p) => p.status === "not-run").map((p) => p.id)),
-  };
-}
-

@@ -54,7 +54,7 @@ function generate(edit: Edit, args: readonly string[] = ARGS): { status: number 
     }
     mkdirSync(join(root, dirname(OUT)), { recursive: true });
     edit(root);
-    const r = spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: "utf8", timeout: 60_000 });
+    const r = spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: "utf8", timeout: 60_000, env: { ...process.env, NODE_NO_WARNINGS: "1" } });
     return { status: r.status, stderr: r.stderr, out: existsSync(join(root, OUT)) ? readFileSync(join(root, OUT), "utf8") : null };
   } finally {
     rmSync(root, { recursive: true, force: true });
