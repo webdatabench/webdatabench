@@ -79,7 +79,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -105,7 +106,8 @@
       "settings": "the settings its docs recommend"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "contextdev",
@@ -131,7 +133,8 @@
       "settings": "the settings its docs recommend"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -157,7 +160,8 @@
       "settings": "the settings its docs recommend"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "scrapfly",
@@ -183,7 +187,8 @@
       "settings": "the settings its docs recommend"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "jina",
@@ -209,7 +214,8 @@
       "settings": "the settings its docs recommend"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "spider",
@@ -228,7 +234,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -247,7 +254,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -266,7 +274,8 @@
    "notes": [
     "Fifty of the 60 pages were on one test site and ten on PyPI. With two sites to resample, the intervals look surer than they are.",
     "Spider refused the test site's domain, which its filter flags as unsafe. OpenCore recorded that as a domain block and not as a measure of how it scrapes sites it accepts."
-   ]
+   ],
+   "closed": null
   },
   {
    "id": "search",
@@ -300,7 +309,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -319,7 +329,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -338,7 +349,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "browserbase",
@@ -357,7 +369,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -376,7 +389,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -398,7 +412,8 @@
      ]
     }
    ],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "map",
@@ -432,7 +447,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -451,7 +467,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -465,7 +482,8 @@
    "gaps": [],
    "notes": [
     "The test site was new, so no provider could have indexed it. Map services returned few or no links for it."
-   ]
+   ],
+   "closed": null
   },
   {
    "id": "crawl",
@@ -499,7 +517,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -518,7 +537,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "contextdev",
@@ -537,7 +557,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -551,11 +572,13 @@
    "gaps": [],
    "notes": [
     "Firecrawl's time includes waiting out the request limit on its free plan."
-   ]
+   ],
+   "closed": null
   }
  ],
  "sources": [
   "site/src/data/results-v1.json",
   "results/wb-20261017-final"
- ]
+ ],
+ "addons": []
 }

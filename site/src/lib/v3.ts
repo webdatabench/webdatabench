@@ -159,6 +159,19 @@ const rerun = z.object({
 export const rerunSchema = rerun;
 export type V3Rerun = z.infer<typeof rerun>;
 
+/**
+ * A provider the campaign never scored, run later on the same frozen tasks (scripts/v3-site-data.mjs --addon). It holds
+ * everything a rerun does, plus its recommended lane, how many tasks counted and how the agent's model was reached.
+ */
+export const addonRunSchema = rerun.extend({
+  modelBackend: z.string(),
+  fidelity: z.looseObject({ pass: z.boolean(), modelBackend: z.string() }).nullable(),
+  eligibleTasks: z.number().int(),
+  lanes: z.array(z.object({ lane: z.enum(LANES), raw: laneScore.nullable(), agent: laneScore.nullable() })),
+  recommended: z.object({ request: z.record(z.string(), z.unknown()), why: z.string(), ran: z.boolean() }).nullable(),
+});
+export type V3AddonRun = z.infer<typeof addonRunSchema>;
+
 const setting = z.object({ sent: z.boolean(), note: z.string() });
 const settingsRow = z.object({
   lane: z.object({ value: z.literal("default"), note: z.string() }),
@@ -221,12 +234,14 @@ export const v3Schema = z.object({
   providers: z.array(
     z.discriminatedUnion("status", [
       z.object({ id: z.string(), name: z.string(), status: z.literal("run"), settings: settingsRow }),
+      z.object({ id: z.string(), name: z.string(), status: z.literal("run-later"), settings: settingsRow }),
       z.object({ id: z.string(), name: z.string(), status: z.literal("not-ranked") }),
       z.object({ id: z.string(), name: z.string(), status: z.literal("not-run") }),
     ]),
   ),
   summary: summarySchema,
   rerun: rerun.nullable(),
+  addons: z.array(addonRunSchema).default([]),
   recommended: z.array(z.object({ provider: z.string(), request: z.record(z.string(), z.unknown()), why: z.string(), ran: z.boolean() })),
 }).refine((d) => d.phase === d.summary.phase, { message: "the page's phase and the report summary's phase differ" });
 

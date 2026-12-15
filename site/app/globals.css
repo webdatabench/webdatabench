@@ -498,6 +498,44 @@
     padding: 0 12px 0 0;
   }
 
+  .ranked .apart th,
+  .plain .apart th {
+    color: var(--form);
+    font-weight: inherit;
+    height: auto;
+    padding: 18px 12px 6px 0;
+  }
+
+  /* A run that a newer one follows: the same columns, smaller and quieter. */
+  .ranked .earlier-run > *,
+  .plain .earlier-run > * {
+    color: var(--soft);
+    font-size: 0.82rem;
+    font-weight: 400;
+    height: auto;
+  }
+
+  .ranked .earlier-run .whisker line {
+    stroke: var(--soft);
+    stroke-width: 1;
+  }
+
+  .ranked .earlier-run .missed {
+    margin-top: 0;
+    padding-bottom: 4px;
+  }
+
+  .dated {
+    color: var(--soft);
+    font-weight: 400;
+  }
+
+  .separate-score + .separate-score {
+    display: block;
+    font-size: 0.82rem;
+    margin-top: 6px;
+  }
+
   .ranked tbody th {
     white-space: nowrap;
     width: 1%;
@@ -560,6 +598,13 @@
     margin-left: auto;
   }
 
+  /* Under a provider's name in a chart: pages it got wrong on a track ranked by time. */
+  .ranked .missed {
+    font-weight: 400;
+    margin-top: -6px;
+    padding-bottom: 5px;
+  }
+
   .ranked .plot-cell,
   .ranked .plot-head {
     min-width: 104px;
@@ -607,8 +652,13 @@
     stroke-dasharray: 3 2.5;
   }
 
-  .plot .oval-open {
+  .plot .oval-open,
+  .plot .oval-apart {
     fill: var(--paper);
+  }
+
+  .plot .oval-earlier {
+    stroke: var(--soft);
   }
 
   .key {

@@ -16,7 +16,7 @@ const passCount = z.object({ pass: z.number().int(), total: z.number().int() });
 const cacheCount = z.object({ fresh: z.number().int(), stale: z.number().int(), other: z.number().int(), pairs: z.number().int() });
 export const probeSchema = z.object({
   probe: z.enum(["speed", "rendering", "fidelity", "freshness", "extraction-hard", "extraction"]),
-  campaign: z.string().regex(/^\d{8}[a-z]?$/),
+  campaign: z.string().regex(/^\d{8}([a-z]|-[a-z0-9-]+)?$/),
   tasks: z.number().int(),
   eligible: z.number().int(),
   excludedWindows: z.number().int(),
@@ -38,6 +38,8 @@ export const probeSchema = z.object({
     }),
   ),
   leftOut: z.array(z.object({ provider: z.string(), reason: z.string() })),
+  /** Only on a file in data/addons/: this run used rebuilt pages, its own checker and another machine. Each part is a plain sentence. */
+  separateRun: z.object({ date: z.string(), pages: z.string().min(1), checker: z.string().min(1), client: z.string().min(1), changed: z.string().min(1).nullable().default(null) }).optional(),
 });
 
 export type Probe = z.infer<typeof probeSchema>;

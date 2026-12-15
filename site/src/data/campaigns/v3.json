@@ -111,7 +111,8 @@
       "settings": "mainContentOnly"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -137,7 +138,8 @@
       "settings": "executeJS, waitUntil: networkidle"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -156,7 +158,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -175,7 +178,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -201,7 +205,8 @@
       "settings": "renderJs"
      },
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "browserbase",
@@ -224,7 +229,8 @@
       "campaign": "20261125c",
       "date": "2026-11-25",
       "note": "Rerun on the same 59 tasks with redirects followed. Its Fetch endpoint does not follow them unless asked, and 6 calls in the first run came back as a redirect."
-     }
+     },
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -301,7 +307,8 @@
      ]
     }
    ],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "search",
@@ -332,7 +339,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -348,7 +356,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -364,7 +373,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -380,7 +390,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -396,7 +407,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -417,7 +429,8 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": "The tasks for this track were not published, so no provider can be added to it."
   },
   {
    "id": "documents",
@@ -448,7 +461,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -464,7 +478,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -480,7 +495,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -496,7 +512,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [
@@ -522,7 +539,8 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": "The tasks for this track were not published, so no provider can be added to it."
   },
   {
    "id": "map",
@@ -557,7 +575,8 @@
       "campaign": "20261128e",
       "date": "2026-11-28",
       "note": "Run again by itself on the same 15 tasks. Its first run was cut short when two tracks called it at once and it allows one request at a time."
-     }
+     },
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -573,7 +592,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -589,7 +609,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -618,7 +639,8 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": "The tasks for this track were not published, so no provider can be added to it."
   },
   {
    "id": "crawl",
@@ -649,7 +671,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -665,7 +688,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -698,7 +722,8 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": "The tasks for this track were not published, so no provider can be added to it."
   },
   {
    "id": "speed",
@@ -755,7 +780,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -797,7 +823,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -839,7 +866,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -881,7 +909,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -923,7 +952,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -935,7 +965,8 @@
    ],
    "controls": [],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "rendering",
@@ -987,7 +1018,8 @@
        "total": 4
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -1024,7 +1056,8 @@
        "total": 4
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -1061,7 +1094,8 @@
        "total": 4
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -1098,7 +1132,8 @@
        "total": 4
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -1135,7 +1170,8 @@
        "total": 4
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -1149,7 +1185,8 @@
    "gaps": [],
    "notes": [
     "TinyFish: 1 of 16 calls failed (timeout), counted as a miss."
-   ]
+   ],
+   "closed": null
   },
   {
    "id": "fidelity",
@@ -1216,7 +1253,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -1268,7 +1306,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -1320,7 +1359,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -1372,7 +1412,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -1424,7 +1465,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -1436,7 +1478,8 @@
    ],
    "controls": [],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "freshness",
@@ -1473,7 +1516,8 @@
        "total": 12
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -1495,7 +1539,8 @@
        "total": 12
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -1517,7 +1562,8 @@
        "total": 12
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -1539,7 +1585,8 @@
        "total": 12
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -1561,7 +1608,8 @@
        "total": 12
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -1573,7 +1621,8 @@
    ],
    "controls": [],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "extraction",
@@ -1640,7 +1689,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -1692,7 +1742,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -1744,7 +1795,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -1796,7 +1848,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -1812,7 +1865,8 @@
    ],
    "controls": [],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "extraction-hard",
@@ -1874,7 +1928,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -1921,7 +1976,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "firecrawl",
@@ -1968,7 +2024,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -2015,7 +2072,8 @@
        "total": 3
       }
      ],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -2033,7 +2091,8 @@
    "gaps": [],
    "notes": [
     "Context.dev: 1 of 18 calls failed (network), counted as a miss."
-   ]
+   ],
+   "closed": "The tasks for this track were not published, so no provider can be added to it."
   }
  ],
  "sources": [
@@ -2041,5 +2100,6 @@
   "site/src/data/v3-tracks",
   "site/src/data/provider-tracks",
   "results/wb-v3-20261125-core"
- ]
+ ],
+ "addons": []
 }

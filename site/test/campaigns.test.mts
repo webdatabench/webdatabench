@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { Addon } from "@/lib/campaign-schema";
-import { campaignById, campaigns, providers, ranked, standing, trackIds, withAddon } from "@/lib/campaigns";
+import { campaignById, campaigns, providers, ranked, separate, standing, trackIds, withAddon } from "@/lib/campaigns";
 import { trackInfo } from "@/lib/tracks";
 import { v3 } from "@/lib/v3";
 
@@ -24,7 +24,7 @@ test("every row belongs to a provider its campaign names, once per track", () =>
   for (const c of campaigns) {
     const known = new Set(c.providers.map((p) => p.id));
     for (const t of c.tracks) {
-      assert.equal(new Set(t.rows.map((r) => r.provider)).size, t.rows.length, `${c.id}/${t.id}`);
+      for (const rows of [ranked(t), separate(t)]) assert.equal(new Set(rows.map((r) => r.provider)).size, rows.length, `${c.id}/${t.id}`);
       for (const x of [...t.rows, ...t.unranked, ...t.notRun]) assert.ok(known.has(x.provider), `${c.id}/${t.id}/${x.provider}`);
       for (const r of t.rows) if (r.ci) assert.ok(r.ci[0] <= r.rate + 1e-9 && r.rate <= r.ci[1] + 1e-9, `${c.id}/${t.id}/${r.provider} sits in its interval`);
     }
@@ -52,7 +52,7 @@ test("an add-on row joins the campaign, carries its date and leaves the not-run 
   const base = campaignById("v3");
   assert.ok(base);
   const { laterRun: _, ...row } = ranked(track("v3", "scrape"))[0]!;
-  const addon: Addon = { format: 1, addsTo: "v3", campaign: "20270101a", date: "2027-01-01", note: "A synthetic add-on.", providers: [{ id: "exa", name: "Exa" }], tracks: [{ id: "scrape", rows: [{ ...row, provider: "exa", rate: 0.5, ci: null, tier: null }] }] };
+  const addon: Addon = { format: 1, addsTo: "v3", campaign: "20270101a", date: "2027-01-01", note: "A synthetic add-on.", providers: [{ id: "exa", name: "Exa" }], tracks: [{ id: "scrape", rows: [{ ...row, provider: "exa", rate: 0.5, ci: null, tier: null }], notes: [] }], sources: [] };
   const merged = withAddon(base, addon);
   const scrape = merged.tracks.find((t) => t.id === "scrape");
   assert.ok(scrape);
@@ -60,7 +60,7 @@ test("an add-on row joins the campaign, carries its date and leaves the not-run 
   assert.equal(at.kind === "ranked" && at.row.laterRun?.date, "2027-01-01");
   assert.ok(!scrape.notRun.some((n) => n.provider === "exa"));
   assert.equal(merged.to, "2027-01-01");
-  assert.throws(() => withAddon(base, { ...addon, tracks: [{ id: "teleport", rows: [] }] }));
+  assert.throws(() => withAddon(base, { ...addon, tracks: [{ id: "teleport", rows: [], notes: [] }] }));
 });
 
 test("providers are listed by name, so the list never reads as a ranking", () => {

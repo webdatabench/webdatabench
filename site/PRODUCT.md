@@ -31,14 +31,14 @@ Campaigns are frozen task sets run on a date. Tracks: scrape, search, map, crawl
 ## Brand Commitments
 
 - Name: Web Data Bench, at webdatabench.org. Repo: github.com/webdatabench/webdatabench.
-- Footer and about text: "Maintained by Spider. Every provider runs the same tasks and grader. Send a pull request to add or fix an adapter."
+- Footer and about text: "Maintained by Spider. Every provider runs the same tasks and grader. Send a pull request to add or fix an adapter." The site writes "Every ranked provider" while any row comes from a separate run.
 - Credit OpenCore and link opencoredev/scraping-bench.
 - Nothing of scrapingbench's brand, copy, layout, illustrations or fonts.
 - No highlight, badge or special position for Spider. No superlatives.
 
 ## Evidence on Hand
 
-Campaign summaries in `src/data/` (v3.json, v3-tracks/, provider-tracks/, results.json, results-v1.json) and the run records in `../results/`. Spider has no row in v3: it was not run in that campaign.
+Campaign summaries in `src/data/` (v3.json, v3-tracks/, provider-tracks/, results.json, results-v1.json) and the run records in `../results/`. OpenCore did not run Spider in v3. A v3 row for Spider, or for any provider added since, comes from an add-on run and is marked as a later run or a separate run.
 
 ## Product Principles
 

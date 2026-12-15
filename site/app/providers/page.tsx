@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { latest, providers, ranIn, ranked, scoreText, trackName, campaigns } from "@/lib/campaigns";
+import { ScoreCell } from "@/components/ds/chart";
+import { latest, providers, rankedIn, trackName, campaigns } from "@/lib/campaigns";
 import { daySpan } from "@/lib/format";
 import { pageMetadata, REPO } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
@@ -43,18 +44,12 @@ export default function Providers() {
                 <th scope="row">
                   <Link href={`/providers/${p.slug}`}>{p.name}</Link>
                 </th>
-                {tracks.map((t) => {
-                  const row = ranked(t).find((r) => r.provider === p.id);
-                  const stopped = t.unranked.some((u) => u.provider === p.id);
-                  return (
-                    <td key={t.id} className="num">
-                      {row ? `${scoreText(t, row)}${row.laterRun ? "†" : ""}` : <span className="quiet">{stopped ? "not ranked" : "not run"}</span>}
-                    </td>
-                  );
-                })}
+                {tracks.map((t) => (
+                  <ScoreCell key={t.id} track={t} provider={p.id} />
+                ))}
                 <td className="num">
                   {campaigns
-                    .filter((c) => ranIn(c, p.id))
+                    .filter((c) => rankedIn(c, p.id))
                     .map((c) => c.name)
                     .reverse()
                     .join(", ") || <span className="quiet">none yet</span>}

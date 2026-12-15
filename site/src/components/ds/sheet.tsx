@@ -1,5 +1,5 @@
 import { count } from "@/lib/format";
-import { latest } from "@/lib/campaigns";
+import { latest, ranked } from "@/lib/campaigns";
 import { sheetTracks } from "@/lib/tracks";
 
 /**
@@ -52,7 +52,7 @@ export function AnswerSheet() {
               <td className="sheet-key">
                 <Boxes text={t.sample.keyText} />
               </td>
-              <td className="sheet-result">{run ? <a href={`#${t.id}`}>{count(run.rows.length, "provider")} ranked</a> : <a href={`/${t.id}`}>Earlier runs</a>}</td>
+              <td className="sheet-result">{run ? <a href={`#${t.id}`}>{count(ranked(run).length, "provider")} ranked</a> : <a href={`/${t.id}`}>Earlier runs</a>}</td>
             </tr>
           );
         })}

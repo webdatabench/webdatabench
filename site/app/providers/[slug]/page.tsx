@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
-import { campaigns, latest, providerBySlug, providers, ranIn, scoreText, standing, trackName, type Provider } from "@/lib/campaigns";
-import { ciText, cents, day, daySpan, dollars, seconds } from "@/lib/format";
+import { campaigns, closedNote, latest, providerBySlug, providers, rankedIn, ranIn, scoreText, separate, separateText, shortfall, standing, trackName, type Provider, type SeparateRow, type Standing } from "@/lib/campaigns";
+import { ciText, cents, day, daySpan, dollars, listText, seconds, shortDay } from "@/lib/format";
 import { providerFiles } from "@/lib/providers";
 import { absoluteUrl, pageMetadata, repoFile } from "@/lib/site";
-import type { Campaign } from "@/lib/campaign-schema";
+import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
 
 /** One neutral profile each: what the provider ran, what it scored, and the code that called it. */
 
@@ -28,8 +28,19 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
+/** Where a provider stands on a track, with its rows from separate runs, newest first, when it has any. */
+type Line = { track: CampaignTrack; at: Standing | { kind: "separate"; row: SeparateRow; earlier: boolean; dated: boolean } };
+function linesOf(campaign: Campaign, provider: Provider): Line[] {
+  return campaign.tracks.flatMap((track): Line[] => {
+    const at = standing(track, provider.id);
+    const apart = separate(track).filter((r) => r.provider === provider.id).map((row, i, all): Line => ({ track, at: { kind: "separate", row, earlier: i > 0, dated: all.length > 1 } }));
+    return apart.length && at.kind === "not-run" ? apart : [{ track, at }, ...apart];
+  });
+}
+
 function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Provider }) {
-  const rows = campaign.tracks.map((track) => ({ track, at: standing(track, provider.id) }));
+  const rows = linesOf(campaign, provider);
+  const apart = separateText(campaign.tracks.flatMap((track) => separate(track).filter((r) => r.provider === provider.id).map((row) => ({ track, row }))));
   const later = rows.flatMap(({ track, at }) => (at.kind === "ranked" && at.row.laterRun ? [{ track, run: at.row.laterRun }] : []));
   return (
     <>
@@ -50,18 +61,28 @@ function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Pr
           </thead>
           <tbody>
             {rows.map(({ track, at }) => (
-              <tr key={track.id} id={`${campaign.id}-${track.id}`}>
+              <tr key={`${track.id}${at.kind === "separate" ? at.row.separateRun.campaign : ""}`} id={`${campaign.id}-${track.id}${at.kind === "separate" ? `-separate${at.earlier ? `-${at.row.separateRun.campaign}` : ""}` : ""}`} className={at.kind === "separate" && at.earlier ? "earlier-run" : undefined}>
                 <th scope="row">
                   <Link href={`/${campaign.id}#${track.id}`}>{trackName(track.id)}</Link>
                   {at.kind === "ranked" && at.row.laterRun ? "†" : ""}
+                  {at.kind === "separate" && at.dated ? <span className="unit dated">{shortDay(at.row.separateRun.date)}</span> : null}
                 </th>
-                {at.kind === "ranked" ? (
+                {at.kind === "ranked" || at.kind === "separate" ? (
                   <>
-                    <td className="num">{scoreText(track, at.row)}</td>
+                    <td className="num">
+                      {scoreText(track, at.row)}
+                      {shortfall(track, at.row) ? <span className="unit">{shortfall(track, at.row)}</span> : null}
+                    </td>
                     <td className="num">{ciText(at.row.ci) ?? <span className="quiet">not given</span>}</td>
                     <td className="num">
-                      {at.place} of {at.of}
-                      {at.tied ? ", tied" : ""}
+                      {at.kind === "separate" ? (
+                        <span className="quiet">run separately</span>
+                      ) : (
+                        <>
+                          {at.place} of {at.of}
+                          {at.tied ? ", tied" : ""}
+                        </>
+                      )}
                     </td>
                     <td className="num">{at.row.medianMs === null ? <span className="quiet">not timed</span> : seconds(at.row.medianMs)}</td>
                     <td className="num">
@@ -71,7 +92,7 @@ function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Pr
                   </>
                 ) : (
                   <td colSpan={5} className="quiet">
-                    {at.kind === "unranked" ? `Not ranked: ${at.reason}.` : `Not run in this campaign${at.reason ? `: ${at.reason}` : ""}.`}
+                    {at.kind === "unranked" ? `Not ranked: ${at.reason}.` : `Not run in this campaign${at.reason ? `: ${at.reason}` : ""}.${closedNote(campaign, track) ? ` ${closedNote(campaign, track)}` : ""}`}
                   </td>
                 )}
               </tr>
@@ -84,6 +105,16 @@ function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Pr
           † {trackName(track.id)}, later run on {day(run.date)}, campaign {run.campaign}. {run.note}
         </p>
       ))}
+      {apart.shared ? <p className="section-note">{apart.shared}</p> : null}
+      {apart.own.length ? (
+        <ul className="breakdown">
+          {apart.own.map(({ track, text }) => (
+            <li key={track.id}>
+              {trackName(track.id)}: {text}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </>
   );
 }
@@ -94,6 +125,9 @@ export default async function ProviderPage({ params }: Props) {
   const runs = scoredIn(p);
   const files = providerFiles(p.id);
   const absentFromLatest = !ranIn(latest, p.id);
+  const unranked = campaigns.filter((c) => ranIn(c, p.id) && !rankedIn(c, p.id));
+  const apart = campaigns.some((c) => c.tracks.some((t) => separate(t).some((r) => r.provider === p.id)));
+  const scored = campaigns.filter((c) => rankedIn(c, p.id));
   const at = providers.findIndex((x) => x.id === p.id);
   const next = providers[(at + 1) % providers.length] ?? p;
   return (
@@ -112,7 +146,8 @@ export default async function ProviderPage({ params }: Props) {
         <h1>{p.name}</h1>
         <p className="lede">
           {absentFromLatest ? `Not run in campaign ${latest.name}, the latest. ` : ""}
-          {runs.length ? `Scored in ${runs.map((c) => c.name).reverse().join(", ")}.` : "It has not run in a campaign yet."} The tasks, the agent and the grader are the same for every provider.
+          {unranked.length ? `Run separately beside campaign ${listText(unranked.map((c) => c.name).reverse())} and not ranked there. ` : ""}
+          {scored.length ? `Scored in ${scored.map((c) => c.name).reverse().join(", ")}.` : unranked.length ? "" : "It has not run in a campaign yet."} The tasks, the agent and the grader are the same for every {apart ? "ranked row" : "provider"}.
         </p>
       </div>
       {campaigns

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
-import { providerName, providers, ranked, runsOfTrack, scoreText, trackIds, trackName, campaigns } from "@/lib/campaigns";
+import { providerName, providers, ranked, runsOfTrack, scoreText, separate, separateText, shortfall, trackIds, trackName, campaigns, updatedOn } from "@/lib/campaigns";
 import { pct, shortDay } from "@/lib/format";
 
 /** Where the site lives, what it links to, and the parts of a page that machines read. */
@@ -9,7 +9,9 @@ export const SITE_URL = "https://webdatabench.org";
 export const SITE_NAME = "Web Data Bench";
 export const REPO = "https://github.com/webdatabench/webdatabench";
 export const UPSTREAM_REPO = "https://github.com/opencoredev/scraping-bench";
-export const MAINTAINED_BY = "Every provider runs the same tasks and grader. Send a pull request to add or fix an adapter.";
+/** A provider run separately ran other pages and another checker, so the sentence then speaks for the ranked rows only. */
+const anySeparate = campaigns.some((c) => c.tracks.some((t) => separate(t).length));
+export const MAINTAINED_BY = `Every ${anySeparate ? "ranked " : ""}provider runs the same tasks and grader. Send a pull request to add or fix an adapter.`;
 
 export const absoluteUrl = (path: string): string => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 export const repoFile = (path: string): string => `${REPO}/blob/main/${path}`;
@@ -17,11 +19,11 @@ export const dataPath = (id: string): string => `/data/${id}.json`;
 
 /** Every page, for the sitemap and llms.txt, with the day its numbers are from. */
 export const pages = (): { path: string; title: string; date: string }[] => {
-  const newest = campaigns[0]?.to ?? "";
+  const newest = campaigns[0] ? updatedOn(campaigns[0]) : "";
   return [
     { path: "/", title: "Results", date: newest },
-    ...campaigns.map((c) => ({ path: `/${c.id}`, title: `Campaign ${c.name}`, date: c.to })),
-    ...trackIds.map((id) => ({ path: `/${id}`, title: trackName(id), date: runsOfTrack(id)[0]?.campaign.to ?? newest })),
+    ...campaigns.map((c) => ({ path: `/${c.id}`, title: `Campaign ${c.name}`, date: updatedOn(c) })),
+    ...trackIds.map((id) => ({ path: `/${id}`, title: trackName(id), date: runsOfTrack(id).map((r) => updatedOn(r.campaign))[0] ?? newest })),
     { path: "/providers", title: "Providers", date: newest },
     ...providers.map((p) => ({ path: `/providers/${p.slug}`, title: p.name, date: newest })),
     { path: "/methodology", title: "Methodology", date: newest },
@@ -43,15 +45,15 @@ export function pageMetadata({ title, description, path, image = "home" }: { tit
 
 /** One campaign's rows on one track as schema.org Observations, so a reader of the HTML gets the numbers with their context. */
 const observations = (campaign: Campaign, track: CampaignTrack) =>
-  ranked(track).map((r) => ({
+  [...ranked(track), ...separate(track)].map((r) => ({
     "@type": "Observation",
-    name: `${providerName(r.provider)} on ${trackName(track.id)}, ${campaign.name}`,
+    name: `${providerName(r.provider)} on ${trackName(track.id)}, ${campaign.name}${r.separateRun ? `, run separately on ${r.separateRun.date} and not ranked` : ""}`,
     observationAbout: { "@type": "Thing", name: providerName(r.provider) },
     measuredProperty: track.scoreLabel,
     value: track.rankBy === "medianMs" ? r.medianMs : r.rate,
     unitText: track.rankBy === "medianMs" ? "milliseconds" : "share of tasks",
-    observationDate: r.laterRun?.date ?? track.date,
-    description: `${scoreText(track, r)}${r.ci ? `, 95% interval ${pct(r.ci[0])} to ${pct(r.ci[1])}` : ""}`,
+    observationDate: r.separateRun?.date ?? r.laterRun?.date ?? track.date,
+    description: `${scoreText(track, r)}${shortfall(track, r) ? `, ${shortfall(track, r)}` : ""}${r.ci ? `, 95% interval ${pct(r.ci[0])} to ${pct(r.ci[1])}` : ""}${r.separateRun ? `. ${separateText([{ track, row: { ...r, separateRun: r.separateRun } }]).shared}` : ""}`,
   }));
 
 export function datasetLd(campaign: Campaign, tracks: readonly CampaignTrack[], path: string): Record<string, unknown> {
@@ -64,7 +66,7 @@ export function datasetLd(campaign: Campaign, tracks: readonly CampaignTrack[], 
     license: "https://opensource.org/license/mit",
     isAccessibleForFree: true,
     temporalCoverage: `${campaign.from}/${campaign.to}`,
-    dateModified: campaign.to,
+    dateModified: updatedOn(campaign),
     creator: { "@type": "Organization", name: campaign.ranBy.name, url: campaign.ranBy.url },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl(dataPath(campaign.id)) }],
