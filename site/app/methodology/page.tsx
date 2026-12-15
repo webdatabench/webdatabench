@@ -22,7 +22,7 @@ export default function Methodology() {
 
       <Section id="who" title="Who runs it">
         <div className="prose">
-          <p>{MAINTAINED_BY}</p>
+          <p>Spider maintains the repository and runs the campaigns published from it. {MAINTAINED_BY}</p>
           <p>
             Spider is also one of the providers measured. It gets no separate rules: its adapter calls the public Spider API with the parameters in Spider&apos;s public docs, and its rows are drawn like the rest. Each call is logged with a hash of its response. Anyone can open the rows, run the same tasks with their own keys, and argue with the result in public.
           </p>

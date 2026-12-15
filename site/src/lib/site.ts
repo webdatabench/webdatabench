@@ -9,7 +9,7 @@ export const SITE_URL = "https://webdatabench.org";
 export const SITE_NAME = "Web Data Bench";
 export const REPO = "https://github.com/webdatabench/webdatabench";
 export const UPSTREAM_REPO = "https://github.com/opencoredev/scraping-bench";
-export const MAINTAINED_BY = "Maintained by Spider. Every provider runs the same tasks and grader. Send a pull request to add or fix an adapter.";
+export const MAINTAINED_BY = "Every provider runs the same tasks and grader. Send a pull request to add or fix an adapter.";
 
 export const absoluteUrl = (path: string): string => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 export const repoFile = (path: string): string => `${REPO}/blob/main/${path}`;
