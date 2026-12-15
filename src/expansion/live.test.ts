@@ -161,14 +161,14 @@ test('an unresolved provider attempt is never resent and keeps its reservation',
   assert.deepEqual([...spent.unresolved], ['d1|string|default']);
 });
 
-async function mockModel(reply: () => string): Promise<{ url: string; hits: () => number; close: () => void }> {
+async function mockModel(reply: () => string, ready: () => Promise<void> = () => new Promise((r) => setTimeout(r, 30))): Promise<{ url: string; hits: () => number; close: () => void }> {
   const { isModelRequest } = await import('../testing/model-route.ts');
   let hits = 0;
   const server = createServer((req, res) => {
     if (!isModelRequest(req, res)) return;
     hits++;
     req.resume();
-    req.on('end', () => setTimeout(() => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: reply() } }], usage: { prompt_tokens: 1000, completion_tokens: 10 } })); }, 30));
+    req.on('end', () => void ready().then(() => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: reply() } }], usage: { prompt_tokens: 1000, completion_tokens: 10 } })); }));
   });
   await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
   const address = server.address();
@@ -182,8 +182,13 @@ test('concurrent extraction cannot overshoot the model cap, and each call is one
   const tasks = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6'].map(doc);
   const m = manifest(tasks, ['string']);
   const one = config({ providers: [{ kind: 'run', id: 'string', maxCallUsd: 0.001, capUsd: 0.5, paceMs: 0, order: 'interleave-lanes', wallet: { kind: 'none', note: 't' } }] });
-  await runWave({ config: one, manifest: m, paths, kinds: null, adapters: { string: fake('string', () => ok('# Hello', null), []) }, stop: new AbortController().signal });
-  const server = await mockModel(() => '{"heading":"Hello"}');
+  const wave = await runWave({ config: one, manifest: m, paths, kinds: null, adapters: { string: fake('string', () => ok('# Hello', null), []) }, stop: new AbortController().signal });
+  // A settled call costs less than its estimate and frees room for another, so every reply waits until
+  // the cap has refused all the other rows. Otherwise a fast call lets a fourth one through, within the cap.
+  const refused = async () => {
+    while ((await readLedger(join(paths.publicDir, 'calls.jsonl'))).filter(e => e.kind === 'skip').length < wave.dispatched - 3) await new Promise(r => setTimeout(r, 10));
+  };
+  const server = await mockModel(() => '{"heading":"Hello"}', refused);
   try {
     const client = new ModelClient({ baseUrl: server.url, token: 't', retries: 0 });
     const estimate = client.estimate({ messages: extractionMessages(tasks[0]!, ok('# Hello')), tools: [] });
