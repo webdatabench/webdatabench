@@ -8,6 +8,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { initialMessages, V3_TOOLS } from "../v3/agent.ts";
+import { neutralTool } from "../agent/tools.ts";
 // @ts-expect-error: a plain .mjs script with no type declarations
 import * as shim from "../../scripts/model-shim.mjs";
 
@@ -47,9 +48,10 @@ test("the token is mandatory, at least 32 characters, and compared in constant t
   assert.equal(shim.tokenMatches("Bearer ", TOKEN), false);
 });
 
-test("only harness requests are accepted: its model, its two tools, bounded max_tokens", () => {
+test("only harness requests are accepted: its model, its own tools, bounded max_tokens", () => {
   assert.equal(shim.requestProblem(request()), null);
   assert.equal(shim.requestProblem(request({ tools: undefined, tool_choice: undefined })), null, "the no-tool control");
+  for (const track of ["search", "scrape", "map", "crawl"] as const) assert.equal(shim.requestProblem(request({ tools: [neutralTool(track), V3_TOOLS[1]] })), null, `v2's ${track} tool beside read_more`);
   assert.match(shim.requestProblem(request({ model: "claude-opus-5-5" })), /only claude-haiku-5-5/);
   assert.match(shim.requestProblem(request({ max_tokens: 100_000 })), /max_tokens/);
   assert.match(shim.requestProblem(request({ max_tokens: 8192 }), { maxTokens: 4096 }), /max_tokens/);

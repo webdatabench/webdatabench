@@ -19,7 +19,7 @@
 // It serves its owner's own Claude login to the harness on the same machine and nothing else: it listens on 127.0.0.1
 // only, answers only loopback sockets with a loopback Host header and no Origin header (so no web page can reach it),
 // requires a bearer token of at least 32 characters, compared in constant time, and accepts only the harness's model,
-// the harness's two tools and bounded requests. Each CLI session runs in a new empty temporary directory with every
+// the harness's own tools and bounded requests. Each CLI session runs in a new empty temporary directory with every
 // built-in tool off and no settings, hooks, plugins, CLAUDE.md or MCP servers except the bridge, so text from a
 // scraped page cannot make it read or run anything on the machine.
 //
@@ -43,9 +43,12 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 export const BACKENDS = ['claude-cli'];
-/** The one model the harness grades with, and the only tools it offers (src/v3/agent.ts V3_TOOLS). */
+/**
+ * The one model the harness grades with, and the only tools it offers: v3's `scrape` and `read_more`
+ * (src/v3/agent.ts V3_TOOLS), and v2's one tool per track (src/agent/tools.ts neutralTool) with the replay's `read_more`.
+ */
 export const SHIM_MODEL = 'claude-haiku-5-5';
-export const HARNESS_TOOLS = ['scrape', 'read_more'];
+export const HARNESS_TOOLS = ['scrape', 'read_more', 'search', 'map', 'crawl'];
 export const MIN_TOKEN_LENGTH = 32;
 export const LOOPBACK_HOST = '127.0.0.1';
 export const MCP_SERVER = 'tools';
@@ -351,7 +354,11 @@ function shimMain() {
     if (!s || body.secret !== s.secret) return send(res, 403, { error: 'unknown session' });
     const release = (r) => send(res, 200, r);
     s.parks++;
-    if (s.toolChoice === 'none' || !s.pending) return release({ text: NO_TOOLS_REPLY, isError: true });
+    if (s.toolChoice === 'none' || !s.pending) {
+      // Logged so a run can count how often the model asked for a tool the harness was not waiting for.
+      log({ session: s.id, refusedTool: String(body.name), why: s.toolChoice === 'none' ? 'tool_choice none' : 'no pending turn' });
+      return release({ text: NO_TOOLS_REPLY, isError: true });
+    }
     // The assistant message that carries this tool use (its text and usage) reaches stdout around the same time as the
     // MCP call; wait briefly for it so the turn's content and usage are complete.
     if (s.toolUses < s.parks) await new Promise((r) => {
