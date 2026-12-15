@@ -25,6 +25,19 @@ export type Row = {
   agent: ReplayResult | null;
 };
 
+/** Byte offset of the first line containing the key, or null. Used for scrape headings only. */
+export function answerOffset(rendered: string, task: Task): number | null {
+  const keys = task.expected.flatMap((f) => (f.kind === "text" ? f.accept : f.kind === "version" ? [f.value] : []));
+  if (!keys.length) return null;
+  let offset = 0;
+  for (const line of rendered.split("\n")) {
+    const hay = ` ${normalizeText(line)} `;
+    if (keys.some((k) => hay.includes(` ${normalizeText(k)} `))) return offset;
+    offset += Buffer.byteLength(line, "utf8") + 1;
+  }
+  return null;
+}
+
 const SEGMENTS = / \| | - | — /;
 /** How many expected crawl pages came back, and how many carried the right native title. */
 export function titleFidelity(task: Task, outcome: ToolOutcome): Row["titles"] {
