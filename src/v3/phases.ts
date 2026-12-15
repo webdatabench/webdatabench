@@ -17,6 +17,7 @@ import { drawReplacements, frozenTasksSchema, hasRecommendedLane, keyFieldSchema
 import { loadRecommended, V3_LANES } from "./lanes.ts";
 import type { KeyField } from "./match.ts";
 import { loadSettingsMatrix, MATRIX_PROVIDERS, matrixOf, settingsNotes, V3_PROVIDERS, type MatrixProviderId, type V3ProviderId } from "./matrix.ts";
+import { fidelitySchema, UPSTREAM_MODEL_BACKEND } from "./fidelity.ts";
 import { Oracle, type Clock, type OracleTransport } from "./oracle.ts";
 import type { PageAccess } from "./pages.ts";
 import { POOL_SOURCES } from "./pool.ts";
@@ -40,6 +41,8 @@ export type Deps = {
   readonly signal?: AbortSignal;
   readonly only?: readonly V3ProviderId[];
   readonly report?: (line: object) => void;
+  /** How the agent model is reached (the model endpoint's `backend`), recorded in every run manifest. */
+  readonly modelBackend?: string;
 };
 
 export const runIds = (campaign: string) => ({
@@ -109,7 +112,7 @@ export async function runPilot({ deps, campaign, repairTaskIds }: { deps: Deps; 
   const phase: Phase = repair ? { kind: "pilot-repair", tasks: tasks.length } : { kind: "pilot", tasks: tasks.length };
   const { plans, subjects } = await providersFor(deps, runId, phase, frozen.manifest);
   deps.report?.({ runId, phase: phase.kind, providers: plans });
-  const out = await runPhase({ root: results(deps), runId, campaign, phase: phase.kind, freezeManifestSha256: frozen.manifestSha256, implementationSha256: frozen.implementation.current, client: deps.client, units: providerUnits(tasks, subjects), env: env(deps, frozen.manifest.seed, seedsFor(frozen.manifest)), budget: plans, report: deps.report });
+  const out = await runPhase({ root: results(deps), runId, campaign, phase: phase.kind, freezeManifestSha256: frozen.manifestSha256, implementationSha256: frozen.implementation.current, client: deps.client, units: providerUnits(tasks, subjects), env: env(deps, frozen.manifest.seed, seedsFor(frozen.manifest)), budget: plans, report: deps.report, modelBackend: deps.modelBackend });
   return { runId, plans, ...out };
 }
 
@@ -160,7 +163,7 @@ export async function runControls({ deps, campaign }: { deps: Deps; campaign: st
   if (!frozen.manifest.minimumCoreGate.pass) throw new Error(`minimum core gate failed at the draw: fewer than ${MIN_CORE} tasks`);
   const ids = runIds(campaign);
   const round = async (r: 0 | 1, core: readonly FrozenTask[]) => {
-    const out = await runPhase({ root: results(deps), runId: ids.controls[r], campaign, phase: `controls-r${r}`, freezeManifestSha256: frozen.manifestSha256, implementationSha256: frozen.implementation.current, client: deps.client, units: controlUnits(core), env: env(deps, frozen.manifest.seed), budget: null, report: deps.report });
+    const out = await runPhase({ root: results(deps), runId: ids.controls[r], campaign, phase: `controls-r${r}`, freezeManifestSha256: frozen.manifestSha256, implementationSha256: frozen.implementation.current, client: deps.client, units: controlUnits(core), env: env(deps, frozen.manifest.seed), budget: null, report: deps.report, modelBackend: deps.modelBackend });
     const verdict = controlVerdict({ core, outcomes: out.outcomes });
     return { runId: ids.controls[r], verdict, decision: decide({ round: r, verdict }) };
   };
@@ -208,14 +211,38 @@ async function allowedCore(dir: string) {
   return { core, controlCore, round: verdict.final.round };
 }
 
+export const fidelityFile = (dir: string) => join(dir, "fidelity.json");
+
+/**
+ * The model-endpoint fidelity gate for a core run. A run whose model is reached another way than the posted campaigns'
+ * (a recorded backend other than UPSTREAM_MODEL_BACKEND) needs the campaign's fidelity.json, written by the
+ * `fidelity` command for that same backend, with `pass: true`; otherwise no provider core call is made. The record
+ * goes in the core run's manifest. Null for a run with no recorded backend, or the upstream one, and no file.
+ */
+export async function fidelityFor(deps: Pick<Deps, "modelBackend">, dir: string): Promise<z.infer<typeof fidelitySchema> | null> {
+  let body: string | null = null;
+  try {
+    body = await readFile(fidelityFile(dir), "utf8");
+  } catch (e) {
+    if (!(e instanceof Error && "code" in e && e.code === "ENOENT")) throw e;
+  }
+  const record = body === null ? null : fidelitySchema.parse(JSON.parse(body));
+  if (deps.modelBackend === undefined || deps.modelBackend === UPSTREAM_MODEL_BACKEND) return record;
+  if (record === null) throw new Error(`the model is reached through ${deps.modelBackend}, not the posted campaigns' endpoint: run the fidelity command before the core`);
+  if (record.modelBackend !== deps.modelBackend) throw new Error(`fidelity.json was measured through ${record.modelBackend}, this run uses ${deps.modelBackend}`);
+  if (!record.pass) throw new Error(`the fidelity gate failed for ${deps.modelBackend}: its controls do not match the posted campaign's; no provider core call is made`);
+  return record;
+}
+
 /** Every eligible provider on the allowed core, task-major, after the control gates passed. */
 export async function runCore({ deps, campaign }: { deps: Deps; campaign: string }) {
   const frozen = await loadFrozen({ repo: deps.repo, campaign, implementation: "must-match" });
   const { core, round } = await allowedCore(frozen.paths.dir);
   const ids = runIds(campaign);
+  const fidelity = await fidelityFor(deps, frozen.paths.dir);
   const { plans, subjects } = await providersFor(deps, ids.core, { kind: "core", tasks: core.length }, frozen.manifest);
   deps.report?.({ runId: ids.core, phase: "core", tasks: core.length, providers: plans });
-  const out = await runPhase({ root: results(deps), runId: ids.core, campaign, phase: "core", freezeManifestSha256: frozen.manifestSha256, implementationSha256: frozen.implementation.current, client: deps.client, units: providerUnits(core, subjects), env: env(deps, frozen.manifest.seed, seedsFor(frozen.manifest)), budget: plans, historyRuns: ids.controls.slice(0, round + 1), report: deps.report });
+  const out = await runPhase({ root: results(deps), runId: ids.core, campaign, phase: "core", freezeManifestSha256: frozen.manifestSha256, implementationSha256: frozen.implementation.current, client: deps.client, units: providerUnits(core, subjects), env: env(deps, frozen.manifest.seed, seedsFor(frozen.manifest)), budget: plans, historyRuns: ids.controls.slice(0, round + 1), report: deps.report, modelBackend: deps.modelBackend, ...(fidelity === null ? {} : { fidelity }) });
   return { runId: ids.core, plans, ...out };
 }
 
