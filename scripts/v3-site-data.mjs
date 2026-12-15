@@ -20,6 +20,13 @@
 // these checks on its own, and must come from a campaign derived from this one, on the core this run ran.
 //
 // `--check <run dir>` runs every check on one run and writes nothing; a rerun passed after the run dir goes through it.
+//
+// `--addon <run dir> <provider>` adds a provider the run never scored, from a later add-on campaign derived from this
+// one on the same core (src/v3 freeze --from <campaign> --inputs v3.3). Its row sits beside the posted rows, marked
+// as a later run with its own dates; nothing in the posted rows or their scores changes. Repeatable.
+//
+// A run graded through another model backend than the posted campaigns' (manifest `modelBackend`) is refused unless
+// its manifest records a passing fidelity gate (`fidelity.pass`), whichever role it has here.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -30,9 +37,18 @@ import { summarizeV3, v3RowsSchema } from '../measure/v3.ts';
 const args = process.argv.slice(2);
 const checkOnly = args[0] === '--check';
 if (checkOnly) args.shift();
+const addonArgs = [];
+for (let i = args.indexOf('--addon'); i !== -1; i = args.indexOf('--addon')) {
+  const [, addonDir, addonProvider] = args.splice(i, 3);
+  if (!addonDir || !addonProvider) {
+    process.stderr.write('--addon needs a run dir and a provider\n');
+    process.exit(2);
+  }
+  addonArgs.push({ dir: addonDir, provider: addonProvider });
+}
 const [dir, rerunDir, rerunProvider] = args;
-if (!dir || (checkOnly && rerunDir)) {
-  process.stderr.write('usage: node scripts/v3-site-data.mjs [--check] results/wb-v3-<campaign>-<pilot|core> [<rerun dir> <provider>]\n');
+if (!dir || (checkOnly && (rerunDir || addonArgs.length))) {
+  process.stderr.write('usage: node scripts/v3-site-data.mjs [--check] results/wb-v3-<campaign>-<pilot|core> [<rerun dir> <provider>] [--addon <run dir> <provider>]...\n');
   process.exit(2);
 }
 const OUT = 'site/src/data/v3.json';
@@ -72,6 +88,10 @@ if (manifest.profile !== 'v3') fail(`${dir} is not a v3 run (profile ${manifest.
 if (manifest.phase !== 'pilot' && manifest.phase !== 'core') fail(`unknown phase ${manifest.phase}`);
 if (summary.campaign !== manifest.campaign) fail(`summary is for campaign ${summary.campaign}, manifest for ${manifest.campaign}`);
 if (basename(dir) !== manifest.runId) fail(`directory ${basename(dir)} does not match runId ${manifest.runId}`);
+// The posted campaigns reached the model through the upstream OpenAI-compatible proxy and record no backend.
+const UPSTREAM_MODEL_BACKEND = 'openai-compatible-proxy';
+const fidelityProblem = (m) => (m.modelBackend === undefined || m.modelBackend === UPSTREAM_MODEL_BACKEND ? null : m.fidelity?.pass === true && m.fidelity?.modelBackend === m.modelBackend ? null : `${m.runId} was graded through ${m.modelBackend} without a passing fidelity gate in its manifest`);
+if (manifest.phase === 'core' && fidelityProblem(manifest)) fail(fidelityProblem(manifest));
 
 // The campaign's frozen design: core and pilot task sets, and the hashes of the inputs it froze.
 const freezeDir = join(CAMPAIGN_DIR, manifest.campaign);
@@ -163,7 +183,8 @@ for (const id of ran) {
   recommended.push({ provider: id, request: row.request, why: row.why, ran: Boolean(lane?.raw.some((x) => x.provider === id)) });
 }
 const notRanked = notRankedIds.map((id) => ({ id, name: nameOf(id), status: 'not-ranked' }));
-const notRun = notRunIds.map((id) => ({ id, name: nameOf(id), status: 'not-run' }));
+const addonIds = addonArgs.map((a) => a.provider);
+const notRun = notRunIds.filter((id) => !addonIds.includes(id)).map((id) => ({ id, name: nameOf(id), status: 'not-run' }));
 
 // Sources, from the frozen core: tasks, operators, labels, the fields asked for and one example page.
 const oracle = await readJsonl(join(dir, 'oracle.jsonl'));
@@ -400,6 +421,58 @@ if (rerunDir) {
   Object.assign(summary, summarizeV3(without), { fairness: summarizeFairness(without), notRun: shownNotRun });
 }
 
+// A provider added by a later add-on campaign: checked as a run of its own, derived from this campaign on the core this
+// run ran, scoring only that provider, which this run never scored. Its rows stay out of every posted score.
+const addons = [];
+for (const a of addonArgs) {
+  const check = spawnSync(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), '--check', a.dir], { encoding: 'utf8' });
+  if (check.status !== 0) fail(`add-on ${a.dir} fails the run checks: ${check.stderr.trim().replace(/^v3-site-data: refusing to write \S+: /, '')}`);
+  const aManifest = await readJson(join(a.dir, 'manifest.json'));
+  if (aManifest.phase !== 'core') fail(`add-on ${a.dir} is not a core run`);
+  if (fidelityProblem(aManifest)) fail(fidelityProblem(aManifest));
+  const aSummaryText = await readText(join(a.dir, 'report', 'summary-v3.json'));
+  const aSummary = JSON.parse(aSummaryText);
+  const aFreeze = await readJson(join(CAMPAIGN_DIR, aManifest.campaign, 'freeze-manifest.json'));
+  if (aFreeze.derivedFrom?.campaign !== manifest.campaign || aFreeze.derivedFrom.manifestSha256 !== manifest.freezeManifestSha256) fail(`add-on ${aManifest.campaign} is not derived from this freeze of ${manifest.campaign}`);
+  if (aFreeze.derivedFrom.coreFile !== ranCore.file || aFreeze.derivedFrom.coreSha256 !== sha256(await readText(join(freezeDir, ranCore.file)))) fail(`add-on ${aManifest.campaign} pins a core other than ${ranCore.file}`);
+  const byId = (tasks) => canonical([...tasks].sort((x, y) => x.task.id.localeCompare(y.task.id)));
+  if (byId(await readJson(join(CAMPAIGN_DIR, aManifest.campaign, aFreeze.core.file))) !== byId(ranCore.tasks)) fail(`add-on ${aManifest.campaign} froze different core tasks`);
+  await resummarize(a.dir, aSummaryText, ranCore.tasks);
+  if (JSON.stringify(aSummary.providers) !== JSON.stringify({ complete: [a.provider], incomplete: [] })) fail(`add-on ${a.dir} does not score exactly ${a.provider}`);
+  if (summary.providers.complete.includes(a.provider) || summary.providers.incomplete.some((x) => x.provider === a.provider)) fail(`${a.provider} already has a posted row; use a rerun`);
+  const aWindows = (await readJsonl(join(a.dir, 'windows.jsonl'))).map((w) => w.at).sort();
+  const lanes = (aSummary.fairness?.lanes ?? []).map((l) => {
+    const strip = (row) => {
+      if (!row) return null;
+      const { tier, gap, ...rest } = row;
+      return rest;
+    };
+    return { lane: l.lane, raw: strip(l.raw.find((x) => x.provider === a.provider)), agent: strip(l.agent.find((x) => x.provider === a.provider)) };
+  });
+  addons.push({
+    provider: a.provider,
+    campaign: aManifest.campaign,
+    runId: aManifest.runId,
+    firstWindowAt: aWindows[0],
+    lastWindowAt: aWindows.at(-1),
+    modelBackend: aManifest.modelBackend ?? UPSTREAM_MODEL_BACKEND,
+    fidelity: aManifest.fidelity ?? null,
+    eligibleTasks: aSummary.eligible.tasks,
+    notes: aSummary.fairness?.settingsNotes ?? [],
+    entries: (aSummary.fairness?.entries ?? []).filter((e) => e.provider === a.provider),
+    lanes,
+    headline: aSummary.headline.find((h) => h.provider === a.provider),
+    recommended: await (async () => {
+      const path = `providers/v3-recommended/${a.provider}.json`;
+      if (!(path in (aFreeze.inputs ?? {}))) return null;
+      const text = await readText(path);
+      if (!holdsPin(path, text, aFreeze.inputs[path])) fail(`${path} changed since campaign ${aManifest.campaign} froze`);
+      const row = JSON.parse(text);
+      return { request: row.request, why: row.why, ran: lanes.some((l) => l.lane === 'recommended' && l.raw !== null) };
+    })(),
+  });
+}
+
 // The oracle log covers every window: each window has its key fetches, and each closed window's fetch list matches
 // the log line for line (ok fetches by phase and key hash, failed fetches by phase, skips by count).
 const oracleBy = new Map();
@@ -466,9 +539,10 @@ const out = {
   },
   v2: { tasks: v2Core.length, families, fieldsPerTask: [...new Set(v2Core.map((t) => t.expected.length))].sort(), sites: new Set(v2Core.map((t) => t.site)).size },
   settingsRule: matrix.rule,
-  providers: [...run, ...notRanked, ...notRun],
+  providers: [...run, ...addonIds.map((id) => ({ id, name: nameOf(id), status: 'run-later', settings: matrixRow.get(id) ?? fail(`settings matrix has no row for ${id}`) })), ...notRanked, ...notRun],
   summary,
   rerun,
+  addons,
   recommended,
 };
 await writeFile(OUT, `${JSON.stringify(out, null, 2)}\n`);
