@@ -149,7 +149,7 @@ function reportRows(id: string, file: unknown, added: readonly string[], where: 
   return { id, rows: trackSchema.parse(file).providers.filter((p) => p.status === "ranked").map((p) => unmarked(taskRow(p))) };
 }
 
-const meta = z.object({ addsTo: z.string(), campaign: z.string(), date: z.string(), note: z.string(), providers: addonSchema.shape.providers, tracks: z.record(z.string(), z.string()), sources: z.array(z.string()).default([]) });
+const meta = z.object({ addsTo: z.string(), campaign: z.string(), date: z.string(), note: z.string(), providers: addonSchema.shape.providers, tracks: z.record(z.string(), z.string()), sources: z.array(z.string()).default([]), notes: z.record(z.string(), z.array(z.string())).default({}) });
 /** What a folder of separate-run files may say about itself. Only a provider the site has no name for needs it. */
 const separateMeta = z.strictObject({ providers: addonSchema.shape.providers });
 
@@ -207,9 +207,12 @@ export function readAddons(root: string): [string, Addon][] {
     const source = `site/src/data/addons/${folder}`;
     const about = aboutOf(dir);
     if (typeof about === "object" && about !== null && "tracks" in about) {
-      const { tracks, sources, ...rest } = meta.parse(about);
+      const { tracks, sources, notes, ...rest } = meta.parse(about);
+      const stray = Object.keys(notes).find((id) => !(id in tracks));
+      if (stray) throw new Error(`${source}/addon.json has notes for ${stray}, a track it does not add.`);
+      const noted = (t: AddonTrack): AddonTrack => (notes[t.id]?.length ? { ...t, notes: [...(t.notes ?? []), ...(notes[t.id] ?? [])] } : t);
       const added = rest.providers.map((p) => p.id);
-      return [[`addon-${folder}`, addonSchema.parse({ format: 1, ...rest, tracks: Object.entries(tracks).map(([id, file]) => reportRows(id, read(join(dir, file)), added, `${source}/${file}`)), sources: [source, ...sources] })]];
+      return [[`addon-${folder}`, addonSchema.parse({ format: 1, ...rest, tracks: Object.entries(tracks).map(([id, file]) => noted(reportRows(id, read(join(dir, file)), added, `${source}/${file}`))), sources: [source, ...sources] })]];
     }
     const named = separateMeta.parse(about).providers;
     const runs = foldersIn(dir);

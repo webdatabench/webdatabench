@@ -231,7 +231,7 @@ function v2Folder(file: Measured, about: object = {}): string {
 }
 
 test("a later run on a v2 track comes from a measured build: its row ranks, with its tier, its gap and its date", () => {
-  const [[name, addon]] = readAddons(v2Folder(measuredSearch())) as [[string, Addon]];
+  const [[name, addon]] = readAddons(v2Folder(measuredSearch(), { notes: { search: ["A fixture track note."] } })) as [[string, Addon]];
   assert.equal(name, "addon-later");
   assert.deepEqual(addon.tracks.map((t) => [t.id, t.rows.map((r) => r.provider)]), [["search", ["exa"]]], "only the add-on's own provider is taken from the file");
   assert.deepEqual(addon.sources, ["site/src/data/addons/later", "results/fixture"]);
@@ -244,6 +244,8 @@ test("a later run on a v2 track comes from a measured build: its row ranks, with
   assert.deepEqual(search.rows.filter((r) => r.provider !== "exa"), before.rows.filter((r) => r.provider !== "exa"), "every posted row is untouched");
   assert.deepEqual(search.gaps, [...before.gaps, { provider: "exa", reference: "linkup", difference: -0.83, ci: [-0.99, -0.55] }]);
   assert.equal(merged.to, "2099-02-03");
+  assert.deepEqual(search.notes, [...before.notes, "A fixture track note."]);
+  assert.throws(() => readAddons(v2Folder(measuredSearch(), { notes: { map: ["x"] } })), /notes for map, a track it does not add/);
   assert.ok(merged.providers.some((p) => p.id === "exa" && p.name === "Exa"));
   assert.doesNotThrow(() => campaignSchema.parse(merged));
 });

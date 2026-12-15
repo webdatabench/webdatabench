@@ -64,7 +64,8 @@ copy one entry of `tracks` from that build's `summary.json` for each track:
     site/src/data/addons/<name>/map.json       the map entry
     site/src/data/addons/<name>/crawl.json     the crawl entry
 
-Only the rows of the providers `addon.json` names are taken. Every other row in the file must be the row the site
+`addon.json` may also hold `"notes": { "search": ["One sentence."] }`, printed under that track's table. Only the
+rows of the providers `addon.json` names are taken. Every other row in the file must be the row the site
 already shows, with the same tasks, score and tier, or the build stops. A gap to the best provider that rules out
 chance comes across with the row. If the new provider leads a track that has posted gaps, or moves another provider's
 tier, the whole track has to change together: rebuild `src/data/results.json` from the build instead.
