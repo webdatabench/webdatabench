@@ -1,0 +1,52 @@
+{
+  "pass": true,
+  "modelBackend": "claude-cli",
+  "against": {
+    "campaign": "20261125c",
+    "runId": "wb-v3-20261125c-controls-r0"
+  },
+  "ours": {
+    "campaign": "20261215-spider",
+    "runId": "wb-v3-20261215-spider-controls-r0",
+    "gatesPass": true
+  },
+  "rule": "For each control, the paired difference (this campaign minus the posted campaign, on tasks both graded) has a 95% operator-clustered bootstrap interval containing 0, and this campaign's control gates pass.",
+  "controls": [
+    {
+      "control": "no-tool",
+      "ours": {
+        "valid": 52,
+        "successes": 0
+      },
+      "posted": {
+        "valid": 59,
+        "successes": 0
+      },
+      "pairedTasks": 52,
+      "difference": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "withinInterval": true
+    },
+    {
+      "control": "correct-page",
+      "ours": {
+        "valid": 55,
+        "successes": 53
+      },
+      "posted": {
+        "valid": 59,
+        "successes": 58
+      },
+      "pairedTasks": 55,
+      "difference": -0.01818181818181818,
+      "ci": [
+        -0.05660377358490566,
+        0
+      ],
+      "withinInterval": true
+    }
+  ]
+}
