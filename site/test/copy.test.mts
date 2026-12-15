@@ -18,8 +18,8 @@ test("no dash separators or curly quotes in the site's own words", () => {
   for (const c of campaigns) assert.doesNotMatch(c.about.join(" ") + c.tracks.map((t) => t.scoreNote + t.intervalNote + t.cost.note).join(" "), /[–—]/, c.id);
 });
 
-test("the footer says who maintains the site", () => {
-  assert.match(MAINTAINED_BY, /^Maintained by Spider\. Every provider runs the same tasks and grader\./);
+test("the footer says how the bench is run", () => {
+  assert.match(MAINTAINED_BY, /^Every provider runs the same tasks and grader\./);
   assert.ok(read("src/components/ds/shell.tsx").includes("{MAINTAINED_BY}"));
 });
 
