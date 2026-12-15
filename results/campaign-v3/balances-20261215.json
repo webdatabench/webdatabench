@@ -1,0 +1,13 @@
+{
+  "measuredAt": "2026-12-15T16:30:00Z",
+  "note": "Spider add-on (worksheet v3.3). The account pays list price; the add-on is capped below its balance, and the cap is what the wallet ledger enforces.",
+  "providers": {
+    "spider": {
+      "endpoint": "GET https://api.spider.cloud/data/credits",
+      "capCredits": 100000,
+      "creditUsd": 0.0001,
+      "capUsd": 10,
+      "balanceAboveCap": true
+    }
+  }
+}

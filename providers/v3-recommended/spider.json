@@ -1,0 +1,24 @@
+{
+  "provider": "spider",
+  "lane": "recommended",
+  "readAt": "2026-12-15",
+  "request": {
+    "readability": true
+  },
+  "maxCallUsd": {
+    "usd": 0.02,
+    "note": "Same 200-credit bound as the default lane. The docs list no surcharge for readability; Spider bills by compute and bandwidth, and costs.total_cost reports the real amount."
+  },
+  "why": "Spider's scrape docs give one setting for LLM input beyond the default lane: readability, which the API reference says 'may drastically improve the content for LLM usage' (off by default). The quickstart body, url plus return_format markdown, is the default lane, and request already defaults to smart (HTTP first, a browser only when the page needs it). Chosen from the docs on 2026-12-15, before any Spider v3 call.",
+  "conditional": [
+    "stealth: true only after consistent 403s or challenge pages, and it adds credit cost",
+    "request: browser only for pages that need JavaScript; smart already escalates",
+    "metadata: true adds title and description fields the harness's adapter does not read",
+    "wait_for only applies to browser and smart requests; its default waits for an idle network"
+  ],
+  "sources": [
+    "https://spider.cloud/docs/api",
+    "https://spider.cloud/llms.txt",
+    "https://spider.cloud/llms-full.txt"
+  ]
+}

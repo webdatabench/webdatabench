@@ -14,7 +14,10 @@ export type V3Lane = (typeof V3_LANES)[number];
 
 export const RECOMMENDED_DIR = "providers/v3-recommended";
 export const recommendedPath = (provider: V3ProviderId) => `${RECOMMENDED_DIR}/${provider}.json`;
-export const RECOMMENDED_FILES = V3_PROVIDERS.map(recommendedPath);
+/** The recommended-lane files a default (v3.2) freeze pins: the six providers v3.1 and v3.2 ran. */
+export const RECOMMENDED_FILES = (["firecrawl", "contextdev", "linkup", "tinyfish", "browserbase", "string"] as const satisfies readonly V3ProviderId[]).map(recommendedPath);
+/** The v3.3 add-on freeze pins every runnable provider's file, Spider's included. */
+export const RECOMMENDED_FILES_V33 = V3_PROVIDERS.map(recommendedPath);
 /** The recommended-lane files v3.1 froze. A campaign that froze all of them runs both lanes and 3 agent runs. */
 export const RECOMMENDED_FILES_V31 = (["firecrawl", "contextdev", "linkup", "tinyfish", "browserbase", "string"] as const satisfies readonly V3ProviderId[]).map(recommendedPath);
 

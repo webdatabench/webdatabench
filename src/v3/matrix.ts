@@ -7,10 +7,14 @@ import type { ProviderId, ScrapeSettings } from "../core/types.ts";
 import { SCRAPE_SETTING_SUPPORT } from "../adapters/settings.ts";
 
 /** Providers v3 can run. A campaign runs one only when its settings matrix has a row and its worksheet says run. */
-export const V3_PROVIDERS = ["firecrawl", "contextdev", "linkup", "tinyfish", "browserbase", "string"] as const satisfies readonly ProviderId[];
+export const V3_PROVIDERS = ["firecrawl", "contextdev", "linkup", "tinyfish", "browserbase", "string", "spider"] as const satisfies readonly ProviderId[];
 export type V3ProviderId = (typeof V3_PROVIDERS)[number];
-/** Providers a matrix may describe: every runnable provider, plus ones documented for later that v3 never runs. */
-export const MATRIX_PROVIDERS = [...V3_PROVIDERS, "spider", "scrapfly", "jina"] as const satisfies readonly ProviderId[];
+/**
+ * Providers a matrix may describe: every runnable provider, plus ones documented for later that v3 never runs. Spider
+ * became runnable for the later add-on run (worksheet v3.3); a campaign frozen with an earlier worksheet has no run
+ * verdict for it, so it never runs there.
+ */
+export const MATRIX_PROVIDERS = [...V3_PROVIDERS, "scrapfly", "jina"] as const satisfies readonly ProviderId[];
 export type MatrixProviderId = (typeof MATRIX_PROVIDERS)[number];
 
 export const MATRIX_V3 = "results/campaign-v3/settings-matrix.json";

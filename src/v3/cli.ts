@@ -29,6 +29,7 @@ const { values, positionals } = parseArgs({
   options: {
     campaign: { type: "string" },
     from: { type: "string" },
+    inputs: { type: "string" },
     providers: { type: "string" },
     repair: { type: "string" },
     phase: { type: "string", default: "core" },
@@ -113,7 +114,9 @@ async function report(): Promise<void> {
 async function main(cmd: Command): Promise<void> {
   switch (cmd) {
     case "freeze": {
-      const f = await freeze({ repo: REPO, campaign: campaign ?? "", from: values.from });
+      const inputs = values.inputs ?? "v3.2";
+      if (inputs !== "v3.2" && inputs !== "v3.3") throw new Error(`--inputs is v3.2 or v3.3: ${inputs}`);
+      const f = await freeze({ repo: REPO, campaign: campaign ?? "", from: values.from, inputs });
       out({ manifest: f.paths.manifest, manifestSha256: f.manifestSha256, core: { tasks: f.manifest.core.tasks, bySource: f.manifest.core.bySource, byLabel: f.manifest.core.byLabel, skipped: f.manifest.core.skipped }, pilot: f.manifest.pilot.taskIds });
       return;
     }

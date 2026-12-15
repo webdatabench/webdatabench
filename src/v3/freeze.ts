@@ -8,7 +8,7 @@ import { z } from "zod";
 import { gateField } from "./grading.ts";
 import type { KeyField, Label } from "./match.ts";
 import { allocate, LABELS, POOL_SOURCES, unitOf, type PoolSource } from "./pool.ts";
-import { RECOMMENDED_FILES, RECOMMENDED_FILES_V31 } from "./lanes.ts";
+import { RECOMMENDED_FILES, RECOMMENDED_FILES_V31, RECOMMENDED_FILES_V33 } from "./lanes.ts";
 import { MATRIX_V32 } from "./matrix.ts";
 import { V3_TASK_BOUNDS, v3TaskSchema, type V3Task } from "./task.ts";
 
@@ -453,12 +453,32 @@ export const FREEZE_INPUTS = [
   ...RECOMMENDED_FILES,
 ] as const;
 
+export const WORKSHEET_V33 = "results/campaign-v3/budget-worksheet-v3.3.md";
+/**
+ * Inputs of a v3.3 freeze: the later add-on run that makes Spider runnable on a posted campaign's tasks. The same
+ * screening files and v3.2 settings matrix; the v3.3 worksheet (Spider's run verdict and wallet cap) and its balance
+ * read take the v3.2 worksheet's place, and Spider's recommended-lane file joins the six. Chosen with `inputs: "v3.3"`;
+ * a freeze without it pins FREEZE_INPUTS, as before.
+ */
+export const FREEZE_INPUTS_V33 = [
+  "results/campaign-v3/candidates.jsonl",
+  "results/campaign-v3/split.json",
+  "results/campaign-v3/pool.json",
+  "results/campaign-v3/gradability.json",
+  MATRIX_V32,
+  WORKSHEET_V33,
+  "results/campaign-v3/balances-20261215.json",
+  ...RECOMMENDED_FILES_V33,
+] as const;
+export const INPUT_SETS = { "v3.2": FREEZE_INPUTS, "v3.3": FREEZE_INPUTS_V33 } as const;
+export type InputSet = keyof typeof INPUT_SETS;
+
 /**
  * The affordability worksheet a frozen campaign was planned with. Campaigns frozen before v3.1 list the original
  * worksheet among their inputs; later ones list the v3.1 worksheet. Earlier campaigns keep reading their own bytes.
  */
 export function worksheetOf(manifest: { readonly inputs: Readonly<Record<string, string>> }): string {
-  const found = [WORKSHEET_V32, WORKSHEET_V31, WORKSHEET_V3].filter((p) => p in manifest.inputs);
+  const found = [WORKSHEET_V33, WORKSHEET_V32, WORKSHEET_V31, WORKSHEET_V3].filter((p) => p in manifest.inputs);
   const first = found[0];
   if (!first) throw new Error("the freeze manifest lists no budget worksheet");
   return first;
@@ -513,7 +533,7 @@ async function allowedCoreOf(repo: string, source: string) {
  * source campaign's provider-eligible core after its controls, and the pilot is its pilot, so new code and inputs
  * rerun the same tasks under a new implementation hash.
  */
-export async function freeze({ repo, campaign, seed = DRAW_SEED, now = new Date(), from }: { repo: string; campaign: string; seed?: string; now?: Date; from?: string }) {
+export async function freeze({ repo, campaign, seed = DRAW_SEED, now = new Date(), from, inputs: inputSet = "v3.2" }: { repo: string; campaign: string; seed?: string; now?: Date; from?: string; inputs?: InputSet }) {
   const paths = campaignPaths(repo, campaign);
   for (const p of [paths.core, paths.pilot, paths.manifest]) if (await exists(p)) throw new Error(`refusing to overwrite ${relative(repo, p)}: campaign ${campaign} is already frozen`);
   const read = (p: string) => readFile(join(repo, p), "utf8");
@@ -533,7 +553,7 @@ export async function freeze({ repo, campaign, seed = DRAW_SEED, now = new Date(
   if (pilot.tasks.some((t) => coreIds.has(t.task.id))) throw new Error("a pilot task is in the core");
   const coreBody = `${JSON.stringify(core.tasks, null, 2)}\n`;
   const pilotBody = `${JSON.stringify(pilot.tasks, null, 2)}\n`;
-  const inputs = await hashFiles(repo, FREEZE_INPUTS);
+  const inputs = await hashFiles(repo, INPUT_SETS[inputSet]);
   const implementation = await hashFiles(repo, await implementationFiles(repo));
   const manifest = {
     profile: "v3",
