@@ -8,7 +8,7 @@ Providers, researchers and users are all welcome here. Most pull requests fall i
 2. Add list prices to `src/adapters/pricing.ts`, with the source URL and the date you read them.
 3. Write `providers/<id>.config.md`: the endpoints, the default lane, and a recommended lane if your docs suggest different settings.
 4. Add the key name to `.env.example`.
-5. Run `npm test`. The adapter tests run with no network.
+5. Run `scripts/ci.sh`. It runs the leak checks, the tests and the site build, the same checks the maintainers run on every pull request. The adapter tests run with no network.
 
 The maintainers run the new provider in the next campaign. Your adapter gets no early or private runs.
 
