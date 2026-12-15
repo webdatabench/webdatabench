@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chooseFields, drawCore, drawPilot, drawReplacements, FREEZE_INPUTS, freeze, instructionFor, loadFrozen, parseCandidates, DRAW_SEED, type AdmittedRow } from "./freeze.ts";
+import { chooseFields, drawCore, drawPilot, drawReplacements, FREEZE_INPUTS, freeze, instructionFor, loadFrozen, parseCandidates, DRAW_SEED, REDACTED_INPUTS, type AdmittedRow } from "./freeze.ts";
 import { gateField } from "./grading.ts";
 import { MATRIX_V32 } from "./matrix.ts";
 import { POOL_SOURCES } from "./pool.ts";
@@ -178,4 +178,36 @@ test("a derived freeze reruns the source's provider-eligible core and pilot unde
   } finally {
     await rm(repo, { recursive: true, force: true });
   }
+});
+
+test("a frozen input the public export redacted holds only as the redaction the list names, and the posted campaigns load", async () => {
+  const repo = await scratchRepo();
+  try {
+    await freeze({ repo, campaign: "red-camp" });
+    const file = FREEZE_INPUTS[0];
+    const frozenBytes = await readFile(join(repo, file));
+    const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
+    const redacted = `${frozenBytes.toString("utf8")}\n`;
+    await writeFile(join(repo, file), redacted);
+    // Changed bytes with no redaction entry: refused.
+    await assert.rejects(loadFrozen({ repo, campaign: "red-camp", implementation: "may-differ" }), /frozen input changed/);
+    const list = (publicSha256: string | null, frozenSha256 = sha(frozenBytes)) => writeFile(join(repo, REDACTED_INPUTS), JSON.stringify([{ path: file, frozenSha256, publicSha256, note: "test" }]));
+    await mkdir(join(repo, REDACTED_INPUTS, ".."), { recursive: true });
+    await list(sha(redacted));
+    await loadFrozen({ repo, campaign: "red-camp", implementation: "may-differ" });
+    // An entry for other published bytes, or for other frozen bytes, does not cover this file.
+    await list(sha("something else"));
+    await assert.rejects(loadFrozen({ repo, campaign: "red-camp", implementation: "may-differ" }), /frozen input changed/);
+    await list(sha(redacted), sha("other frozen bytes"));
+    await assert.rejects(loadFrozen({ repo, campaign: "red-camp", implementation: "may-differ" }), /frozen input changed/);
+    // A removed file holds only while it is absent.
+    await list(null);
+    await assert.rejects(loadFrozen({ repo, campaign: "red-camp", implementation: "may-differ" }), /frozen input changed/);
+    await rm(join(repo, file));
+    await loadFrozen({ repo, campaign: "red-camp", implementation: "may-differ" });
+  } finally {
+    await rm(repo, { recursive: true, force: true });
+  }
+  // The public tree's posted campaigns load against its own redaction list.
+  for (const campaign of ["20261125", "20261125c"]) await loadFrozen({ repo: REPO, campaign, implementation: "may-differ" });
 });

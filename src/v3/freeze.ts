@@ -571,6 +571,41 @@ const manifestSchema = z.object({
 export type FreezeManifest = z.infer<typeof manifestSchema>;
 
 /**
+ * The public export's list of frozen inputs it redacted (results/campaign-v3/redacted-inputs.json): a withheld
+ * provider's rows taken out of a file, or a withheld provider's own file removed (`publicSha256: null`). Each entry pins
+ * the frozen bytes' hash it was checked against and the hash of the bytes published. A tree without the list (the
+ * private one) has no redactions, so every pin there is strict.
+ */
+export const REDACTED_INPUTS = "results/campaign-v3/redacted-inputs.json";
+const redactionSchema = z.array(z.object({ path: z.string(), frozenSha256: z.string(), publicSha256: z.string().nullable() }).passthrough());
+export type Redaction = z.infer<typeof redactionSchema>[number];
+
+export async function readRedactions(repo: string): Promise<readonly Redaction[]> {
+  try {
+    return redactionSchema.parse(JSON.parse(await readFile(join(repo, REDACTED_INPUTS), "utf8")));
+  } catch (e) {
+    if (e instanceof Error && "code" in e && e.code === "ENOENT") return [];
+    throw e;
+  }
+}
+
+/**
+ * Whether a frozen input still holds its pin: its bytes hash to the pin, or the redaction list names exactly this
+ * redaction of the pinned bytes (the published hash, or a removed file that is indeed absent). Nothing else passes.
+ */
+export async function inputHolds({ repo, file, hash, redactions }: { repo: string; file: string; hash: string; redactions: readonly Redaction[] }): Promise<boolean> {
+  let actual: string | null;
+  try {
+    actual = createHash("sha256").update(await readFile(join(repo, file))).digest("hex");
+  } catch (e) {
+    if (!(e instanceof Error && "code" in e && e.code === "ENOENT")) throw e;
+    actual = null;
+  }
+  if (actual === hash) return true;
+  return redactions.some((r) => r.path === file && r.frozenSha256 === hash && r.publicSha256 === actual);
+}
+
+/**
  * Loads a frozen campaign and checks its bytes: the task files and every input must match the manifest. With
  * `implementation: "must-match"` (controls and the core run) the implementation must too; the pilot may run fixed code.
  */
@@ -581,8 +616,8 @@ export async function loadFrozen({ repo, campaign, implementation }: { repo: str
   const coreBody = await readFile(paths.core, "utf8");
   const pilotBody = await readFile(paths.pilot, "utf8");
   if (sha(coreBody) !== manifest.core.sha256 || sha(pilotBody) !== manifest.pilot.sha256) throw new Error("frozen task files changed since the freeze");
-  const inputs = await hashFiles(repo, Object.keys(manifest.inputs));
-  for (const [file, hash] of Object.entries(manifest.inputs)) if (inputs.files[file] !== hash) throw new Error(`frozen input changed: ${file}`);
+  const redactions = await readRedactions(repo);
+  for (const [file, hash] of Object.entries(manifest.inputs)) if (!(await inputHolds({ repo, file, hash, redactions }))) throw new Error(`frozen input changed: ${file}`);
   const current = await hashFiles(repo, await implementationFiles(repo));
   const implementationMatches = current.sha256 === manifest.implementation.sha256;
   if (implementation === "must-match" && !implementationMatches) {
