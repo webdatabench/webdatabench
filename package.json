@@ -6,7 +6,7 @@
   "description": "Search, scrape, map and crawl APIs for AI agents, graded by whether the job got done.",
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "node --experimental-strip-types --test --test-concurrency=4 src/**/*.test.ts measure/*.test.ts",
+    "test": "node --experimental-strip-types --test --test-concurrency=4 --test-timeout=180000 --test-force-exit src/**/*.test.ts measure/*.test.ts",
     "tasks:generate": "node --experimental-strip-types src/tasks/search/generate.ts",
     "tasks:verify": "node --experimental-strip-types src/tasks/verify.ts --refresh",
     "fixtures:tasks": "node --experimental-strip-types src/tasks/fixture-cli.ts",

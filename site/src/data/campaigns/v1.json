@@ -1,0 +1,561 @@
+{
+ "format": 1,
+ "id": "v1",
+ "name": "v1",
+ "about": [
+  "OpenCore's first campaign, on a smaller set of tasks. Later campaigns changed the tasks, so a score that moved between campaigns says nothing about the provider."
+ ],
+ "ranBy": {
+  "name": "OpenCore",
+  "url": "https://github.com/opencoredev/scraping-bench"
+ },
+ "model": "Claude Haiku 5.5",
+ "from": "2026-10-17",
+ "to": "2026-10-17",
+ "providers": [
+  {
+   "id": "browserbase",
+   "name": "Browserbase"
+  },
+  {
+   "id": "linkup",
+   "name": "Linkup"
+  },
+  {
+   "id": "contextdev",
+   "name": "Context.dev"
+  },
+  {
+   "id": "firecrawl",
+   "name": "Firecrawl"
+  },
+  {
+   "id": "scrapfly",
+   "name": "Scrapfly"
+  },
+  {
+   "id": "jina",
+   "name": "Jina"
+  },
+  {
+   "id": "spider",
+   "name": "Spider"
+  },
+  {
+   "id": "tinyfish",
+   "name": "TinyFish"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "scrape",
+   "campaign": "wb-20261017-final",
+   "runId": "wb-20261017-final",
+   "date": "2026-10-17",
+   "tasks": 60,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Every provider ran the same 60 tasks once, with at most 2 calls, 60 seconds and $0.10 a task.",
+   "intervalNote": "The 95% interval comes from resampling whole sites, so tasks on one site count together.",
+   "cost": {
+    "label": "per finished task",
+    "note": "API and model spend on every task, failures included, divided by the tasks the agent finished."
+   },
+   "rows": [
+    {
+     "provider": "browserbase",
+     "rate": 0.8166666666666667,
+     "successes": 49,
+     "tasks": 60,
+     "ci": [
+      0.78,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.011197938775510207,
+     "medianMs": 3268.019280999957,
+     "p95Ms": null,
+     "responseRate": 0.6727272727272727,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0.9,
+     "successes": 54,
+     "tasks": 60,
+     "ci": [
+      0.9,
+      0.9
+     ],
+     "tier": "top",
+     "costUsd": 0.00596003703703704,
+     "medianMs": 3391.3508770000044,
+     "p95Ms": null,
+     "responseRate": 0.9090909090909091,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.9,
+      "ci": [
+       0.9,
+       0.9
+      ],
+      "settings": "the settings its docs recommend"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "contextdev",
+     "rate": 0.9166666666666666,
+     "successes": 55,
+     "tasks": 60,
+     "ci": [
+      0.9,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.007233145454545448,
+     "medianMs": 3748.5406289999955,
+     "p95Ms": null,
+     "responseRate": 0.9272727272727272,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.9166666666666666,
+      "ci": [
+       0.9,
+       1
+      ],
+      "settings": "the settings its docs recommend"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.9,
+     "successes": 54,
+     "tasks": 60,
+     "ci": [
+      0.9,
+      0.9
+     ],
+     "tier": "top",
+     "costUsd": 0.012154962962962966,
+     "medianMs": 3254.0725804999965,
+     "p95Ms": null,
+     "responseRate": 0.9272727272727272,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.8166666666666667,
+      "ci": [
+       0.8,
+       0.9
+      ],
+      "settings": "the settings its docs recommend"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "scrapfly",
+     "rate": 0.8833333333333333,
+     "successes": 53,
+     "tasks": 60,
+     "ci": [
+      0.8,
+      0.9
+     ],
+     "tier": "top",
+     "costUsd": 0.0060683396226415085,
+     "medianMs": 4983.281059000001,
+     "p95Ms": null,
+     "responseRate": 0.7818181818181819,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.9166666666666666,
+      "ci": [
+       0.9,
+       1
+      ],
+      "settings": "the settings its docs recommend"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "jina",
+     "rate": 0.8666666666666667,
+     "successes": 52,
+     "tasks": 60,
+     "ci": [
+      0.6,
+      0.92
+     ],
+     "tier": "top",
+     "costUsd": 0.005697351923076923,
+     "medianMs": 3823.9309265000047,
+     "p95Ms": null,
+     "responseRate": 0.9272727272727272,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.8666666666666667,
+      "ci": [
+       0.6,
+       0.92
+      ],
+      "settings": "the settings its docs recommend"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "spider",
+     "rate": 0.2,
+     "successes": 12,
+     "tasks": 60,
+     "ci": [
+      0.04,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.024751607249999998,
+     "medianMs": 4554.847225000005,
+     "p95Ms": null,
+     "responseRate": 0.18181818181818182,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 0.9,
+     "successes": 54,
+     "tasks": 60,
+     "ci": [
+      0.8,
+      0.92
+     ],
+     "tier": "top",
+     "costUsd": 0.004336574074074076,
+     "medianMs": 3540.4633119999853,
+     "p95Ms": null,
+     "responseRate": 0.9090909090909091,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0
+    },
+    {
+     "name": "Model given the right page",
+     "rate": 1
+    }
+   ],
+   "gaps": [],
+   "notes": [
+    "Fifty of the 60 pages were on one test site and ten on PyPI. With two sites to resample, the intervals look surer than they are.",
+    "Spider refused the test site's domain, which its filter flags as unsafe. OpenCore recorded that as a domain block and not as a measure of how it scrapes sites it accepts."
+   ]
+  },
+  {
+   "id": "search",
+   "campaign": "wb-20261017-final",
+   "runId": "wb-20261017-final",
+   "date": "2026-10-17",
+   "tasks": 60,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Every provider ran the same 60 tasks once, with at most 3 calls, 60 seconds and $0.10 a task.",
+   "intervalNote": "The 95% interval comes from resampling whole sites, so tasks on one site count together.",
+   "cost": {
+    "label": "per finished task",
+    "note": "API and model spend on every task, failures included, divided by the tasks the agent finished."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.75,
+     "successes": 45,
+     "tasks": 60,
+     "ci": [
+      0.5166666666666667,
+      0.9629629629629629
+     ],
+     "tier": "top",
+     "costUsd": 0.018178666666666662,
+     "medianMs": 5207.56214100006,
+     "p95Ms": null,
+     "responseRate": 0.5471698113207547,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.85,
+     "successes": 51,
+     "tasks": 60,
+     "ci": [
+      0.6896551724137931,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.030411666666666677,
+     "medianMs": 10980.079451999976,
+     "p95Ms": null,
+     "responseRate": 0.4716981132075472,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 0.7333333333333333,
+     "successes": 44,
+     "tasks": 60,
+     "ci": [
+      0.47058823529411764,
+      0.96
+     ],
+     "tier": "top",
+     "costUsd": 0.013118613636363637,
+     "medianMs": 5329.966954500007,
+     "p95Ms": null,
+     "responseRate": 0.4716981132075472,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "browserbase",
+     "rate": 0.38333333333333336,
+     "successes": 23,
+     "tasks": 60,
+     "ci": [
+      0.20967741935483872,
+      0.5882352941176471
+     ],
+     "tier": "below",
+     "costUsd": 0.05970521739130429,
+     "medianMs": 11819.754083000007,
+     "p95Ms": null,
+     "responseRate": 0.018867924528301886,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0.8333333333333334,
+     "successes": 50,
+     "tasks": 60,
+     "ci": [
+      0.6538461538461539,
+      0.9714285714285714
+     ],
+     "tier": "top",
+     "costUsd": 0.02551535999999999,
+     "medianMs": 5268.983600500011,
+     "p95Ms": null,
+     "responseRate": 0.6792452830188679,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0.23333333333333334
+    }
+   ],
+   "gaps": [
+    {
+     "provider": "browserbase",
+     "reference": "firecrawl",
+     "difference": -0.4666666666666667,
+     "ci": [
+      -0.6296296296296297,
+      -0.31666666666666665
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "map",
+   "campaign": "wb-20261017-final",
+   "runId": "wb-20261017-final",
+   "date": "2026-10-17",
+   "tasks": 15,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Every provider ran the same 15 tasks once, with at most 2 calls, 120 seconds and $0.25 a task.",
+   "intervalNote": "The 95% interval comes from resampling whole sites, so tasks on one site count together.",
+   "cost": {
+    "label": "per finished task",
+    "note": "API and model spend on every task, failures included, divided by the tasks the agent finished."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.4666666666666667,
+     "successes": 7,
+     "tasks": 15,
+     "ci": [
+      0.1111111111111111,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.018417428571428567,
+     "medianMs": 6050.7148959999995,
+     "p95Ms": null,
+     "responseRate": 0.2,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.4,
+     "successes": 6,
+     "tasks": 15,
+     "ci": [
+      0.10714285714285714,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.033462166666666675,
+     "medianMs": 10922.552734999997,
+     "p95Ms": null,
+     "responseRate": 0.2,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0
+    }
+   ],
+   "gaps": [],
+   "notes": [
+    "The test site was new, so no provider could have indexed it. Map services returned few or no links for it."
+   ]
+  },
+  {
+   "id": "crawl",
+   "campaign": "wb-20261017-final",
+   "runId": "wb-20261017-final",
+   "date": "2026-10-17",
+   "tasks": 10,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Every provider ran the same 10 tasks once, with at most 1 call, 600 seconds and $2.00 a task.",
+   "intervalNote": "The 95% interval comes from resampling whole sites, so tasks on one site count together.",
+   "cost": {
+    "label": "per finished task",
+    "note": "API and model spend on every task, failures included, divided by the tasks the agent finished."
+   },
+   "rows": [
+    {
+     "provider": "scrapfly",
+     "rate": 0.7,
+     "successes": 7,
+     "tasks": 10,
+     "ci": [
+      0,
+      0.9545454545454546
+     ],
+     "tier": "top",
+     "costUsd": 0.028825142857142855,
+     "medianMs": 14468.681247,
+     "p95Ms": null,
+     "responseRate": null,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.5,
+     "successes": 5,
+     "tasks": 10,
+     "ci": [
+      0,
+      0.6818181818181818
+     ],
+     "tier": "top",
+     "costUsd": 0.1421524,
+     "medianMs": 60400.72814899997,
+     "p95Ms": null,
+     "responseRate": null,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "contextdev",
+     "rate": 0.6,
+     "successes": 6,
+     "tasks": 10,
+     "ci": [
+      0,
+      0.8181818181818182
+     ],
+     "tier": "top",
+     "costUsd": 0.07584266666666667,
+     "medianMs": 18317.32935949999,
+     "p95Ms": null,
+     "responseRate": null,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0
+    }
+   ],
+   "gaps": [],
+   "notes": [
+    "Firecrawl's time includes waiting out the request limit on its free plan."
+   ]
+  }
+ ],
+ "sources": [
+  "site/src/data/results-v1.json",
+  "results/wb-20261017-final"
+ ]
+}

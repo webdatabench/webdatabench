@@ -1,0 +1,93 @@
+import { z } from "zod";
+
+/**
+ * One campaign file, as the site draws it and as /data/<id>.json serves it. Files live in src/data/campaigns/ and
+ * every page reads them from there, so a new campaign is a new file. See src/data/campaigns/README.md.
+ */
+
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const interval = z.tuple([z.number(), z.number()]);
+
+/** Set when a provider's row was measured after the rest of its track, on the same frozen tasks. */
+const laterRun = z.object({ campaign: z.string(), date: day, note: z.string() });
+
+export const rowSchema = z.object({
+  provider: z.string(),
+  /** The score, 0 to 1. Null only on a track ranked by time that has no pass rate. */
+  rate: z.number().min(0).max(1),
+  successes: z.number().nullable(),
+  tasks: z.number().int(),
+  /** The 95% interval on `rate`. Null when the run's report gives none. */
+  ci: interval.nullable(),
+  /** "below" when the gap to the best provider clears chance. Null when the run did not test the gap. */
+  tier: z.enum(["top", "below"]).nullable(),
+  /** US dollars, in the unit the track's `cost.label` names. */
+  costUsd: z.number().nullable(),
+  medianMs: z.number().nullable(),
+  p95Ms: z.number().nullable(),
+  /** Share of tasks whose raw API response already held every answer, before any model read it. */
+  responseRate: z.number().nullable(),
+  settings: z.string(),
+  /** The same tasks under the settings the provider's own docs recommend, when that lane ran. */
+  recommended: z.object({ rate: z.number(), ci: interval.nullable(), settings: z.string() }).nullable(),
+  breakdown: z.array(z.object({ name: z.string(), pass: z.number().int(), total: z.number().int() })),
+  laterRun: laterRun.nullable(),
+});
+
+const absent = z.object({ provider: z.string(), reason: z.string() });
+
+export const trackSchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  /** The harness campaign this track's calls were logged under, such as 20261128d. */
+  campaign: z.string(),
+  runId: z.string(),
+  date: day,
+  tasks: z.number().int(),
+  /** Which number ranks the rows: the pass rate, or the median call time when every provider passed everything. */
+  rankBy: z.enum(["rate", "medianMs"]),
+  scoreLabel: z.string(),
+  scoreNote: z.string(),
+  intervalNote: z.string(),
+  cost: z.object({ label: z.string(), note: z.string() }),
+  rows: z.array(rowSchema),
+  /** Started but stopped before every shared task, so no score counts. */
+  unranked: z.array(absent),
+  /** Never called in this track. */
+  notRun: z.array(absent),
+  controls: z.array(z.object({ name: z.string(), rate: z.number() })),
+  /** Gaps to the best provider whose 95% interval excludes zero. */
+  gaps: z.array(z.object({ provider: z.string(), reference: z.string(), difference: z.number(), ci: interval })),
+  notes: z.array(z.string()),
+});
+
+export const campaignSchema = z.object({
+  format: z.literal(1),
+  id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/),
+  name: z.string(),
+  /** One or two plain paragraphs the campaign page opens with. */
+  about: z.array(z.string()).min(1),
+  ranBy: z.object({ name: z.string(), url: z.url() }),
+  model: z.string(),
+  from: day,
+  to: day,
+  providers: z.array(z.object({ id: z.string(), name: z.string() })),
+  tracks: z.array(trackSchema).min(1),
+  /** The harness files this one was built from, as paths in the repository. */
+  sources: z.array(z.string()),
+});
+
+/** Rows measured after a campaign on its frozen tasks. Merged into that campaign, each marked as a later run. */
+export const addonSchema = z.object({
+  format: z.literal(1),
+  addsTo: z.string(),
+  campaign: z.string(),
+  date: day,
+  note: z.string(),
+  providers: z.array(z.object({ id: z.string(), name: z.string() })),
+  tracks: z.array(z.object({ id: z.string(), rows: z.array(rowSchema.omit({ laterRun: true })) })),
+});
+
+export type Campaign = z.infer<typeof campaignSchema>;
+export type CampaignTrack = z.infer<typeof trackSchema>;
+export type Row = z.infer<typeof rowSchema>;
+export type Addon = z.infer<typeof addonSchema>;

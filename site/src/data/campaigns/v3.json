@@ -1,0 +1,2045 @@
+{
+ "format": 1,
+ "id": "v3",
+ "name": "v3",
+ "about": [
+  "OpenCore ran this campaign. Five tracks give an agent one provider and a task on the live web. Six more call each provider directly, on hosted test pages whose answers are known.",
+  "The scrape pages are store listings, package registries, code hosts, forums and social posts, with keys read from each site's own live API. Each provider ran on its default settings, with a second lane for the settings its own docs recommend. Providers the operator held no account or credit for were not run, and each is listed with the reason the run recorded."
+ ],
+ "ranBy": {
+  "name": "OpenCore",
+  "url": "https://github.com/opencoredev/scraping-bench"
+ },
+ "model": "Claude Haiku 5.5",
+ "from": "2026-11-25",
+ "to": "2026-12-02",
+ "providers": [
+  {
+   "id": "browserbase",
+   "name": "Browserbase"
+  },
+  {
+   "id": "contextdev",
+   "name": "Context.dev"
+  },
+  {
+   "id": "firecrawl",
+   "name": "Firecrawl"
+  },
+  {
+   "id": "linkup",
+   "name": "Linkup"
+  },
+  {
+   "id": "string",
+   "name": "String"
+  },
+  {
+   "id": "tinyfish",
+   "name": "TinyFish"
+  },
+  {
+   "id": "spider",
+   "name": "Spider"
+  },
+  {
+   "id": "scrapfly",
+   "name": "Scrapfly"
+  },
+  {
+   "id": "jina",
+   "name": "Jina Reader"
+  },
+  {
+   "id": "you",
+   "name": "You.com"
+  },
+  {
+   "id": "exa",
+   "name": "Exa"
+  },
+  {
+   "id": "tavily",
+   "name": "Tavily"
+  },
+  {
+   "id": "brightdata",
+   "name": "Bright Data"
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "scrape",
+   "campaign": "20261125",
+   "runId": "wb-v3-20261125-core",
+   "date": "2026-11-25",
+   "tasks": 59,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Each page asks for three fields, and all three must match. The agent ran every task 3 times on default settings, so a score is the mean of 3 runs. Keys were read from each site's own live API while the run was going.",
+   "intervalNote": "The 95% interval comes from resampling whole sites, so tasks on one site count together.",
+   "cost": {
+    "label": "per finished task",
+    "note": "What the provider charged for every call, failures included, divided by the tasks the agent finished. The model's own cost is not in it."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.9943502824858756,
+     "successes": 58.666666666666664,
+     "tasks": 59,
+     "ci": [
+      0.9788359788359788,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.002212499999999998,
+     "medianMs": 2573.4089119997807,
+     "p95Ms": 6627.901680800272,
+     "responseRate": 1,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.9209039548022598,
+      "ci": [
+       0.7814207650273224,
+       1
+      ],
+      "settings": "mainContentOnly"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 0.864406779661017,
+     "successes": 51,
+     "tasks": 59,
+     "ci": [
+      0.6481209150326798,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.0007823529411764711,
+     "medianMs": 569.8610709999921,
+     "p95Ms": 1838.6912151001857,
+     "responseRate": 0.7796610169491526,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 1,
+      "ci": [
+       1,
+       1
+      ],
+      "settings": "executeJS, waitUntil: networkidle"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.6949152542372882,
+     "successes": 41,
+     "tasks": 59,
+     "ci": [
+      0.4647761569416499,
+      0.9152542372881355
+     ],
+     "tier": "below",
+     "costUsd": 0.007682926829268297,
+     "medianMs": 2621.561400000006,
+     "p95Ms": 4784.114803400044,
+     "responseRate": 0.6271186440677966,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 0.43502824858757067,
+     "successes": 25.666666666666668,
+     "tasks": 59,
+     "ci": [
+      0.22413557565479555,
+      0.6666666666666667
+     ],
+     "tier": "below",
+     "costUsd": 0,
+     "medianMs": 2933.728711999953,
+     "p95Ms": 14090.176723400498,
+     "responseRate": 0.4745762711864407,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0.3728813559322034,
+     "successes": 22,
+     "tasks": 59,
+     "ci": [
+      0.12162162162162163,
+      0.625
+     ],
+     "tier": "below",
+     "costUsd": 0.00431818181818182,
+     "medianMs": 741.1216639997438,
+     "p95Ms": 5894.126610099847,
+     "responseRate": 0.3728813559322034,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.3389830508474576,
+      "ci": [
+       0.08163265306122448,
+       0.6078644501278769
+      ],
+      "settings": "renderJs"
+     },
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "browserbase",
+     "rate": 0.3559322033898305,
+     "successes": 21,
+     "tasks": 59,
+     "ci": [
+      0.1,
+      0.6181818181818182
+     ],
+     "tier": null,
+     "costUsd": 0.011238095238095247,
+     "medianMs": 662.9590169999865,
+     "p95Ms": 1493.0742889999817,
+     "responseRate": 0.3559322033898305,
+     "settings": "redirects followed",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": {
+      "campaign": "20261125c",
+      "date": "2026-11-25",
+      "note": "Rerun on the same 59 tasks with redirects followed. Its Fetch endpoint does not follow them unless asked, and 6 calls in the first run came back as a redirect."
+     }
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "spider",
+     "reason": "balance (about 5 worst-case calls) and no v3 settings-matrix row"
+    },
+    {
+     "provider": "scrapfly",
+     "reason": "balance (36 worst-case calls) and no v3 settings-matrix row"
+    },
+    {
+     "provider": "jina",
+     "reason": "balance (77 worst-case calls) and no v3 settings-matrix row"
+    },
+    {
+     "provider": "you",
+     "reason": "further calls not authorized since v2, and no v3 settings-matrix row"
+    },
+    {
+     "provider": "exa",
+     "reason": "no account (signup blocked by a captcha)"
+    },
+    {
+     "provider": "tavily",
+     "reason": "no account (signup blocked by a captcha)"
+    },
+    {
+     "provider": "brightdata",
+     "reason": "no account (signup asked for a ZIP-code form)"
+    },
+    {
+     "provider": "perplexity",
+     "reason": "no account (signup blocked by a captcha)"
+    }
+   ],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0.03389830508474576
+    },
+    {
+     "name": "Model given the right page",
+     "rate": 0.9830508474576272
+    }
+   ],
+   "gaps": [
+    {
+     "provider": "firecrawl",
+     "reference": "contextdev",
+     "difference": -0.2994350282485876,
+     "ci": [
+      -0.5297619047619048,
+      -0.0773809523809524
+     ]
+    },
+    {
+     "provider": "tinyfish",
+     "reference": "contextdev",
+     "difference": -0.559322033898305,
+     "ci": [
+      -0.770118825722274,
+      -0.3229125330687831
+     ]
+    },
+    {
+     "provider": "linkup",
+     "reference": "contextdev",
+     "difference": -0.6214689265536724,
+     "ci": [
+      -0.8727344877344877,
+      -0.3696969696969697
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "search",
+   "campaign": "20261128d",
+   "runId": "wb-v3t-search-20261128d-core",
+   "date": "2026-11-28",
+   "tasks": 39,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Scored on the 39 tasks every ranked provider ran, out of 48 frozen. The agent ran each one three times, so a score covers 117 runs.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per answered task",
+    "note": "This report divides provider spend by the tasks the raw response answered, with no agent in the loop. A provider whose responses answered none has no cost here."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.17094017094017094,
+     "successes": null,
+     "tasks": 39,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.1716,
+     "medianMs": 2055.4865430000063,
+     "p95Ms": 4326.648797000002,
+     "responseRate": 0.02564102564102564,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 0.042735042735042736,
+     "successes": null,
+     "tasks": 39,
+     "ci": null,
+     "tier": null,
+     "costUsd": null,
+     "medianMs": 14015.330677000107,
+     "p95Ms": 18777.92989499995,
+     "responseRate": 0,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.2222222222222222,
+     "successes": null,
+     "tasks": 39,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.25333333333333347,
+     "medianMs": 3134.886592999799,
+     "p95Ms": 5909.954222999979,
+     "responseRate": 0.07692307692307693,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 0.3247863247863248,
+     "successes": null,
+     "tasks": 39,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0,
+     "medianMs": 2020.3783939999994,
+     "p95Ms": 4524.159487000201,
+     "responseRate": 0.10256410256410256,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0.5128205128205128,
+     "successes": null,
+     "tasks": 39,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.01526315789473685,
+     "medianMs": 1647.5981670001056,
+     "p95Ms": 1964.1686559999362,
+     "responseRate": 0.48717948717948717,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its remaining free Search quota can't be read and paid plans bill Search overage, so free credit can't be guaranteed"
+    }
+   ],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0
+    },
+    {
+     "name": "Model given the right page",
+     "rate": 0.8297872340425532
+    }
+   ],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "documents",
+   "campaign": "20261128d",
+   "runId": "wb-v3t-documents-20261128d-core",
+   "date": "2026-11-28",
+   "tasks": 27,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Scored on the 27 tasks every ranked provider ran, out of 40 frozen. The agent ran each one three times, so a score covers 81 runs.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per answered task",
+    "note": "This report divides provider spend by the tasks the raw response answered, with no agent in the loop. A provider whose responses answered none has no cost here."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.9629629629629629,
+     "successes": null,
+     "tasks": 27,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.0022,
+     "medianMs": 1163.6027719999984,
+     "p95Ms": 1383.80189100001,
+     "responseRate": 1,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 0.9753086419753086,
+     "successes": null,
+     "tasks": 27,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.000623076923076923,
+     "medianMs": 381.1447550000157,
+     "p95Ms": 524.4214689999935,
+     "responseRate": 0.48148148148148145,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 0.9876543209876543,
+     "successes": null,
+     "tasks": 27,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0,
+     "medianMs": 1010.8387419999999,
+     "p95Ms": 2913.6793330000073,
+     "responseRate": 1,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0.9135802469135802,
+     "successes": null,
+     "tasks": 27,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.0011250000000000008,
+     "medianMs": 639.0537149999873,
+     "p95Ms": 1038.8235110000242,
+     "responseRate": 0.8888888888888888,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [
+    {
+     "provider": "firecrawl",
+     "reason": "stopped by budget, after 22 of 27 tasks"
+    }
+   ],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its Fetch docs say Fetch can't convert PDFs"
+    }
+   ],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0
+    },
+    {
+     "name": "Model given the right page",
+     "rate": 0.675
+    }
+   ],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "map",
+   "campaign": "20261128d",
+   "runId": "wb-v3t-map-20261128d-core",
+   "date": "2026-11-28",
+   "tasks": 15,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Scored on the 15 tasks every ranked provider ran, out of 15 frozen. The agent ran each one three times, so a score covers 45 runs.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per answered task",
+    "note": "This report divides provider spend by the tasks the raw response answered, with no agent in the loop. A provider whose responses answered none has no cost here."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.8,
+     "successes": null,
+     "tasks": 15,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.00825,
+     "medianMs": 1196.3400970000002,
+     "p95Ms": 4251.756427000015,
+     "responseRate": 0.26666666666666666,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": {
+      "campaign": "20261128e",
+      "date": "2026-11-28",
+      "note": "Run again by itself on the same 15 tasks. Its first run was cut short when two tracks called it at once and it allows one request at a time."
+     }
+    },
+    {
+     "provider": "string",
+     "rate": 0.8888888888888888,
+     "successes": null,
+     "tasks": 15,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.0035227272727272733,
+     "medianMs": 3782.561411999981,
+     "p95Ms": 5927.378,
+     "responseRate": 0.7333333333333333,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.8444444444444444,
+     "successes": null,
+     "tasks": 15,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.0375,
+     "medianMs": 5891.840400999994,
+     "p95Ms": 7724.220645000001,
+     "responseRate": 0.13333333333333333,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "linkup",
+     "reason": "no map endpoint"
+    },
+    {
+     "provider": "tinyfish",
+     "reason": "no map endpoint"
+    },
+    {
+     "provider": "browserbase",
+     "reason": "no map endpoint"
+    }
+   ],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0
+    },
+    {
+     "name": "Model given the right page",
+     "rate": 1
+    }
+   ],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "crawl",
+   "campaign": "20261128d",
+   "runId": "wb-v3t-crawl-20261128d-core",
+   "date": "2026-11-28",
+   "tasks": 10,
+   "rankBy": "rate",
+   "scoreLabel": "Tasks the agent finished",
+   "scoreNote": "Scored on the 10 tasks every ranked provider ran, out of 12 frozen. The agent ran each one three times, so a score covers 30 runs.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per answered task",
+    "note": "This report divides provider spend by the tasks the raw response answered, with no agent in the loop. A provider whose responses answered none has no cost here."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.5,
+     "successes": null,
+     "tasks": 10,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.046200000000000005,
+     "medianMs": 12425.271573999955,
+     "p95Ms": 20841.56446000001,
+     "responseRate": 0.5,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.8666666666666667,
+     "successes": null,
+     "tasks": 10,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.12875,
+     "medianMs": 12957.653738000023,
+     "p95Ms": 29840.245270999992,
+     "responseRate": 0.4,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "string",
+     "reason": "no crawl endpoint (fetch and sitemap only)"
+    },
+    {
+     "provider": "linkup",
+     "reason": "no crawl endpoint"
+    },
+    {
+     "provider": "tinyfish",
+     "reason": "no crawl endpoint"
+    },
+    {
+     "provider": "browserbase",
+     "reason": "no crawl endpoint"
+    }
+   ],
+   "controls": [
+    {
+     "name": "Model with no tool",
+     "rate": 0
+    },
+    {
+     "name": "Model given the right page",
+     "rate": 0.8333333333333334
+    }
+   ],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "speed",
+   "campaign": "20261130a",
+   "runId": "provider-tracks-20261130a-speed",
+   "date": "2026-11-30",
+   "tasks": 30,
+   "rankBy": "medianMs",
+   "scoreLabel": "Median call time",
+   "scoreNote": "Every provider returned all 30 pages right, so this track is ranked by the median time of a call.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per 1,000 pages",
+    "note": "The spend the provider reported, or its list price where it reports none."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 1,
+     "successes": 30,
+     "tasks": 30,
+     "ci": null,
+     "tier": null,
+     "costUsd": 2.2,
+     "medianMs": 1224.0441529999953,
+     "p95Ms": 2134.048096999999,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "docs",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "blog",
+       "pass": 6,
+       "total": 6
+      },
+      {
+       "name": "pricing",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 1,
+     "successes": 30,
+     "tasks": 30,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.3,
+     "medianMs": 334.72487000003457,
+     "p95Ms": 971.07503,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "docs",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "blog",
+       "pass": 6,
+       "total": 6
+      },
+      {
+       "name": "pricing",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 1,
+     "successes": 30,
+     "tasks": 30,
+     "ci": null,
+     "tier": null,
+     "costUsd": 5.000000000000002,
+     "medianMs": 663.6931539999787,
+     "p95Ms": 1037.1163499999998,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "docs",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "blog",
+       "pass": 6,
+       "total": 6
+      },
+      {
+       "name": "pricing",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 1,
+     "successes": 30,
+     "tasks": 30,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.09999999999999996,
+     "medianMs": 928.9519640000071,
+     "p95Ms": 3628.7338390000004,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "docs",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "blog",
+       "pass": 6,
+       "total": 6
+      },
+      {
+       "name": "pricing",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 1,
+     "successes": 30,
+     "tasks": 30,
+     "ci": null,
+     "tier": null,
+     "costUsd": 1.0000000000000007,
+     "medianMs": 458.1626600000018,
+     "p95Ms": 860.0642149999999,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "docs",
+       "pass": 9,
+       "total": 9
+      },
+      {
+       "name": "blog",
+       "pass": 6,
+       "total": 6
+      },
+      {
+       "name": "pricing",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    }
+   ],
+   "controls": [],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "rendering",
+   "campaign": "20261130a",
+   "runId": "provider-tracks-20261130a-rendering",
+   "date": "2026-11-30",
+   "tasks": 16,
+   "rankBy": "rate",
+   "scoreLabel": "Pages returned right",
+   "scoreNote": "One call per page, 16 pages, no agent. A script checks each response.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per 1,000 pages",
+    "note": "The spend the provider reported, or its list price where it reports none."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.25,
+     "successes": 4,
+     "tasks": 16,
+     "ci": null,
+     "tier": null,
+     "costUsd": 2.2,
+     "medianMs": 1368.6995809999935,
+     "p95Ms": 1698.2866029999996,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "js",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "lazy",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "iframe",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "shadow",
+       "pass": 4,
+       "total": 4
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 0,
+     "successes": 0,
+     "tasks": 16,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.3,
+     "medianMs": 318.4573440000022,
+     "p95Ms": 541.0626410000259,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "js",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "lazy",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "iframe",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "shadow",
+       "pass": 0,
+       "total": 4
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.5,
+     "successes": 8,
+     "tasks": 16,
+     "ci": null,
+     "tier": null,
+     "costUsd": 5,
+     "medianMs": 927.3305509999918,
+     "p95Ms": 2312.003439,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "js",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "lazy",
+       "pass": 4,
+       "total": 4
+      },
+      {
+       "name": "iframe",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "shadow",
+       "pass": 4,
+       "total": 4
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 0.25,
+     "successes": 4,
+     "tasks": 16,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.10000000000000003,
+     "medianMs": 1491.477377999996,
+     "p95Ms": 11567.938681,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "js",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "lazy",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "iframe",
+       "pass": 4,
+       "total": 4
+      },
+      {
+       "name": "shadow",
+       "pass": 0,
+       "total": 4
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0,
+     "successes": 0,
+     "tasks": 16,
+     "ci": null,
+     "tier": null,
+     "costUsd": 1.0000000000000004,
+     "medianMs": 443.1780399999989,
+     "p95Ms": 760.8655220000073,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "js",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "lazy",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "iframe",
+       "pass": 0,
+       "total": 4
+      },
+      {
+       "name": "shadow",
+       "pass": 0,
+       "total": 4
+      }
+     ],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    }
+   ],
+   "controls": [],
+   "gaps": [],
+   "notes": [
+    "TinyFish: 1 of 16 calls failed (timeout), counted as a miss."
+   ]
+  },
+  {
+   "id": "fidelity",
+   "campaign": "20261130a",
+   "runId": "provider-tracks-20261130a-fidelity",
+   "date": "2026-11-30",
+   "tasks": 21,
+   "rankBy": "rate",
+   "scoreLabel": "Pages returned right",
+   "scoreNote": "One call per page, 21 pages, no agent. A script checks each response.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per 1,000 pages",
+    "note": "The spend the provider reported, or its list price where it reports none."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.8571428571428571,
+     "successes": 18,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 2.2,
+     "medianMs": 1105.277258999995,
+     "p95Ms": 1459.7780150000035,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "product-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "links",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "boilerplate",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "deep-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "accents",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 0.8571428571428571,
+     "successes": 18,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.3,
+     "medianMs": 314.7105850000007,
+     "p95Ms": 406.8775870000245,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "product-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "links",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "boilerplate",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "deep-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "accents",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 1,
+     "successes": 21,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 5.000000000000001,
+     "medianMs": 578.2710239999869,
+     "p95Ms": 966.6995960000204,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "product-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "links",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "boilerplate",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "deep-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "accents",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 0.7142857142857143,
+     "successes": 15,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.10000000000000002,
+     "medianMs": 1052.984490999981,
+     "p95Ms": 3452.3263929999994,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "product-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-table",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "links",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "boilerplate",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "deep-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "accents",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0.5714285714285714,
+     "successes": 12,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 1.0000000000000004,
+     "medianMs": 449.0043089999963,
+     "p95Ms": 723.2164520000006,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "product-table",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "pricing-table",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "links",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "boilerplate",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "deep-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "accents",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    }
+   ],
+   "controls": [],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "freshness",
+   "campaign": "20261130a",
+   "runId": "provider-tracks-20261130a-freshness",
+   "date": "2026-11-30",
+   "tasks": 12,
+   "rankBy": "rate",
+   "scoreLabel": "Pages returned right",
+   "scoreNote": "One call per page, 12 pages, no agent. A script checks each response.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per 1,000 pages",
+    "note": "The spend the provider reported, or its list price where it reports none."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.75,
+     "successes": 9,
+     "tasks": 12,
+     "ci": null,
+     "tier": null,
+     "costUsd": 2.2,
+     "medianMs": 1187.9213970000856,
+     "p95Ms": 5072.355874999892,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "revision",
+       "pass": 9,
+       "total": 12
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 1,
+     "successes": 12,
+     "tasks": 12,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.3,
+     "medianMs": 314.8074290000368,
+     "p95Ms": 718.8397240000777,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "revision",
+       "pass": 12,
+       "total": 12
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.75,
+     "successes": 9,
+     "tasks": 12,
+     "ci": null,
+     "tier": null,
+     "costUsd": 4.999999999999999,
+     "medianMs": 587.2945009998512,
+     "p95Ms": 766.1885139998049,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "revision",
+       "pass": 9,
+       "total": 12
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "tinyfish",
+     "rate": 1,
+     "successes": 12,
+     "tasks": 12,
+     "ci": null,
+     "tier": null,
+     "costUsd": 0.10000000000000003,
+     "medianMs": 919.3093210002407,
+     "p95Ms": 6220.774417999666,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "revision",
+       "pass": 12,
+       "total": 12
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 1,
+     "successes": 12,
+     "tasks": 12,
+     "ci": null,
+     "tier": null,
+     "costUsd": 1.0000000000000002,
+     "medianMs": 541.6786950000096,
+     "p95Ms": 836.0486639998853,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "revision",
+       "pass": 12,
+       "total": 12
+      }
+     ],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    }
+   ],
+   "controls": [],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "extraction",
+   "campaign": "20261202a",
+   "runId": "provider-tracks-20261202a-extraction",
+   "date": "2026-12-02",
+   "tasks": 21,
+   "rankBy": "medianMs",
+   "scoreLabel": "Median call time",
+   "scoreNote": "Every provider returned all 21 pages right, so this track is ranked by the median time of a call.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per 1,000 pages",
+    "note": "The spend the provider reported, or its list price where it reports none."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 1,
+     "successes": 21,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 11.000000000000004,
+     "medianMs": 2555.075391999999,
+     "p95Ms": 4917.846954999999,
+     "responseRate": null,
+     "settings": "price as reported",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "not-on-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "article",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 1,
+     "successes": 21,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 20.000000000000004,
+     "medianMs": 1489.455191000001,
+     "p95Ms": 3143.51943700001,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "not-on-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "article",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 1,
+     "successes": 21,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 50.00000000000001,
+     "medianMs": 1889.4067789999972,
+     "p95Ms": 3334.637495999981,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "not-on-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "article",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 1,
+     "successes": 21,
+     "tasks": 21,
+     "ci": null,
+     "tier": null,
+     "costUsd": 2.000000000000001,
+     "medianMs": 2220.0716040000007,
+     "p95Ms": 2993.048355999985,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "product",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "not-on-page",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "pricing-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "category-list",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "article",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "docs",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    },
+    {
+     "provider": "tinyfish",
+     "reason": "it fills a schema only through its browsing agent, billed per agent step, which is a different product from a single extraction call"
+    }
+   ],
+   "controls": [],
+   "gaps": [],
+   "notes": []
+  },
+  {
+   "id": "extraction-hard",
+   "campaign": "20261202b",
+   "runId": "provider-tracks-20261202b-extraction-hard",
+   "date": "2026-12-02",
+   "tasks": 18,
+   "rankBy": "rate",
+   "scoreLabel": "Pages returned right",
+   "scoreNote": "One call per page, 18 pages, no agent. A script checks each response.",
+   "intervalNote": "This track's report gives no interval, so none is drawn and no gap is called.",
+   "cost": {
+    "label": "per 1,000 pages",
+    "note": "The spend the provider reported, or its list price where it reports none."
+   },
+   "rows": [
+    {
+     "provider": "contextdev",
+     "rate": 0.7777777777777778,
+     "successes": 14,
+     "tasks": 18,
+     "ci": null,
+     "tier": null,
+     "costUsd": 12.833333333333336,
+     "medianMs": 2890.602748999998,
+     "p95Ms": 22898.453506,
+     "responseRate": null,
+     "settings": "price as reported and from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "messy-price",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "messy-specs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "split-price",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "split-columns",
+       "pass": 2,
+       "total": 3
+      },
+      {
+       "name": "units-convert",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units-money",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "string",
+     "rate": 0.8888888888888888,
+     "successes": 16,
+     "tasks": 18,
+     "ci": null,
+     "tier": null,
+     "costUsd": 20.000000000000004,
+     "medianMs": 1382.7109410000048,
+     "p95Ms": 3639.1326169999993,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "messy-price",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "messy-specs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "split-price",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "split-columns",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units-convert",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units-money",
+       "pass": 1,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "firecrawl",
+     "rate": 0.5555555555555556,
+     "successes": 10,
+     "tasks": 18,
+     "ci": null,
+     "tier": null,
+     "costUsd": 50.000000000000014,
+     "medianMs": 1970.845110999995,
+     "p95Ms": 3228.46119,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "messy-price",
+       "pass": 2,
+       "total": 3
+      },
+      {
+       "name": "messy-specs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "split-price",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "split-columns",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "units-convert",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units-money",
+       "pass": 2,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    },
+    {
+     "provider": "linkup",
+     "rate": 0.8333333333333334,
+     "successes": 15,
+     "tasks": 18,
+     "ci": null,
+     "tier": null,
+     "costUsd": 2.000000000000001,
+     "medianMs": 2420.9922430000006,
+     "p95Ms": 3900.412671,
+     "responseRate": null,
+     "settings": "price from its list",
+     "recommended": null,
+     "breakdown": [
+      {
+       "name": "messy-price",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "messy-specs",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "split-price",
+       "pass": 0,
+       "total": 3
+      },
+      {
+       "name": "split-columns",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units-convert",
+       "pass": 3,
+       "total": 3
+      },
+      {
+       "name": "units-money",
+       "pass": 3,
+       "total": 3
+      }
+     ],
+     "laterRun": null
+    }
+   ],
+   "unranked": [],
+   "notRun": [
+    {
+     "provider": "browserbase",
+     "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    },
+    {
+     "provider": "tinyfish",
+     "reason": "it fills a schema only through its browsing agent, billed per agent step, which is a different product from a single extraction call"
+    }
+   ],
+   "controls": [],
+   "gaps": [],
+   "notes": [
+    "Context.dev: 1 of 18 calls failed (network), counted as a miss."
+   ]
+  }
+ ],
+ "sources": [
+  "site/src/data/v3.json",
+  "site/src/data/v3-tracks",
+  "site/src/data/provider-tracks",
+  "results/wb-v3-20261125-core"
+ ]
+}

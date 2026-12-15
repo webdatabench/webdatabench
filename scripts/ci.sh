@@ -24,6 +24,9 @@ fi
 
 step "harness tests"
 npm ci --no-audit --no-fund
+# The page-render tests drive a real browser. On Linux its system libraries come from
+# `npx playwright-core install-deps chromium`, which needs root.
+npx playwright-core install chromium
 npm test
 
 step "site tests and build"

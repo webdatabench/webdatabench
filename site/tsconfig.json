@@ -24,11 +24,16 @@
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "scripts/**/*.mts",
+    "test/campaigns.test.mts",
+    "test/copy.test.mts",
+    "test/v3.test.mts",
+    "test/v3-site-data.test.mts",
+    "test/v21.test.mts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }
