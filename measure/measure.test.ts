@@ -15,6 +15,7 @@ import { parseAnswer, parsesStrictly } from "./parser.ts";
 import { coverage, mainText, probes, sentences } from "./coverage.ts";
 import { gradeRetrieval, inScope, isPageUrl } from "./retrieval.ts";
 import { clusteredInterval, pairedGap } from "./stats.ts";
+import { aggregate, type Row } from "./aggregate.ts";
 
 const scrapeTask: Task = taskSchema.parse({
   id: "scrape-test",
@@ -176,4 +177,45 @@ test("the replay network guard blocks anything but the model proxy", async () =>
     restore();
   }
   assert.deepEqual(events, ["blocked-network-dispatch"]);
+});
+
+test("the replay network guard takes another model endpoint, and still blocks the default one then", async () => {
+  const events: string[] = [];
+  const restore = installReplayNetworkGuard(async (e) => {
+    events.push(`${e.kind} ${e.endpoint}`);
+  }, "http://127.0.0.1:1/v1/chat/completions");
+  try {
+    await assert.rejects(fetch("http://127.0.0.1:8317/v1/chat/completions", { method: "POST" }), /forbidden in replay/);
+    // Port 1 refuses the connection; the guard let the request through, which is what is checked.
+    await assert.rejects(fetch("http://127.0.0.1:1/v1/chat/completions", { method: "POST" }), (e: Error) => !/forbidden in replay/.test(e.message));
+  } finally {
+    restore();
+  }
+  assert.deepEqual(events, ["blocked-network-dispatch http://127.0.0.1:8317/v1/chat/completions", "model-proxy-network-dispatch http://127.0.0.1:1/v1/chat/completions"]);
+});
+
+test("aggregate ranks a track from rows alone, and an added provider leaves the others' numbers as they were", () => {
+  const sites = ["a.test", "b.test", "c.test", "d.test"];
+  const tasks = new Map(sites.map((site, i) => [`t${i}`, { site }]));
+  const row = (provider: string, i: number, success: boolean): Row => ({
+    track: "map", provider, taskId: `t${i}`, site: sites[i] ?? "", family: "docs-url-set", core: true, retrieval: success, firstCallOk: true, bytes: 100, answerOffset: null, coverage: null, noise: null, titles: null,
+    agent: { success, fields: [], parse: "answer", strictParse: true, answer: null, callsServed: 1, argMismatches: 0, pagesRead: 1, bytesRead: 100, hitReadLimit: false, turns: 2, inputTokens: 10, outputTokens: 5, modelUsd: 0.001, modelMs: 1000, providerUsd: 0.002, providerMs: 500 },
+  });
+  const posted = [...sites.map((_, i) => row("one", i, i < 3)), ...sites.map((_, i) => row("two", i, i < 2))];
+  const inputs = (coreProviders: string[]) => {
+    const t = { tasks, core: [...tasks.keys()], full: [...tasks.keys()], coreProviders, fullProviders: [], none: new Map([...tasks.keys()].map((id) => [id, false])) };
+    return { scrape: t, search: t, map: t, crawl: t };
+  };
+  const [before] = aggregate(inputs(["one", "two"]), { rows: posted, control: [] }, ["map"]);
+  assert.equal(before?.leader, "one");
+  assert.deepEqual(before?.providers.map((p) => [p.provider, p.agent.successes, p.tier]), [["one", 3, "top"], ["two", 2, "top"]]);
+  assert.equal(before?.providers[0]?.costPerSuccessUsd, (4 * 0.003) / 3);
+  const [after] = aggregate(inputs(["one", "two", "late"]), { rows: [...posted, ...sites.map((_, i) => row("late", i, true))], control: [] }, ["map"]);
+  assert.equal(after?.leader, "late");
+  for (const p of before?.providers ?? []) {
+    const { tier: _a, ...was } = p;
+    const { tier: _b, ...now } = after?.providers.find((x) => x.provider === p.provider) ?? { tier: "" };
+    assert.deepEqual(now, was);
+  }
+  assert.deepEqual(after?.gaps.map((g) => [g.provider, g.reference, g.difference]), [["one", "late", -0.25], ["two", "late", -0.5]]);
 });
