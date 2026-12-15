@@ -1,0 +1,125 @@
+{
+  "at": "2026-12-15T22:39:54.726Z",
+  "keysFrozen": "2026-10-19",
+  "checked": 8,
+  "drifted": 3,
+  "errors": 1,
+  "tasks": [
+    {
+      "taskId": "fixture-v2-js-19019-2-scrape-js-rendered-field-102",
+      "track": "scrape",
+      "core": true,
+      "agentPass": true,
+      "retrievalPass": true,
+      "drifted": false
+    },
+    {
+      "taskId": "fixture-v2-js-19019-3-scrape-js-rendered-field-102",
+      "track": "scrape",
+      "core": true,
+      "agentPass": true,
+      "retrievalPass": true,
+      "drifted": false
+    },
+    {
+      "taskId": "scrape-pypi-click",
+      "track": "scrape",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": true,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "8.5.0"
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "8.5.1"
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "scrape-pypi-typer",
+      "track": "scrape",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": true,
+      "error": "Project page does not expose latest version 0.29.3 in its heading: https://pypi.org/project/typer/"
+    },
+    {
+      "taskId": "scrape-pypi-pydantic-settings",
+      "track": "scrape",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": true,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.16.0"
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.16.4"
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "scrape-page-https-docs-firecrawl-dev-ai-onboarding-agent-auth",
+      "track": "scrape",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": true,
+      "drifted": false
+    },
+    {
+      "taskId": "scrape-page-https-docs-docker-com-get-started-docker-concepts-running-containers-sharing-local-files",
+      "track": "scrape",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": true,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "Sharing local files with containers"
+          ]
+        }
+      ],
+      "live": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "Keep data with volumes and bind mounts"
+          ]
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "scrape-page-https-docs-browserbase-com-account-enterprise-security",
+      "track": "scrape",
+      "core": true,
+      "agentPass": true,
+      "retrievalPass": true,
+      "drifted": false
+    }
+  ]
+}

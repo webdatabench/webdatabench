@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-15T22:41:07.575Z",
+  "source": "GET https://api.spider.cloud/data/crawl_logs (the account's request log) and GET /data/credits (the wallet), read with the run's own key",
+  "usdPerCredit": 0.0001,
+  "runs": [
+    {
+      "runId": "wb-v2-smoke-scrape-spider-v1",
+      "track": "scrape",
+      "from": "2026-12-15T22:28:29.871Z",
+      "to": "2026-12-15T22:28:35.726Z",
+      "ledger": {
+        "providerCalls": 1,
+        "failedCalls": 0,
+        "reportedUsd": 0.000033,
+        "callsWithNoReportedCost": 0,
+        "reservedForThemUsd": 0
+      },
+      "requestLog": {
+        "rowsInWindow": 2,
+        "matchedCalls": 1,
+        "credits": 0.329349,
+        "usd": 0.000033
+      },
+      "wallet": {
+        "before": 375157.02176,
+        "after": 375156.692411,
+        "usd": 0.000033
+      }
+    },
+    {
+      "runId": "wb-v2-core-scrape-spider-v1",
+      "track": "scrape",
+      "from": "2026-12-15T22:28:37.407Z",
+      "to": "2026-12-15T22:32:41.866Z",
+      "ledger": {
+        "providerCalls": 41,
+        "failedCalls": 0,
+        "reportedUsd": 0.008204,
+        "callsWithNoReportedCost": 0,
+        "reservedForThemUsd": 0
+      },
+      "requestLog": {
+        "rowsInWindow": 49,
+        "matchedCalls": 41,
+        "credits": 82.043056,
+        "usd": 0.008204
+      },
+      "wallet": {
+        "before": 375156.692411,
+        "after": 374522.506874,
+        "usd": 0.063419
+      }
+    }
+  ],
+  "unreported": [],
+  "totals": {
+    "providerCalls": 42,
+    "matchedToRequestLog": 42,
+    "requestLogUsd": 0.008237,
+    "reportedInResponsesUsd": 0.008237,
+    "chargedForCallsWithNoReportedCostUsd": 0,
+    "walletDifferenceUsd": 0.063452,
+    "driftCheck": {
+      "what": "key drift check and reference page copies, fetched through the forward proxy on the same account",
+      "windows": [
+        {
+          "from": "2026-12-15T22:17:08Z",
+          "to": "2026-12-15T22:17:35Z"
+        },
+        {
+          "from": "2026-12-15T22:39:54Z",
+          "to": "2026-12-15T22:40:07Z"
+        }
+      ],
+      "proxyRowsInWindow": 42,
+      "upperBoundUsd": 0.011199,
+      "note": "Other Web Data Bench runs may have used the proxy on this account in the same windows, so this is an upper bound."
+    }
+  },
+  "match": {
+    "calls": "42 of 42 provider calls have their row in the request log",
+    "spendUsd": "0.008237 in the request log = 0.008237 for calls whose response reported a cost (the responses reported 0.008237) + 0 for calls whose response reported none",
+    "wallet": "The balance fell by 0.063452 across the runs. Another Web Data Bench run drew on the same account while these ran, so the balance is an upper bound and the request log is the record."
+  },
+  "summary": "Spider's request log holds a row for 42 of the 42 calls these runs made, and charged 0.0082 USD for them. The responses themselves reported 0.0082 USD. The account balance fell by 0.0635 USD between the first and last reading of each run. Other Web Data Bench runs draw on the same account, so the balance is an upper bound. The key drift check and the reference page copies went through the forward proxy on the same account and cost at most 0.0112 USD. reconciliation.json has each run."
+}

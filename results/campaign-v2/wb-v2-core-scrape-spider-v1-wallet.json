@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-15T22:28:37.407Z",
+    "phase": "before",
+    "modelBackend": "claude-cli",
+    "credits": 375156.692411
+  },
+  {
+    "at": "2026-12-15T22:32:41.866Z",
+    "phase": "after",
+    "credits": 374522.506874
+  }
+]

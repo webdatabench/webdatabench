@@ -1,0 +1,1150 @@
+{
+  "provider": "spider",
+  "track": "scrape",
+  "october": {
+    "run": "wb-v2-full-scrape-spider-v1",
+    "day": "2026-10-19",
+    "agent": "37/40"
+  },
+  "now": {
+    "run": "wb-v2-core-scrape-spider-v1",
+    "day": "2026-12-15",
+    "agent": "35/40"
+  },
+  "flipped": 8,
+  "identicalFirstResponses": 0,
+  "tasks": [
+    {
+      "taskId": "fixture-v2-js-19019-2-scrape-js-rendered-field-102",
+      "flipped": true,
+      "direction": "miss in October, pass now",
+      "why": "Spider's output changed: the answer was in one response and not the other",
+      "october": {
+        "agent": false,
+        "answerInResponse": false,
+        "firstCallOk": false,
+        "bytes": 179,
+        "answered": {
+          "reference": null
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 589,
+        "answered": {
+          "reference": "Calibration-2114903172"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": false,
+      "keyCheck": "same"
+    },
+    {
+      "taskId": "fixture-v2-js-19019-3-scrape-js-rendered-field-102",
+      "flipped": true,
+      "direction": "miss in October, pass now",
+      "why": "Spider's output changed: the answer was in one response and not the other",
+      "october": {
+        "agent": false,
+        "answerInResponse": false,
+        "firstCallOk": false,
+        "bytes": 179,
+        "answered": {
+          "reference": null
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 589,
+        "answered": {
+          "reference": "Calibration-2584248189"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": false,
+      "keyCheck": "same"
+    },
+    {
+      "taskId": "scrape-page-https-docs-aiohttp-org-en-v3-13-1",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 10028,
+        "answered": {
+          "heading": "Welcome to AIOHTTP"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 9683,
+        "answered": {
+          "heading": "Welcome to AIOHTTP"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-pypi-click",
+      "flipped": true,
+      "direction": "pass in October, miss now",
+      "why": "the key moved",
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 28210,
+        "answered": {
+          "version": "8.5.0"
+        }
+      },
+      "now": {
+        "agent": false,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 37435,
+        "answered": {
+          "version": "8.5.1"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": true,
+      "keyCheck": {
+        "frozen": [
+          {
+            "kind": "version",
+            "name": "version",
+            "value": "8.5.0"
+          }
+        ],
+        "live": [
+          {
+            "kind": "version",
+            "name": "version",
+            "value": "8.5.1"
+          }
+        ],
+        "agentPassLive": true
+      }
+    },
+    {
+      "taskId": "scrape-page-https-typer-tiangolo-com-contributing",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3451,
+        "answered": {
+          "heading": "Development - Contributing"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3531,
+        "answered": {
+          "heading": "Development - Contributing"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-pypi-typer",
+      "flipped": true,
+      "direction": "pass in October, miss now",
+      "why": "Spider's output changed in size, and the agent read a different answer from it",
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 46704,
+        "answered": {
+          "version": "0.27.3"
+        }
+      },
+      "now": {
+        "agent": false,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 56009,
+        "answered": {
+          "version": "0.29.3"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "could not be checked: Project page does not expose latest version 0.29.3 in its heading: https://pypi.org/project/typer/"
+    },
+    {
+      "taskId": "scrape-page-https-docs-astro-build-ar-guides-cms-builderio",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 21189,
+        "answered": {
+          "heading": "Builder.io & Astro"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 21228,
+        "answered": {
+          "heading": "Builder.io & Astro"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-pypi-pydantic-settings",
+      "flipped": true,
+      "direction": "pass in October, miss now",
+      "why": "the key moved",
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 31592,
+        "answered": {
+          "version": "2.16.0"
+        }
+      },
+      "now": {
+        "agent": false,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 41394,
+        "answered": {
+          "version": "2.16.4"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": true,
+      "keyCheck": {
+        "frozen": [
+          {
+            "kind": "version",
+            "name": "version",
+            "value": "2.16.0"
+          }
+        ],
+        "live": [
+          {
+            "kind": "version",
+            "name": "version",
+            "value": "2.16.4"
+          }
+        ],
+        "agentPassLive": true
+      }
+    },
+    {
+      "taskId": "scrape-page-https-fastapi-tiangolo-com-tutorial-first-steps",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 16235,
+        "answered": {
+          "heading": "First Steps"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 15590,
+        "answered": {
+          "heading": "First Steps"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-pytest-org-en-8-2-x",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 4647,
+        "answered": {
+          "heading": "pytest: helps you write better programs"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 4502,
+        "answered": {
+          "heading": "pytest: helps you write better programs"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-celeryq-dev-en-latest",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3298,
+        "answered": {
+          "heading": "Celery - Distributed Task Queue"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3196,
+        "answered": {
+          "heading": "Celery - Distributed Task Queue"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-astral-sh-uv-getting-started",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 621,
+        "answered": {
+          "heading": "Getting started"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 621,
+        "answered": {
+          "heading": "Getting started"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-marimo-io-api-diagrams",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3953,
+        "answered": {
+          "heading": "Diagrams"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3048,
+        "answered": {
+          "heading": "Diagrams"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-vite-dev-blog-announcing-vite3",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 30180,
+        "answered": {
+          "heading": "Vite 3.0 is out!"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 28839,
+        "answered": {
+          "heading": "Vite 3.0 is out!"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-www-attrs-org-en-26-1-0",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 8653,
+        "answered": {
+          "heading": "attrs: Classes Without Boilerplate"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 8490,
+        "answered": {
+          "heading": "attrs: Classes Without Boilerplate"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-www-mkdocs-org-about-contributing",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 8052,
+        "answered": {
+          "heading": "Contributing to MkDocs"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 7612,
+        "answered": {
+          "heading": "Contributing to MkDocs"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-python-markdown-github-io-extensions-md-in-html",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 9713,
+        "answered": {
+          "heading": "Markdown in HTML"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 7621,
+        "answered": {
+          "heading": "Markdown in HTML"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-squidfunk-github-io-mkdocs-material-conventions",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3770,
+        "answered": {
+          "heading": "Conventions"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3467,
+        "answered": {
+          "heading": "Conventions"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-greatexpectations-io-docs-0-18-oss-contributing-contributing-maturity",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3329,
+        "answered": {
+          "heading": "Feature and code readiness"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3328,
+        "answered": {
+          "heading": "Feature and code readiness"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-firecrawl-dev-ai-onboarding-agent-auth",
+      "flipped": true,
+      "direction": "pass in October, miss now",
+      "why": "Spider's output changed in size, and the agent read a different answer from it",
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 1964,
+        "answered": {
+          "heading": "Agent Auth (WorkOS ID-JAG)"
+        }
+      },
+      "now": {
+        "agent": false,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 1944,
+        "answered": {
+          "heading": null
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": false,
+      "keyCheck": "same"
+    },
+    {
+      "taskId": "scrape-page-https-docs-scrapy-org-en-latest-news-html",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 596944,
+        "answered": {
+          "heading": "Release notes"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 278313,
+        "answered": {
+          "heading": "Release notes"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-sqlmodel-tiangolo-com-tutorial-connect-update-data-connections",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 5872,
+        "answered": {
+          "heading": "Update Data Connections"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 6500,
+        "answered": {
+          "heading": "Update Data Connections"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-deno-com-api",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 13275,
+        "answered": {
+          "heading": "API reference"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 12829,
+        "answered": {
+          "heading": "API reference"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-starlette-dev-staticfiles",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 2730,
+        "answered": {
+          "heading": "Static Files"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 2739,
+        "answered": {
+          "heading": "Static Files"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-uvicorn-dev-deployment-docker",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 4501,
+        "answered": {
+          "heading": "Dockerfile"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 4612,
+        "answered": {
+          "heading": "Dockerfile"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-www-python-httpx-org-environment-variables",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 2920,
+        "answered": {
+          "heading": "Environment Variables"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 2884,
+        "answered": {
+          "heading": "Environment Variables"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-context-dev-api-reference-batches-retrieve",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 15396,
+        "answered": {
+          "heading": "Retrieve a batch"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 14352,
+        "answered": {
+          "heading": "Retrieve a batch"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-pola-rs-user-guide-transformations-time-series-rolling",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 15032,
+        "answered": {
+          "heading": "Grouping"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 16415,
+        "answered": {
+          "heading": "Grouping"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-pydantic-dev-docs-ai-api-models-instrumented",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 8605,
+        "answered": {
+          "heading": "pydantic_ai.models.instrumented"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 10700,
+        "answered": {
+          "heading": "pydantic_ai.models.instrumented"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-tinyfish-ai-api-reference-browser-context-profiles-delete-a-saved-profile-domain",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 6230,
+        "answered": {
+          "heading": "Delete a saved profile domain"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 6685,
+        "answered": {
+          "heading": "Delete a saved profile domain"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-docker-com-get-started-docker-concepts-running-containers-sharing-local-files",
+      "flipped": true,
+      "direction": "pass in October, miss now",
+      "why": "the key moved",
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 11416,
+        "answered": {
+          "heading": "Sharing local files with containers"
+        }
+      },
+      "now": {
+        "agent": false,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 19232,
+        "answered": {
+          "heading": "Keep data with volumes and bind mounts"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": true,
+      "keyCheck": {
+        "frozen": [
+          {
+            "kind": "text",
+            "name": "heading",
+            "accept": [
+              "Sharing local files with containers"
+            ]
+          }
+        ],
+        "live": [
+          {
+            "kind": "text",
+            "name": "heading",
+            "accept": [
+              "Keep data with volumes and bind mounts"
+            ]
+          }
+        ],
+        "agentPassLive": true
+      }
+    },
+    {
+      "taskId": "scrape-page-https-mkdocstrings-github-io-mkdocstrings-recipes",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 14234,
+        "answered": {
+          "heading": "Recipes"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 14118,
+        "answered": {
+          "heading": "Recipes"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-linkup-so-pages-documentation-endpoints-research-best-practices",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 6365,
+        "answered": {
+          "heading": "Research best practices"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 6320,
+        "answered": {
+          "heading": "Research best practices"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-www-encode-io-httpcore-connection-pools",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 12284,
+        "answered": {
+          "heading": "Connection Pools"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 13180,
+        "answered": {
+          "heading": "Connection Pools"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-jinja-palletsprojects-com-en-stable",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 5914,
+        "answered": {
+          "heading": "Jinja"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 5901,
+        "answered": {
+          "heading": "Jinja"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-textual-textualize-io-api-compose",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 1112,
+        "answered": {
+          "heading": "textual.compose"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 995,
+        "answered": {
+          "heading": "textual.compose"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-browserbase-com-account-enterprise-security",
+      "flipped": true,
+      "direction": "miss in October, pass now",
+      "why": "Spider's output changed in size, and the agent read a different answer from it",
+      "october": {
+        "agent": false,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 4898,
+        "answered": {
+          "heading": null
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 4846,
+        "answered": {
+          "heading": "Enterprise security"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": false,
+      "keyCheck": "same"
+    },
+    {
+      "taskId": "scrape-page-https-facelessuser-github-io-pymdown-extensions-about-releases-9-0",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 7195,
+        "answered": {
+          "heading": "9.0 Migration Notes"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 6591,
+        "answered": {
+          "heading": "9.0 Migration Notes"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-docs-getdbt-com-blog-analysts-make-the-best-aes",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 24003,
+        "answered": {
+          "heading": "Analysts make the best analytics engineers"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 13935,
+        "answered": {
+          "heading": "Analysts make the best analytics engineers"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    },
+    {
+      "taskId": "scrape-page-https-click-palletsprojects-com-en-stable",
+      "flipped": false,
+      "direction": null,
+      "why": null,
+      "october": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3890,
+        "answered": {
+          "heading": "Welcome to Click"
+        }
+      },
+      "now": {
+        "agent": true,
+        "answerInResponse": true,
+        "firstCallOk": true,
+        "bytes": 3853,
+        "answered": {
+          "heading": "Welcome to Click"
+        }
+      },
+      "identicalFirstResponse": false,
+      "keyMoved": null,
+      "keyCheck": "not checked"
+    }
+  ]
+}

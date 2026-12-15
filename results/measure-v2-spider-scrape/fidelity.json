@@ -1,0 +1,103 @@
+{
+  "pass": true,
+  "modelBackend": "claude-cli",
+  "postedBackend": "openai-compatible-proxy",
+  "rule": "For each control, the paired difference (this run minus the posted one, on the same core tasks) has a 95% site-clustered bootstrap interval containing 0.",
+  "controls": [
+    {
+      "control": "model alone",
+      "oursRun": "wb-v2-controls-scrape-none-cli-v1",
+      "postedRun": "wb-v2-controls-scrape-none-v1",
+      "ours": {
+        "tasks": 40,
+        "successes": 0
+      },
+      "posted": {
+        "tasks": 40,
+        "successes": 0
+      },
+      "pairedTasks": 40,
+      "difference": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "withinInterval": true,
+      "disagreements": []
+    },
+    {
+      "control": "correct page given",
+      "oursRun": "replayed in this build on pages fetched for it",
+      "postedRun": "results/measure-v2-string, controls.correctPage",
+      "ours": {
+        "tasks": 36,
+        "successes": 34
+      },
+      "posted": {
+        "tasks": 38,
+        "successes": 38
+      },
+      "pairedTasks": 36,
+      "difference": -0.05555555555555555,
+      "ci": [
+        -0.1388888888888889,
+        0
+      ],
+      "withinInterval": true,
+      "disagreements": [
+        {
+          "taskId": "scrape-pypi-pydantic-settings",
+          "ours": false,
+          "posted": true
+        },
+        {
+          "taskId": "scrape-page-https-docs-docker-com-get-started-docker-concepts-running-containers-sharing-local-files",
+          "ours": false,
+          "posted": true
+        }
+      ],
+      "leftOut": [
+        {
+          "taskId": "fixture-v2-js-19019-2-scrape-js-rendered-field-102",
+          "why": "a test page that needs a browser; no copy of its rendered text here"
+        },
+        {
+          "taskId": "fixture-v2-js-19019-3-scrape-js-rendered-field-102",
+          "why": "a test page that needs a browser; no copy of its rendered text here"
+        },
+        {
+          "taskId": "scrape-pypi-click",
+          "why": "the frozen key is no longer in the page"
+        },
+        {
+          "taskId": "scrape-pypi-typer",
+          "why": "the frozen key is no longer in the page"
+        }
+      ],
+      "failed": [
+        {
+          "taskId": "scrape-pypi-pydantic-settings",
+          "fields": [
+            {
+              "name": "version",
+              "pass": false,
+              "got": "2.16.4",
+              "note": "normalized comparison"
+            }
+          ]
+        },
+        {
+          "taskId": "scrape-page-https-docs-docker-com-get-started-docker-concepts-running-containers-sharing-local-files",
+          "fields": [
+            {
+              "name": "heading",
+              "pass": false,
+              "got": "Keep data with volumes and bind mounts",
+              "note": "normalized comparison"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

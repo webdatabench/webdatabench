@@ -1,0 +1,122 @@
+{
+  "methodology": {
+    "bootstrap": "paired site-clustered percentile bootstrap; resample sites with replacement, retaining all tasks per site",
+    "samples": 2000,
+    "seed": 19019,
+    "multiplicity": "Exploratory unadjusted 95% intervals. Multiple comparisons and selecting the best on these same data increase false-positive risk; unresolved is not a tie.",
+    "cost": "Total API and estimated model spend, including failures, divided by successful tasks. n/a excluded from success denominator.",
+    "pricing": "Model list-price estimates; verify frozen prices before publishing."
+  },
+  "groups": [
+    {
+      "track": "scrape",
+      "provider": "spider",
+      "lane": "default",
+      "mode": "agent",
+      "cohort": "content-api",
+      "tasks": 40,
+      "na": 0,
+      "successes": 36,
+      "successRate": 0.9,
+      "ci95": [
+        0.7441860465116279,
+        1
+      ],
+      "successfulMedianMs": 5106.08979150001,
+      "successfulP90Ms": 10488.294458500004,
+      "totalUsd": 0.2828213055523668,
+      "costPerSuccessUsd": 0.007856147376454632,
+      "errors": {},
+      "families": {
+        "docs-heading": {
+          "tasks": 35,
+          "successRate": 0.9714285714285714
+        },
+        "package-version": {
+          "tasks": 3,
+          "successRate": 0
+        },
+        "js-rendered-field": {
+          "tasks": 2,
+          "successRate": 1
+        }
+      }
+    },
+    {
+      "track": "scrape",
+      "provider": "spider",
+      "lane": "default",
+      "mode": "raw",
+      "cohort": "content-api",
+      "tasks": 40,
+      "na": 0,
+      "successes": 40,
+      "successRate": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "successfulMedianMs": 197.2605834999922,
+      "successfulP90Ms": 1335.4805707999997,
+      "totalUsd": 0.008172951235699997,
+      "costPerSuccessUsd": 0.00020432378089249993,
+      "errors": {},
+      "families": {
+        "docs-heading": {
+          "tasks": 35,
+          "successRate": 1
+        },
+        "package-version": {
+          "tasks": 3,
+          "successRate": 1
+        },
+        "js-rendered-field": {
+          "tasks": 2,
+          "successRate": 1
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "track": "scrape",
+      "lane": "default",
+      "mode": "agent",
+      "cohort": "content-api",
+      "provider": "spider",
+      "reference": "spider",
+      "pairedTasks": 40,
+      "difference": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "interpretation": "unresolved"
+    },
+    {
+      "track": "scrape",
+      "lane": "default",
+      "mode": "raw",
+      "cohort": "content-api",
+      "provider": "spider",
+      "reference": "spider",
+      "pairedTasks": 40,
+      "difference": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "interpretation": "unresolved"
+    }
+  ],
+  "providerSpend": {
+    "spider": {
+      "usd": 0.28282130555236645,
+      "apiUsd": 0.008204305552366668,
+      "modelUsd": 0.2746169999999998,
+      "maxUsd": 30,
+      "reached": false
+    }
+  },
+  "callErrors": {}
+}
