@@ -1,0 +1,1107 @@
+{
+  "version": 1,
+  "issue": "SCB-14",
+  "source": {
+    "description": "First stored provider response per core scrape task in the v2 runs, each checked against its recorded SHA-256. Coverage and noise are the published per-page values from the SCB-8 build with String. No provider was called again.",
+    "inputs": {
+      "campaign-v2/selected-runs.json": "73b8909001ee1220da75486e31ca91bf999ebb67786c0da61172e524b8a540e5",
+      "measure-v2-string/rows.jsonl": "0958ad85332a9fc60dc09932d3d198e1bdb1c0552baf295251cde6e229efc038",
+      "measure-v2-string/site-results.json": "8f79ba13da8739c63e5c6774fe79a999b4dd4ec9a7724838dd3445fb5ff306c4",
+      "measure-v2-string/summary.json": "6f0ed2b822373775ae36a4aa3b016fc90d059f05c5d461b5fec93de1a3c98d10",
+      "wb-v2-corrected/tasks/scrape.json": "b2db5830dfaa8a5cee18dfe060a67cdf1de3c20eb89c9c60c288d5b6df45161a",
+      "wb-v2-full-scrape-browserbase-v1/calls.jsonl": "a6f0371e08121fb26d8102f197d161b114d8eb6d1d20bea67d66aa6978029f12",
+      "wb-v2-full-scrape-contextdev-v1/calls.jsonl": "dc1664afef2677d058905a1dd8ee06c6f4ed04c10163ed54f4c542360228abf9",
+      "wb-v2-full-scrape-firecrawl-v1/calls.jsonl": "eb83d1536a9b4211abe822aca1d4f4f71dd6baa0cfc970b562832cb51f07896b",
+      "wb-v2-full-scrape-jina-v1/calls.jsonl": "fe085cf8a98e22ff54b9472d173c2ad4317148ad7d9d72c3d27bf335871f61c5",
+      "wb-v2-full-scrape-linkup-v1/calls.jsonl": "c06a890d4e9c23ae80ba3a7f7e0ef2b9833203b51dba716e85634f2b56714bb7",
+      "wb-v2-full-scrape-scrapfly-v1/calls.jsonl": "4ec7e77b3ac66e0c5ec8517777a78c67a25619e370a3aa4bb84371f52b10ae2f",
+      "wb-v2-full-scrape-spider-v1/calls.jsonl": "c0c3eee8da3dbd3fe36f2fd54b6daec53c3358faff02cce53cca174c8b2d9ff0",
+      "wb-v2-full-scrape-string-v1/calls.jsonl": "0721c81826c726c95ce98159acf4a168b440b51fa89b5de5f8bd4fa9ce23204e",
+      "wb-v2-full-scrape-tinyfish-v1/calls.jsonl": "27face4877ed11f1097186e0f68562abdcf0f330f39ac8ed124e1327571e12b2",
+      "wb-v2-full-scrape-you-v1/calls.jsonl": "39693c32173007abcd0dbb80d50d490b379d3e4110c7f635da675c4281f63845"
+    }
+  },
+  "denominators": {
+    "volumePages": 40,
+    "qualityPages": 34,
+    "excluded": {
+      "fixture-page": 2,
+      "no-probe-sentences": 2,
+      "reference-changed": 2
+    }
+  },
+  "tokens": {
+    "method": "chars/4",
+    "charsPerToken": 4,
+    "charUnit": "unicode-code-point",
+    "exact": false
+  },
+  "price": {
+    "model": "claude-haiku-5-5",
+    "inputUsdPerMillionTokens": 1,
+    "basis": "list-price-estimate",
+    "excludes": [
+      "output tokens",
+      "system prompt and task text",
+      "repeated reads and extra turns",
+      "provider API fees",
+      "prompt caching discounts"
+    ]
+  },
+  "completeCoverage": 0.95,
+  "headline": {
+    "leanestComplete": {
+      "provider": "spider",
+      "medianNoiseRatio": 1.3856327938980588,
+      "coverageMean": 0.9926470588235294
+    },
+    "leanestAny": {
+      "provider": "tinyfish",
+      "medianNoiseRatio": 1.0779695639590972,
+      "coverageMean": 0.9227941176470589
+    },
+    "smallestVolume": {
+      "provider": "jina",
+      "medianTokensEstimate": 1264,
+      "coverageMean": 0.7279411764705882,
+      "agentSuccesses": 6,
+      "tasks": 40
+    },
+    "fastestFirstCall": {
+      "provider": "you",
+      "p50Ms": 312.1802069999976,
+      "okCalls": 40,
+      "calls": 40
+    }
+  },
+  "providers": [
+    {
+      "id": "firecrawl",
+      "label": "Firecrawl",
+      "cohort": "content-api",
+      "runId": "wb-v2-full-scrape-firecrawl-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 40,
+        "errorPages": 0,
+        "medianTokensEstimate": 2313,
+        "medianTokensEstimateOkOnly": 2313,
+        "medianMarkdownChars": 9249.5,
+        "medianMarkdownBytes": 9272.5,
+        "medianRenderedBytes": 9325,
+        "totalMarkdownChars": 1147282,
+        "totalMarkdownBytes": 1153999,
+        "totalTokensEstimate": 286835,
+        "medianInputUsdPerPage": 0.002313
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.9779411764705882,
+        "medianNoiseRatio": 1.5416731543354434,
+        "medianReturnedTokensEstimate": 2147,
+        "medianUsefulTokensEstimate": 1268,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.6039695858404206,
+        "complete": true,
+        "usefulSharePages": 34,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 34,
+          "coverageMean": 0.9779411764705882,
+          "complete": true
+        },
+        "failedPages": []
+      },
+      "accuracy": {
+        "agentSuccesses": 32,
+        "retrievalPasses": 36,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 5416.5,
+        "totalInputTokens": 291573,
+        "totalOutputTokens": 8688
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 1228.1676174999957,
+          "p95Ms": 2112.6004270000003
+        },
+        "ok": {
+          "calls": 40,
+          "p50Ms": 1228.1676174999957,
+          "p95Ms": 2112.6004270000003
+        },
+        "errors": [],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.9779411764705882,
+        "coveragePages": 34,
+        "medianNoise": 1.5416731543354434,
+        "medianBytes": 9325
+      }
+    },
+    {
+      "id": "contextdev",
+      "label": "Context.dev",
+      "cohort": "content-api",
+      "runId": "wb-v2-full-scrape-contextdev-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 40,
+        "errorPages": 0,
+        "medianTokensEstimate": 3677.5,
+        "medianTokensEstimateOkOnly": 3677.5,
+        "medianMarkdownChars": 14709,
+        "medianMarkdownBytes": 14728.5,
+        "medianRenderedBytes": 14788,
+        "totalMarkdownChars": 1361477,
+        "totalMarkdownBytes": 1369378,
+        "totalTokensEstimate": 340383,
+        "medianInputUsdPerPage": 0.0036775
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.9852941176470589,
+        "medianNoiseRatio": 2.515562283839642,
+        "medianReturnedTokensEstimate": 3757.5,
+        "medianUsefulTokensEstimate": 1325,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.3990017507728366,
+        "complete": true,
+        "usefulSharePages": 34,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 34,
+          "coverageMean": 0.9852941176470589,
+          "complete": true
+        },
+        "failedPages": []
+      },
+      "accuracy": {
+        "agentSuccesses": 38,
+        "retrievalPasses": 38,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 8135.5,
+        "totalInputTokens": 391482,
+        "totalOutputTokens": 7682
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 788.252442499972,
+          "p95Ms": 1894.4413510000159
+        },
+        "ok": {
+          "calls": 40,
+          "p50Ms": 788.252442499972,
+          "p95Ms": 1894.4413510000159
+        },
+        "errors": [],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.9852941176470589,
+        "coveragePages": 34,
+        "medianNoise": 2.6402183827269017,
+        "medianBytes": 14788
+      }
+    },
+    {
+      "id": "tinyfish",
+      "label": "TinyFish",
+      "cohort": "content-api",
+      "runId": "wb-v2-full-scrape-tinyfish-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 40,
+        "errorPages": 0,
+        "medianTokensEstimate": 1422.5,
+        "medianTokensEstimateOkOnly": 1422.5,
+        "medianMarkdownChars": 5688,
+        "medianMarkdownBytes": 5702,
+        "medianRenderedBytes": 5773.5,
+        "totalMarkdownChars": 580612,
+        "totalMarkdownBytes": 586989,
+        "totalTokensEstimate": 145170,
+        "medianInputUsdPerPage": 0.0014225
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.9227941176470589,
+        "medianNoiseRatio": 1.0779695639590972,
+        "medianReturnedTokensEstimate": 1505,
+        "medianUsefulTokensEstimate": 1268,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.9303612055111768,
+        "complete": false,
+        "usefulSharePages": 34,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 34,
+          "coverageMean": 0.9227941176470589,
+          "complete": false
+        },
+        "failedPages": []
+      },
+      "accuracy": {
+        "agentSuccesses": 31,
+        "retrievalPasses": 31,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 3967,
+        "totalInputTokens": 181764,
+        "totalOutputTokens": 7359
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 766.6063910000012,
+          "p95Ms": 3937.6400229999854
+        },
+        "ok": {
+          "calls": 40,
+          "p50Ms": 766.6063910000012,
+          "p95Ms": 3937.6400229999854
+        },
+        "errors": [],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.9227941176470589,
+        "coveragePages": 34,
+        "medianNoise": 1.0714315215815233,
+        "medianBytes": 5773.5
+      }
+    },
+    {
+      "id": "spider",
+      "label": "Spider",
+      "cohort": "content-api",
+      "runId": "wb-v2-full-scrape-spider-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 38,
+        "errorPages": 2,
+        "medianTokensEstimate": 1672.5,
+        "medianTokensEstimateOkOnly": 1886.5,
+        "medianMarkdownChars": 6689,
+        "medianMarkdownBytes": 6700.5,
+        "medianRenderedBytes": 6780,
+        "totalMarkdownChars": 989608,
+        "totalMarkdownBytes": 996246,
+        "totalTokensEstimate": 247416,
+        "medianInputUsdPerPage": 0.0016725
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.9926470588235294,
+        "medianNoiseRatio": 1.3856327938980588,
+        "medianReturnedTokensEstimate": 1548.5,
+        "medianUsefulTokensEstimate": 1325,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.72870237145475,
+        "complete": true,
+        "usefulSharePages": 34,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 34,
+          "coverageMean": 0.9926470588235294,
+          "complete": true
+        },
+        "failedPages": []
+      },
+      "accuracy": {
+        "agentSuccesses": 37,
+        "retrievalPasses": 38,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 4766,
+        "totalInputTokens": 272773,
+        "totalOutputTokens": 8462
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 1208.8989839999995,
+          "p95Ms": 2267.5352660000062
+        },
+        "ok": {
+          "calls": 38,
+          "p50Ms": 1233.7930899999992,
+          "p95Ms": 2578.929458999999
+        },
+        "errors": [
+          {
+            "errorClass": "blocked",
+            "calls": 2
+          }
+        ],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.9926470588235294,
+        "coveragePages": 34,
+        "medianNoise": 1.3856327938980588,
+        "medianBytes": 6780
+      }
+    },
+    {
+      "id": "linkup",
+      "label": "Linkup",
+      "cohort": "content-api",
+      "runId": "wb-v2-full-scrape-linkup-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 40,
+        "errorPages": 0,
+        "medianTokensEstimate": 2864.5,
+        "medianTokensEstimateOkOnly": 2864.5,
+        "medianMarkdownChars": 11457,
+        "medianMarkdownBytes": 11496,
+        "medianRenderedBytes": 11517,
+        "totalMarkdownChars": 1249920,
+        "totalMarkdownBytes": 1257187,
+        "totalTokensEstimate": 312491,
+        "medianInputUsdPerPage": 0.0028645
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.9963235294117647,
+        "medianNoiseRatio": 2.149029888383878,
+        "medianReturnedTokensEstimate": 2864.5,
+        "medianUsefulTokensEstimate": 1325,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.4643240617650066,
+        "complete": true,
+        "usefulSharePages": 34,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 34,
+          "coverageMean": 0.9963235294117647,
+          "complete": true
+        },
+        "failedPages": []
+      },
+      "accuracy": {
+        "agentSuccesses": 34,
+        "retrievalPasses": 37,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 6428,
+        "totalInputTokens": 332551,
+        "totalOutputTokens": 9101
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 407.69975600001635,
+          "p95Ms": 918.8186580000329
+        },
+        "ok": {
+          "calls": 40,
+          "p50Ms": 407.69975600001635,
+          "p95Ms": 918.8186580000329
+        },
+        "errors": [],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.9963235294117647,
+        "coveragePages": 34,
+        "medianNoise": 2.138617589201566,
+        "medianBytes": 11517
+      }
+    },
+    {
+      "id": "scrapfly",
+      "label": "Scrapfly",
+      "cohort": "scraping-infra",
+      "runId": "wb-v2-full-scrape-scrapfly-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 39,
+        "errorPages": 1,
+        "medianTokensEstimate": 3566,
+        "medianTokensEstimateOkOnly": 3567,
+        "medianMarkdownChars": 14262,
+        "medianMarkdownBytes": 14295.5,
+        "medianRenderedBytes": 14354,
+        "totalMarkdownChars": 1347544,
+        "totalMarkdownBytes": 1352579,
+        "totalTokensEstimate": 336901,
+        "medianInputUsdPerPage": 0.003566
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.9338235294117647,
+        "medianNoiseRatio": 2.513785554146194,
+        "medianReturnedTokensEstimate": 3736.5,
+        "medianUsefulTokensEstimate": 1325,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.39373862081596156,
+        "complete": false,
+        "usefulSharePages": 33,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 33,
+          "coverageMean": 0.9621212121212122,
+          "complete": true
+        },
+        "failedPages": [
+          {
+            "errorClass": "rate-limited",
+            "pages": 1
+          }
+        ]
+      },
+      "accuracy": {
+        "agentSuccesses": 36,
+        "retrievalPasses": 36,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 7828.5,
+        "totalInputTokens": 371908,
+        "totalOutputTokens": 8392
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 2262.5275320000073,
+          "p95Ms": 3506.528925999999
+        },
+        "ok": {
+          "calls": 39,
+          "p50Ms": 2313.525928999996,
+          "p95Ms": 4453.531426000001
+        },
+        "errors": [
+          {
+            "errorClass": "rate-limited",
+            "calls": 1
+          }
+        ],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.9338235294117647,
+        "coveragePages": 34,
+        "medianNoise": 2.5925915387878113,
+        "medianBytes": 14354
+      }
+    },
+    {
+      "id": "browserbase",
+      "label": "Browserbase",
+      "cohort": "browser-infra",
+      "runId": "wb-v2-full-scrape-browserbase-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 33,
+        "errorPages": 7,
+        "medianTokensEstimate": 3372.5,
+        "medianTokensEstimateOkOnly": 4371,
+        "medianMarkdownChars": 13488.5,
+        "medianMarkdownBytes": 13515.5,
+        "medianRenderedBytes": 13536.5,
+        "totalMarkdownChars": 627123,
+        "totalMarkdownBytes": 633603,
+        "totalTokensEstimate": 156793,
+        "medianInputUsdPerPage": 0.0033725
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.8198529411764706,
+        "medianNoiseRatio": 2.4701489123211235,
+        "medianReturnedTokensEstimate": 3568,
+        "medianUsefulTokensEstimate": 1268,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.3942272561198392,
+        "complete": false,
+        "usefulSharePages": 29,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 29,
+          "coverageMean": 0.9612068965517241,
+          "complete": true
+        },
+        "failedPages": [
+          {
+            "errorClass": "rate-limited",
+            "pages": 5
+          }
+        ]
+      },
+      "accuracy": {
+        "agentSuccesses": 30,
+        "retrievalPasses": 30,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 7133.5,
+        "totalInputTokens": 343582,
+        "totalOutputTokens": 9779
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 401.77312900000834,
+          "p95Ms": 677.3029180000303
+        },
+        "ok": {
+          "calls": 33,
+          "p50Ms": 404.8399910000153,
+          "p95Ms": 878.0333599999431
+        },
+        "errors": [
+          {
+            "errorClass": "rate-limited",
+            "calls": 7
+          }
+        ],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.8198529411764706,
+        "coveragePages": 34,
+        "medianNoise": 2.4701489123211235,
+        "medianBytes": 13536.5
+      }
+    },
+    {
+      "id": "you",
+      "label": "You.com",
+      "cohort": "search-index",
+      "runId": "wb-v2-full-scrape-you-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 40,
+        "errorPages": 0,
+        "medianTokensEstimate": 1625,
+        "medianTokensEstimateOkOnly": 1625,
+        "medianMarkdownChars": 6498,
+        "medianMarkdownBytes": 6510,
+        "medianRenderedBytes": 6598,
+        "totalMarkdownChars": 569622,
+        "totalMarkdownBytes": 576038,
+        "totalTokensEstimate": 142419,
+        "medianInputUsdPerPage": 0.001625
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.8492647058823529,
+        "medianNoiseRatio": 1.1355347006884418,
+        "medianReturnedTokensEstimate": 1625,
+        "medianUsefulTokensEstimate": 906.5,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.7884095390562464,
+        "complete": false,
+        "usefulSharePages": 34,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 34,
+          "coverageMean": 0.8492647058823529,
+          "complete": false
+        },
+        "failedPages": []
+      },
+      "accuracy": {
+        "agentSuccesses": 29,
+        "retrievalPasses": 31,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 4468,
+        "totalInputTokens": 212215,
+        "totalOutputTokens": 7808
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 312.1802069999976,
+          "p95Ms": 561.5809810000937
+        },
+        "ok": {
+          "calls": 40,
+          "p50Ms": 312.1802069999976,
+          "p95Ms": 561.5809810000937
+        },
+        "errors": [],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.8492647058823529,
+        "coveragePages": 34,
+        "medianNoise": 1.1355347006884418,
+        "medianBytes": 6598
+      }
+    },
+    {
+      "id": "jina",
+      "label": "Jina Reader",
+      "cohort": "content-api",
+      "runId": "wb-v2-full-scrape-jina-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 31,
+        "errorPages": 9,
+        "medianTokensEstimate": 1264,
+        "medianTokensEstimateOkOnly": 1847,
+        "medianMarkdownChars": 5055.5,
+        "medianMarkdownBytes": 5081,
+        "medianRenderedBytes": 5133.5,
+        "totalMarkdownChars": 238557,
+        "totalMarkdownBytes": 241146,
+        "totalTokensEstimate": 59649,
+        "medianInputUsdPerPage": 0.001264
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.7279411764705882,
+        "medianNoiseRatio": 1.1816664938194785,
+        "medianReturnedTokensEstimate": 1441.5,
+        "medianUsefulTokensEstimate": 728,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.7354838709677419,
+        "complete": false,
+        "usefulSharePages": 27,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 27,
+          "coverageMean": 0.9166666666666666,
+          "complete": false
+        },
+        "failedPages": [
+          {
+            "errorClass": "http-4xx",
+            "pages": 7
+          }
+        ]
+      },
+      "accuracy": {
+        "agentSuccesses": 6,
+        "retrievalPasses": 18,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 3899,
+        "totalInputTokens": 185444,
+        "totalOutputTokens": 12472
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 2734.299773499981,
+          "p95Ms": 8125.108884999994
+        },
+        "ok": {
+          "calls": 31,
+          "p50Ms": 2625.090116999985,
+          "p95Ms": 13775.11777900008
+        },
+        "errors": [
+          {
+            "errorClass": "http-4xx",
+            "calls": 9
+          }
+        ],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.7279411764705882,
+        "coveragePages": 34,
+        "medianNoise": 1.2357008281979824,
+        "medianBytes": 5133.5
+      }
+    },
+    {
+      "id": "string",
+      "label": "String",
+      "cohort": "scraping-infra",
+      "runId": "wb-v2-full-scrape-string-v1",
+      "volume": {
+        "pages": 40,
+        "okPages": 40,
+        "errorPages": 0,
+        "medianTokensEstimate": 3552,
+        "medianTokensEstimateOkOnly": 3552,
+        "medianMarkdownChars": 14206,
+        "medianMarkdownBytes": 14244,
+        "medianRenderedBytes": 14314.5,
+        "totalMarkdownChars": 1915425,
+        "totalMarkdownBytes": 1923343,
+        "totalTokensEstimate": 478875,
+        "medianInputUsdPerPage": 0.003552
+      },
+      "quality": {
+        "pages": 34,
+        "coverageMean": 0.9816176470588235,
+        "medianNoiseRatio": 2.3991997684185735,
+        "medianReturnedTokensEstimate": 3733.5,
+        "medianUsefulTokensEstimate": 1325,
+        "medianReferenceTokensEstimate": 1378.5,
+        "medianUsefulShare": 0.41142345248076473,
+        "complete": true,
+        "usefulSharePages": 34,
+        "okOnly": {
+          "kind": "measured",
+          "pages": 34,
+          "coverageMean": 0.9816176470588235,
+          "complete": true
+        },
+        "failedPages": []
+      },
+      "accuracy": {
+        "agentSuccesses": 35,
+        "retrievalPasses": 38,
+        "retrievalGraded": 40,
+        "tasks": 40
+      },
+      "modelUsage": {
+        "tasks": 40,
+        "medianInputTokens": 7702.5,
+        "totalInputTokens": 390785,
+        "totalOutputTokens": 12452
+      },
+      "latency": {
+        "all": {
+          "calls": 40,
+          "p50Ms": 343.67143750000287,
+          "p95Ms": 616.464954
+        },
+        "ok": {
+          "calls": 40,
+          "p50Ms": 343.67143750000287,
+          "p95Ms": 616.464954
+        },
+        "errors": [],
+        "timeouts": 0
+      },
+      "published": {
+        "coverageMean": 0.9816176470588235,
+        "coveragePages": 34,
+        "medianNoise": 2.4193949232489382,
+        "medianBytes": 14314.5
+      }
+    }
+  ],
+  "uncertainty": {
+    "method": "Paired site-clustered percentile bootstrap, as in src/stats pairedDifference: pages pair by task ID within a site, sites are resampled with replacement keeping all their pairs, and the 95% interval is the 2.5th to 97.5th percentile of the draws.",
+    "estimator": "difference of medians",
+    "seed": 17017,
+    "draws": 10000,
+    "interpretation": "Exploratory unadjusted 95% intervals against the leader. An interval that includes zero is an unresolved gap, not a tie.",
+    "speed": {
+      "kind": "ranked",
+      "leaders": [
+        "you"
+      ],
+      "gaps": [
+        {
+          "provider": "browserbase",
+          "median": 404.8399910000153,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 33,
+            "sites": 30,
+            "difference": 99.46632800018415,
+            "ci95": [
+              70.35400400002254,
+              246.5384540000232
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "contextdev",
+          "median": 788.252442499972,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 40,
+            "sites": 37,
+            "difference": 476.07223549997434,
+            "ci95": [
+              372.78623500000685,
+              961.9052880002419
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "firecrawl",
+          "median": 1228.1676174999957,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 40,
+            "sites": 37,
+            "difference": 915.9874104999981,
+            "ci95": [
+              657.9147759999614,
+              1028.6271306749913
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "jina",
+          "median": 2625.090116999985,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 31,
+            "sites": 30,
+            "difference": 2316.9529990001465,
+            "ci95": [
+              1564.0666320875475,
+              2844.7185974999447
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "linkup",
+          "median": 407.69975600001635,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 40,
+            "sites": 37,
+            "difference": 95.51954900001874,
+            "ci95": [
+              42.61507181259949,
+              191.63075600005686
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "scrapfly",
+          "median": 2313.525928999996,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 39,
+            "sites": 36,
+            "difference": 2001.554635999957,
+            "ci95": [
+              1614.5236420000147,
+              2214.2996345500364
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "spider",
+          "median": 1233.7930899999992,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 38,
+            "sites": 36,
+            "difference": 921.6128830000016,
+            "ci95": [
+              827.2698750000934,
+              1099.2020685000462
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "string",
+          "median": 343.67143750000287,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 40,
+            "sites": 37,
+            "difference": 31.49123050000526,
+            "ci95": [
+              -14.001435824963846,
+              83.37445100002515
+            ],
+            "verdict": "unresolved"
+          }
+        },
+        {
+          "provider": "tinyfish",
+          "median": 766.6063910000012,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 40,
+            "sites": 37,
+            "difference": 454.42618400000356,
+            "ci95": [
+              396.39981500005524,
+              759.2321760000486
+            ],
+            "verdict": "detected"
+          }
+        }
+      ]
+    },
+    "padded": {
+      "kind": "ranked",
+      "leaders": [
+        "contextdev"
+      ],
+      "gaps": [
+        {
+          "provider": "browserbase",
+          "median": 2.4701489123211235,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -0.04541337151851854,
+            "ci95": [
+              -0.6896674844767398,
+              0.09605738210583369
+            ],
+            "verdict": "unresolved"
+          }
+        },
+        {
+          "provider": "firecrawl",
+          "median": 1.5416731543354434,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -0.9738891295041987,
+            "ci95": [
+              -1.4394279212244303,
+              -0.7133441692370543
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "jina",
+          "median": 1.1816664938194785,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -1.3338957900201636,
+            "ci95": [
+              -1.8616664698325116,
+              -1.1664861926469965
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "linkup",
+          "median": 2.149029888383878,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -0.366532395455764,
+            "ci95": [
+              -0.7683203437627855,
+              -0.19496619503450585
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "scrapfly",
+          "median": 2.513785554146194,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -0.0017767296934478871,
+            "ci95": [
+              -0.34386270929461626,
+              0.08468755349505219
+            ],
+            "verdict": "unresolved"
+          }
+        },
+        {
+          "provider": "spider",
+          "median": 1.3856327938980588,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -1.1299294899415833,
+            "ci95": [
+              -1.6465007505984737,
+              -0.9298541553272298
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "string",
+          "median": 2.3991997684185735,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -0.11636251542106857,
+            "ci95": [
+              -0.4841851748747031,
+              0.2594786191317865
+            ],
+            "verdict": "unresolved"
+          }
+        },
+        {
+          "provider": "tinyfish",
+          "median": 1.0779695639590972,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -1.437592719880545,
+            "ci95": [
+              -2.002505887328897,
+              -1.3003273906326231
+            ],
+            "verdict": "detected"
+          }
+        },
+        {
+          "provider": "you",
+          "median": 1.1355347006884418,
+          "gap": {
+            "kind": "estimated",
+            "pairedPages": 34,
+            "sites": 34,
+            "difference": -1.3800275831512003,
+            "ci95": [
+              -1.949740906420188,
+              -1.2135609596200023
+            ],
+            "verdict": "detected"
+          }
+        }
+      ]
+    }
+  }
+}
