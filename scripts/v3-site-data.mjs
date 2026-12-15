@@ -449,8 +449,14 @@ for (const a of addonArgs) {
     };
     return { lane: l.lane, raw: strip(l.raw.find((x) => x.provider === a.provider)), agent: strip(l.agent.find((x) => x.provider === a.provider)) };
   });
+  // The add-on's settings row comes from the matrix its own campaign froze, which may be newer than this run's.
+  const aMatrixPath = ['settings-matrix-v3.2.json', 'settings-matrix.json'].map((f) => join(CAMPAIGN_DIR, f)).find((p) => p in aFreeze.inputs) ?? fail(`add-on campaign ${aManifest.campaign} froze no settings matrix`);
+  const aMatrixText = await readText(aMatrixPath);
+  if (!holdsPin(aMatrixPath, aMatrixText, aFreeze.inputs[aMatrixPath])) fail(`${aMatrixPath} changed since add-on campaign ${aManifest.campaign} froze`);
+  const { provider: _p, ...aSettings } = JSON.parse(aMatrixText).providers.find((r) => r.provider === a.provider) ?? fail(`add-on campaign ${aManifest.campaign}'s settings matrix has no row for ${a.provider}`);
   addons.push({
     provider: a.provider,
+    settings: aSettings,
     campaign: aManifest.campaign,
     runId: aManifest.runId,
     firstWindowAt: aWindows[0],
@@ -543,7 +549,7 @@ const out = {
   },
   v2: { tasks: v2Core.length, families, fieldsPerTask: [...new Set(v2Core.map((t) => t.expected.length))].sort(), sites: new Set(v2Core.map((t) => t.site)).size },
   settingsRule: matrix.rule,
-  providers: [...run, ...addonIds.map((id) => ({ id, name: nameOf(id), status: 'run-later', settings: matrixRow.get(id) ?? fail(`settings matrix has no row for ${id}`) })), ...notRanked, ...notRun],
+  providers: [...run, ...addons.map((a) => ({ id: a.provider, name: nameOf(a.provider), status: 'run-later', settings: a.settings })), ...notRanked, ...notRun],
   summary,
   rerun,
   addons,
