@@ -7,7 +7,8 @@ import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { readAddons, v3AddonRun } from "@/lib/addons";
 import { campaignSchema, type Addon, type Campaign } from "@/lib/campaign-schema";
-import { withAddon } from "@/lib/campaigns";
+import { earlierNotes, withAddon } from "@/lib/campaigns";
+import { day } from "@/lib/format";
 import { results } from "@/lib/results";
 import { addonRunSchema, v3, type V3AddonRun } from "@/lib/v3";
 
@@ -278,4 +279,41 @@ test("the build stops when the featured campaign has no file, and when a run und
   const printed = JSON.parse(waiting.stdout) as Printed;
   assert.deepEqual((printed.campaign as { upcoming?: unknown }).upcoming, [{ provider: "exa", tracks: ["scrape"], note: "A made-up run." }]);
   assert.match(printed.llms, /Run under way in campaign v3, on the same tasks, with no score yet: Exa on scrape\./);
+});
+
+/* A later run of a provider that already has a posted row on the track. */
+
+test("a later run of a provider with a posted row ranks as its row, and the posted row stays under it as the earlier run", () => {
+  const posted = results.tracks.find((t) => t.id === "search");
+  const before = v2.tracks.find((t) => t.id === "search");
+  assert.ok(posted && before);
+  const was = before.rows.find((r) => r.provider === "firecrawl");
+  assert.ok(was);
+  // The build keeps Firecrawl's posted row under its own id and puts the later run beside it under another.
+  const file = measuredSearch((t) => {
+    const row = t.providers.find((p) => p.provider === "exa");
+    if (row) row.provider = "firecrawl-20990203";
+    t.gaps = t.gaps.map((g) => ((g as { provider: string }).provider === "exa" ? { ...g, provider: "firecrawl-20990203" } : g));
+  });
+  const about = { providers: [{ id: "firecrawl", name: "Firecrawl" }], rowIds: { firecrawl: "firecrawl-20990203" } };
+  const [[, addon]] = readAddons(v2Folder(file, about)) as [[string, Addon]];
+  assert.deepEqual(addon.tracks[0]?.rows.map((r) => [r.provider, r.successes]), [["firecrawl", 3]], "the later row is filed under the provider's own id");
+  assert.deepEqual(addon.tracks[0]?.gaps, [{ provider: "firecrawl", reference: "linkup", difference: -0.83, ci: [-0.99, -0.55] }]);
+  const merged = withAddon(v2, addon);
+  const search = merged.tracks.find((t) => t.id === "search");
+  assert.ok(search);
+  const rows = search.rows.filter((r) => r.provider === "firecrawl");
+  assert.equal(rows.length, 1, "one ranked row a provider");
+  const [now] = rows;
+  assert.equal(now?.successes, 3);
+  assert.equal(now?.laterRun?.date, "2099-02-03");
+  assert.deepEqual(now?.earlier, [{ ...was, date: before.date, campaign: before.campaign }], "the posted row is kept whole, with its own date");
+  assert.deepEqual(search.rows.filter((r) => r.provider !== "firecrawl"), before.rows.filter((r) => r.provider !== "firecrawl"));
+  assert.doesNotThrow(() => campaignSchema.parse(merged));
+  assert.deepEqual(earlierNotes(search), [`Firecrawl's earlier run, on ${day(before.date)}, campaign ${before.campaign}: ${Math.round(was.rate * 100)}%, ${was.successes} of ${was.tasks}. The row above it is the newest run on the same tasks.`]);
+  // A second later run keeps both earlier ones, newest first.
+  const again = withAddon(merged, { ...addon, campaign: "fixture-v2-third", date: "2099-03-04" });
+  assert.deepEqual(again.tracks.find((t) => t.id === "search")?.rows.find((r) => r.provider === "firecrawl")?.earlier?.map((e) => e.date), ["2099-02-03", before.date]);
+  // The posted row in the file must still be the posted row.
+  assert.throws(() => readAddons(v2Folder(measuredSearch((t) => { const p = t.providers.find((x) => x.provider === "firecrawl"); if (p) (p.agent as { successes: number }).successes -= 1; const row = t.providers.find((x) => x.provider === "exa"); if (row) row.provider = "firecrawl-20990203"; }), about)), /firecrawl's search score differs from the posted one/);
 });

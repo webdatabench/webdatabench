@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Campaign, CampaignTrack, Row } from "@/lib/campaign-schema";
-import { absent, closedNote, providerName, providerSlug, ranked, scoreText, separate, separateByProvider, separateNotes, shortfall, standing, trackName, underWay } from "@/lib/campaigns";
+import { absent, closedNote, earlierNotes, providerName, providerSlug, ranked, scoreText, separate, separateByProvider, separateNotes, shortfall, standing, trackName, underWay } from "@/lib/campaigns";
 import { cents, ciText, day, dollars, listText, seconds, shortDay } from "@/lib/format";
 
 /**
@@ -8,7 +8,8 @@ import { cents, ciText, day, dollars, listText, seconds, shortDay } from "@/lib/
  * a ruled scale, with its 95% interval as a line through it. Every provider is drawn the same way. Rows from a separate
  * run sit below the ranked ones under their own label, marked with a box in place of the oval. When a provider has run
  * separately more than once, its newest run is the row, and each run before it is a smaller, dated line underneath.
- * A provider whose run is under way has no row. The notes name it on a line of its own, apart from the ones not run.
+ * A ranked provider measured again on the same tasks is drawn the same way: the newest run ranks, the earlier one sits
+ * under it. A provider whose run is under way has no row. The notes name it on a line of its own, apart from the ones not run.
  */
 
 const ROW = 40;
@@ -69,7 +70,7 @@ function Plot({ track, row, scale, earlier }: { track: CampaignTrack; row: Row; 
           <rect x={-box / 2} y={-box / 2} width={box} height={box} className={earlier ? "oval oval-apart oval-earlier" : "oval oval-apart"} />
         </svg>
       ) : (
-        <ellipse cx={scale.at(value)} cy={mid} rx={6} ry={8.5} className={ovalClass(track, row)} />
+        <ellipse cx={scale.at(value)} cy={mid} rx={earlier ? 4 : 6} ry={earlier ? 5.5 : 8.5} className={earlier ? `${ovalClass(track, row)} oval-earlier` : ovalClass(track, row)} />
       )}
     </svg>
   );
@@ -177,9 +178,13 @@ export function RankedChart({ campaign, track, anchor, notes = true }: { campaig
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <ChartRow key={r.provider} track={track} row={r} scale={scale} intervals={intervals} id={anchor ? `${anchor}-${providerSlug(r.provider)}` : undefined} />
-            ))}
+            {rows.flatMap((r) => {
+              const id = anchor ? `${anchor}-${providerSlug(r.provider)}` : undefined;
+              return [
+                <ChartRow key={r.provider} track={track} row={r} scale={scale} intervals={intervals} id={id} />,
+                ...(r.earlier ?? []).map((e) => <ChartRow key={`${r.provider} ${e.campaign}`} track={track} row={{ ...e, laterRun: null }} scale={scale} intervals={intervals} id={id ? `${id}-${e.campaign}` : undefined} earlier={e.date} />),
+              ];
+            })}
           </tbody>
           {apart.length ? (
             <tbody>
@@ -219,6 +224,11 @@ export function RankedChart({ campaign, track, anchor, notes = true }: { campaig
               † {providerName(r.provider)}, later run on {day(r.laterRun?.date ?? "")}, campaign {r.laterRun?.campaign}. {r.laterRun?.note}
             </p>
           ))}
+          {earlierNotes(track).map((n) => (
+            <p key={n}>
+              <Key kind="oval-earlier" /> {n}
+            </p>
+          ))}
           {separateNotes(track).map((n) => (
             <p key={n.text}>
               <Key kind={n.earlier ? "oval-apart oval-earlier" : "oval-apart"} /> {n.text}
@@ -245,7 +255,7 @@ const Key = ({ kind = "" }: { kind?: string }) => {
   const box = kind === "oval-apart oval-earlier" ? 8 : 11;
   return (
     <svg width="13" height="18" viewBox="0 0 13 18" aria-hidden="true" className="plot key">
-      {kind.startsWith("oval-apart") ? <rect x={6.5 - box / 2} y={9 - box / 2} width={box} height={box} className={`oval ${kind}`} /> : <ellipse cx="6.5" cy="9" rx="5.2" ry="7.6" className={`oval ${kind}`} />}
+      {kind.startsWith("oval-apart") ? <rect x={6.5 - box / 2} y={9 - box / 2} width={box} height={box} className={`oval ${kind}`} /> : kind === "oval-earlier" ? <ellipse cx="6.5" cy="9" rx="3.6" ry="5" className={`oval ${kind}`} /> : <ellipse cx="6.5" cy="9" rx="5.2" ry="7.6" className={`oval ${kind}`} />}
     </svg>
   );
 };
@@ -288,7 +298,25 @@ export function DetailTable({ campaign, track }: { campaign: Campaign; track: Ca
               <th scope="col">Settings</th>
             </tr>
           </thead>
-          <tbody>{rows.map(line)}</tbody>
+          <tbody>
+            {rows.flatMap((r) => [
+              line(r),
+              ...(r.earlier ?? []).map((e) => (
+                <tr key={`${r.provider} ${e.campaign}`} className="earlier-run">
+                  <th scope="row">
+                    <span className="sr-only">{providerName(r.provider)}, earlier run, </span>
+                    {shortDay(e.date)}
+                  </th>
+                  <td className="num">{e.successes !== null && Number.isInteger(e.successes) ? `${e.successes} of ${e.tasks}` : scoreText(track, { ...e, laterRun: null })}</td>
+                  {agent ? <td className="num">{e.responseRate === null ? "not checked" : `${Math.round(e.responseRate * 100)}%`}</td> : null}
+                  <td className="num">{e.medianMs === null ? "not timed" : seconds(e.medianMs)}</td>
+                  <td className="num">{e.p95Ms === null ? "not timed" : seconds(e.p95Ms)}</td>
+                  <td className="num">{costText(track, { ...e, laterRun: null })}</td>
+                  <td>{e.settings}</td>
+                </tr>
+              )),
+            ])}
+          </tbody>
           {apart.length ? (
             <tbody>
               <SeparateLabel columns={agent ? 7 : 6} />

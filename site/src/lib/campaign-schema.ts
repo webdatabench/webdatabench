@@ -19,7 +19,7 @@ const laterRun = z.object({ campaign: z.string(), date: day, note: z.string() })
  */
 const separateRun = z.object({ campaign: z.string(), date: day, pages: z.string(), checker: z.string(), client: z.string(), changed: z.string().nullable().default(null) });
 
-export const rowSchema = z.object({
+const rowFields = {
   provider: z.string(),
   /** The score, 0 to 1. Null only on a track ranked by time that has no pass rate. */
   rate: z.number().min(0).max(1),
@@ -41,6 +41,18 @@ export const rowSchema = z.object({
   breakdown: z.array(z.object({ name: z.string(), pass: z.number().int(), total: z.number().int() })),
   laterRun: laterRun.nullable(),
   separateRun: separateRun.nullable().default(null),
+};
+
+/**
+ * A provider's earlier run on the same frozen tasks, kept when a later run takes its place as the provider's row.
+ * It is the row as it stood, with the day it ran and the campaign that logged it.
+ */
+const earlierRun = z.object({ ...rowFields, date: day, campaign: z.string() });
+
+export const rowSchema = z.object({
+  ...rowFields,
+  /** The provider's earlier runs on this track, newest first. Set only on a later run of a provider that already had a row. */
+  earlier: z.array(earlierRun).optional(),
 });
 
 const absent = z.object({ provider: z.string(), reason: z.string() });
@@ -131,5 +143,6 @@ export type Campaign = z.infer<typeof campaignSchema>;
 export type CampaignTrack = z.infer<typeof trackSchema>;
 export type Row = z.infer<typeof rowSchema>;
 export type SeparateRun = z.infer<typeof separateRun>;
+export type EarlierRun = z.infer<typeof earlierRun>;
 export type Addon = z.infer<typeof addonSchema>;
 export type Upcoming = z.infer<typeof upcomingSchema>;

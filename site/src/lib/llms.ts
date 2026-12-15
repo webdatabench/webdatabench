@@ -10,7 +10,7 @@ function results(c: Campaign): string {
   const coming = (c.upcoming ?? []).map((u) => `${providerName(u.provider)} on ${listText(u.tracks.map(trackNameInline))}`);
   return [
     c.tracks
-      .map((t) => `- ${trackName(t.id)} (${t.tasks} ${t.cost.label === "per 1,000 pages" ? "pages" : "tasks"}, ${t.date}, ${t.scoreLabel.toLowerCase()}): ${ranked(t).map((r) => `${providerName(r.provider)} ${scoreText(t, r)}${r.ci ? ` [${ciText(r.ci)}]` : ""}${r.laterRun ? ` (later run ${r.laterRun.date})` : ""}`).join(", ")}${separate(t).map((r, i) => `${i ? ", " : ". Run separately, not ranked, newest first: "}${providerName(r.provider)} ${scoreText(t, r)} (${[r.separateRun.date, shortfall(t, r)].filter(Boolean).join(", ")})`).join("")}`)
+      .map((t) => `- ${trackName(t.id)} (${t.tasks} ${t.cost.label === "per 1,000 pages" ? "pages" : "tasks"}, ${t.date}, ${t.scoreLabel.toLowerCase()}): ${ranked(t).map((r) => `${providerName(r.provider)} ${scoreText(t, r)}${r.ci ? ` [${ciText(r.ci)}]` : ""}${r.laterRun ? ` (later run ${r.laterRun.date}${(r.earlier ?? []).map((e) => `; earlier run ${e.date}: ${scoreText(t, { ...e, laterRun: null })}`).join("")})` : ""}`).join(", ")}${separate(t).map((r, i) => `${i ? ", " : ". Run separately, not ranked, newest first: "}${providerName(r.provider)} ${scoreText(t, r)} (${[r.separateRun.date, shortfall(t, r)].filter(Boolean).join(", ")})`).join("")}`)
       .join("\n"),
     ...(notRun.length ? [`Not run in campaign ${c.name}: ${listText(notRun)}.`] : []),
     ...(coming.length ? [`Run under way in campaign ${c.name}, on the same tasks, with no score yet: ${listText(coming)}.`] : []),
@@ -37,7 +37,7 @@ The files share one shape. \`format\` is 1. \`tracks\` holds one entry per track
 - \`rows[]\` is one provider each. \`rate\` is the score from 0 to 1, \`ci\` is its 95% interval or null, \`tier\` is "top", "below" or null when the run tested no gap.
 - \`costUsd\` is in US dollars, in the unit \`cost.label\` names. \`medianMs\` is the median time in milliseconds.
 - \`rankBy\` names the field the rows are ranked by: \`rate\`, or \`medianMs\` where lower is better.
-- \`laterRun\` is set when a row was measured after the rest of its track, with the date and the reason.
+- \`laterRun\` is set when a row was measured after the rest of its track, with the date and the reason. \`earlier[]\` on such a row holds the provider's earlier runs on the same tasks, as they were posted.
 - \`separateRun\` is set when a row comes from a run of its own, on rebuilt pages, with another checker and another machine. It gives the \`campaign\`, the \`date\` and what differs in \`pages\`, \`checker\` and \`client\`. Do not rank such a row against the others, and do not count it among the providers ranked. A provider can have several such rows on one track, newest first. Quote the newest, and \`changed\` says what changed since the run before it. The field is null on every other row.
 - \`gaps[]\` lists the gaps that rule out chance. Quote an order between two providers only from that list.
 - \`notRun[]\` and \`unranked[]\` name providers without a score. Absence is not a low score.
