@@ -263,7 +263,10 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [
+    "Fifty of the 60 pages were on one test site and ten on PyPI. With two sites to resample, the intervals look surer than they are.",
+    "Spider refused the test site's domain, which its filter flags as unsafe. OpenCore recorded that as a domain block and not as a measure of how it scrapes sites it accepts."
+   ]
   },
   {
    "id": "search",
@@ -460,7 +463,9 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [
+    "The test site was new, so no provider could have indexed it. Map services returned few or no links for it."
+   ]
   },
   {
    "id": "crawl",
@@ -544,7 +549,9 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [
+    "Firecrawl's time includes waiting out the request limit on its free plan."
+   ]
   }
  ],
  "sources": [

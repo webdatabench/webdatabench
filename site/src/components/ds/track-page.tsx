@@ -36,7 +36,7 @@ function SampleTask({ sample }: { sample: NonNullable<TrackInfo["sample"]> }) {
             )}
           </dd>
           <dt>Key from</dt>
-          <dd>{sample.keySource}, checked when the set was frozen.</dd>
+          <dd>{sample.keySource}. Read when the set was frozen.</dd>
           <dt>Task set</dt>
           <dd>
             <a href={repoFile(sample.file)}>The {sample.set}, in the repository</a>

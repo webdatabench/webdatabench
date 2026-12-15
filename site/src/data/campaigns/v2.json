@@ -4,7 +4,7 @@
  "name": "v2",
  "about": [
   "OpenCore ran this campaign. Most tasks read documentation pages and package registries, and each provider ran on its default settings with the same limits.",
-  "After the run, OpenCore found two faults in the harness and corrected them in the open: answer keys that kept link symbols, and crawl evidence cut off before the last pages. These are the corrected scores. The original rows are kept beside them."
+  "The first numbers were wrong because the agent saw only the start of long responses. OpenCore wrote new rules, then measured every stored response again without calling a provider. These are the second set of scores."
  ],
  "ranBy": {
   "name": "OpenCore",
@@ -334,7 +334,9 @@
      ]
     }
    ],
-   "notes": []
+   "notes": [
+    "Most of these tasks ask for a documentation page's heading. Jina Reader ran under a cap of 5,000 tokens a page to fit its free allowance, and it refuses pages over the cap."
+   ]
   },
   {
    "id": "search",
@@ -698,11 +700,14 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [
+    "The pages returned decide this score. Exact titles were reported separately."
+   ]
   }
  ],
  "sources": [
   "site/src/data/results.json",
-  "results/wb-v2-corrected"
+  "docs/MEASURE-v2.md",
+  "results/campaign-v2"
  ]
 }

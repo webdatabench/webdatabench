@@ -148,6 +148,18 @@ const probeTrack = (p: Probe): CampaignTrack => ({
 
 /* v1 and v2: one results file each. */
 
+/** Limits on what a track's rows can show, from docs/MEASURE-v2.md, docs/METHODOLOGY-v1.md and each run's findings. */
+const CAVEATS: Record<string, readonly string[]> = {
+  "wb-v2/scrape": ["Most of these tasks ask for a documentation page's heading. Jina Reader ran under a cap of 5,000 tokens a page to fit its free allowance, and it refuses pages over the cap."],
+  "wb-v2/crawl": ["The pages returned decide this score. Exact titles were reported separately."],
+  "wb-20261017-final/scrape": [
+    "Fifty of the 60 pages were on one test site and ten on PyPI. With two sites to resample, the intervals look surer than they are.",
+    "Spider refused the test site's domain, which its filter flags as unsafe. OpenCore recorded that as a domain block and not as a measure of how it scrapes sites it accepts.",
+  ],
+  "wb-20261017-final/map": ["The test site was new, so no provider could have indexed it. Map services returned few or no links for it."],
+  "wb-20261017-final/crawl": ["Firecrawl's time includes waiting out the request limit on its free plan."],
+};
+
 function resultTracks(r: Results): CampaignTrack[] {
   return r.tracks.map((t) => {
     const idOf = (label: string): string => t.providers.find((p) => p.label === label)?.id ?? label;
@@ -191,7 +203,7 @@ function resultTracks(r: Results): CampaignTrack[] {
         const ci = pair(d.ci);
         return ci ? [{ provider: idOf(d.provider), reference: idOf(d.reference), difference: d.difference, ci }] : [];
       }),
-      notes: [],
+      notes: [...(CAVEATS[`${r.runId}/${t.id}`] ?? [])],
     } satisfies CampaignTrack;
   });
 }
@@ -227,14 +239,14 @@ function campaigns(): Campaign[] {
       name: "v2",
       about: [
         "OpenCore ran this campaign. Most tasks read documentation pages and package registries, and each provider ran on its default settings with the same limits.",
-        "After the run, OpenCore found two faults in the harness and corrected them in the open: answer keys that kept link symbols, and crawl evidence cut off before the last pages. These are the corrected scores. The original rows are kept beside them.",
+        "The first numbers were wrong because the agent saw only the start of long responses. OpenCore wrote new rules, then measured every stored response again without calling a provider. These are the second set of scores.",
       ],
       ranBy: UPSTREAM,
       model: MODEL,
       ...span(resultTracks(results)),
       providers: labels(results),
       tracks: resultTracks(results),
-      sources: ["site/src/data/results.json", "results/wb-v2-corrected"],
+      sources: ["site/src/data/results.json", "docs/MEASURE-v2.md", "results/campaign-v2"],
     },
     {
       format: 1,
@@ -311,7 +323,7 @@ function trackInfos() {
     { id: "search", name: "Search", kind: "agent", does: "Find the right page from a question and return facts from it.", grading: "Every field must match the key. Dates compare by day.", sample: sampleOf(search, `${V2}/search.json`, "v2 set", "Find Neovim's latest stable release. Return the tag and the day it was published.", [value(search, "tag"), value(search, "publishedDate")].join(", "), "GitHub's API") },
     { id: "documents", name: "Documents", kind: "agent", does: "Read a published document, PDFs included, and return facts from it.", grading: "Every field must match the key.", sample: null },
     { id: "map", name: "Map", kind: "agent", does: "List every URL in one section of a site.", grading: "The list needs at least 90% precision and 90% recall against the key.", sample: sampleOf(map, `${V2}/map.json`, "v2 set", "List every documentation page under marimo's configuration guide.", `${lines(map, "urls")} URLs`, "The site's sitemap, checked by a crawl") },
-    { id: "crawl", name: "Crawl", kind: "agent", does: "Return every page in one section of a site, each with its title.", grading: "Every URL and every title in the key must be there.", sample: sampleOf(crawl, `${V2}/crawl.json`, "v2 set", "Crawl Deno's sandbox docs. Return each page's URL with its title.", `${lines(crawl, "urls")} pages, ${lines(crawl, "records")} titles`, "The site's sitemap, checked by a crawl") },
+    { id: "crawl", name: "Crawl", kind: "agent", does: "Return every page in one section of a site.", grading: "A script checks the pages returned against the key.", sample: sampleOf(crawl, `${V2}/crawl.json`, "v2 set", "Crawl Deno's sandbox docs. Return each page's URL with its title.", `${lines(crawl, "urls")} pages, ${lines(crawl, "records")} titles`, "The site's sitemap, checked by a crawl") },
     { id: "speed", name: "Speed", kind: "api", does: "Return a hosted page, timed from request to response.", grading: "A response counts only when a script finds the page's known content in it.", sample: null },
     { id: "rendering", name: "JavaScript rendering", kind: "api", does: "Return content that appears only after the page's scripts run.", grading: "A script looks for the rendered value in the response.", sample: null },
     { id: "fidelity", name: "Output fidelity", kind: "api", does: "Keep a page's tables and links and leave out its boilerplate.", grading: "A script checks what the output kept and what it dropped.", sample: null },

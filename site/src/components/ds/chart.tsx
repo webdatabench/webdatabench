@@ -142,6 +142,9 @@ export function RankedChart({ campaign, track, anchor, notes = true }: { campaig
             </p>
           ) : null}
           <p>{timed ? "The oval is the median call and the line runs to the 95th percentile." : track.intervalNote}</p>
+          {track.notes.map((n) => (
+            <p key={n}>{n}</p>
+          ))}
           {later.map((r) => (
             <p key={r.provider}>
               † {providerName(r.provider)}, later run on {day(r.laterRun?.date ?? "")}, campaign {r.laterRun?.campaign}. {r.laterRun?.note}
@@ -217,7 +220,6 @@ export function DetailTable({ campaign, track }: { campaign: Campaign; track: Ca
           ))}
         </ul>
       ) : null}
-      {track.notes.length ? <p className="section-note">{track.notes.join(" ")}</p> : null}
     </>
   );
 }

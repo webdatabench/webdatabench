@@ -92,8 +92,8 @@
   "id": "crawl",
   "name": "Crawl",
   "kind": "agent",
-  "does": "Return every page in one section of a site, each with its title.",
-  "grading": "Every URL and every title in the key must be there.",
+  "does": "Return every page in one section of a site.",
+  "grading": "A script checks the pages returned against the key.",
   "sample": {
    "taskId": "crawl-docs-deno-com-sandbox",
    "question": "Crawl Deno's sandbox docs. Return each page's URL with its title.",
