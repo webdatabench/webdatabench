@@ -3,8 +3,8 @@ import { RankedChart, ScoreCell } from "@/components/ds/chart";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
-import { providerName, providerSlug, separate, trackName, trackNameInline } from "@/lib/campaigns";
-import { daySpan } from "@/lib/format";
+import { featured, featuredReason, latest, providerName, providerSlug, separate, trackName, trackNameInline, upcomingFor } from "@/lib/campaigns";
+import { daySpan, listText } from "@/lib/format";
 import { dataPath, datasetLd, repoFile } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
 
@@ -38,7 +38,7 @@ function AtAGlance({ campaign }: { campaign: Campaign }) {
                 <a href={`#${t.id}`}>{trackName(t.id)}</a>
               </th>
               {ids.map((id) => (
-                <ScoreCell key={id} track={t} provider={id} />
+                <ScoreCell key={id} campaign={campaign} track={t} provider={id} />
               ))}
             </tr>
           ))}
@@ -66,6 +66,16 @@ export function CampaignPage({ campaign }: { campaign: Campaign }) {
             {p}
           </p>
         ))}
+        {featured !== latest && campaign === featured ? (
+          <p>
+            {featuredReason} <Link href={`/${latest.id}`}>Campaign {latest.name} is the newest</Link>.
+          </p>
+        ) : null}
+        {featured !== latest && campaign === latest ? (
+          <p>
+            This is the newest campaign. {featuredReason ?? `Campaign ${featured.name} is shown first.`} <Link href={`/${featured.id}`}>Campaign {featured.name}</Link>
+          </p>
+        ) : null}
         <dl className="facts">
           <div>
             <dt>Run by</dt>
@@ -120,7 +130,14 @@ export function CampaignPage({ campaign }: { campaign: Campaign }) {
                 <dt>
                   <Link href={`/providers/${providerSlug(p.id)}`}>{providerName(p.id)}</Link>
                 </dt>
-                <dd>{[...(absences.get(p.id) ?? ["no reason recorded"])].join("; ")}</dd>
+                <dd>
+                  {[...(absences.get(p.id) ?? ["no reason recorded"])].join("; ")}
+                  {upcomingFor(campaign, p.id).map((u) => (
+                    <span key={u.tracks.join(" ")} className="under-way">
+                      Run under way on {listText(u.tracks.map(trackNameInline))}, on the same tasks. {u.note}
+                    </span>
+                  ))}
+                </dd>
               </div>
             ))}
           </dl>

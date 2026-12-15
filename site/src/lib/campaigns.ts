@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { addonSchema, campaignSchema, type Addon, type Campaign, type CampaignTrack, type Row, type SeparateRun } from "@/lib/campaign-schema";
+import { addonSchema, campaignSchema, siteSchema, type Addon, type Campaign, type CampaignTrack, type Row, type SeparateRun, type Upcoming } from "@/lib/campaign-schema";
 import { day, listText, pct, seconds } from "@/lib/format";
 import { trackInfo, TRACK_IDS } from "@/lib/tracks";
 
@@ -63,6 +63,33 @@ export function withAddon(campaign: Campaign, addon: Addon): Campaign {
   };
 }
 
+/**
+ * Marks runs under way on a campaign. An entry must name a provider and tracks the campaign has, on a track that takes
+ * later runs, and the provider must have no ranked row there. So an entry left behind after its row lands stops the build.
+ */
+export function withUpcoming(campaign: Campaign, entries: readonly Upcoming[]): Campaign {
+  for (const u of entries) {
+    if (!campaign.providers.some((p) => p.id === u.provider)) throw new Error(`A run under way in ${campaign.id} names ${u.provider}, which the campaign does not list.`);
+    for (const id of u.tracks) {
+      const track = campaign.tracks.find((t) => t.id === id);
+      if (!track) throw new Error(`A run under way in ${campaign.id} names a ${id} track, and the campaign has none.`);
+      if (track.closed) throw new Error(`A run under way in ${campaign.id} names ${id}, and no provider can be added to that track.`);
+      if (track.rows.some((r) => r.provider === u.provider && !r.separateRun)) throw new Error(`${u.provider} has a row on ${campaign.id} ${id}. Delete its entry from "upcoming" in src/data/site.json.`);
+    }
+  }
+  return { ...campaign, upcoming: [...(campaign.upcoming ?? []), ...entries] };
+}
+
+/** The campaign the home and track pages show first. An id with no campaign file stops the build. */
+export function pickFeatured(all: readonly Campaign[], id: string): Campaign {
+  const found = all.find((c) => c.id === id);
+  if (!found) throw new Error(`src/data/site.json features campaign ${id}, and src/data/campaigns has no ${id}.json.`);
+  return found;
+}
+
+/** Read from disk beside the campaign files, so the two always come from the same tree. */
+const site = siteSchema.parse(JSON.parse(readFileSync(join(process.cwd(), "src/data/site.json"), "utf8")));
+
 function load(): Campaign[] {
   const files = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
   const parsed = files.map((f): unknown => JSON.parse(readFileSync(join(DIR, f), "utf8")));
@@ -70,8 +97,10 @@ function load(): Campaign[] {
   const addons = parsed.filter(isAddon).map((x) => addonSchema.parse(x)).sort((a, b) => a.date.localeCompare(b.date));
   const campaigns = parsed.filter((x) => !isAddon(x)).map((x) => campaignSchema.parse(x));
   for (const a of addons) if (!campaigns.some((c) => c.id === a.addsTo)) throw new Error(`Add-on ${a.campaign} names campaign ${a.addsTo}, which has no file.`);
+  for (const id of Object.keys(site.upcoming)) if (!campaigns.some((c) => c.id === id)) throw new Error(`src/data/site.json lists runs under way in campaign ${id}, which has no file.`);
   return campaigns
     .map((c) => addons.filter((a) => a.addsTo === c.id).reduce(withAddon, c))
+    .map((c) => withUpcoming(c, site.upcoming[c.id] ?? []))
     .sort((a, b) => b.from.localeCompare(a.from));
 }
 
@@ -79,7 +108,13 @@ function load(): Campaign[] {
 export const campaigns: readonly Campaign[] = load();
 const [first] = campaigns;
 if (!first) throw new Error("src/data/campaigns holds no campaign file.");
+/** The newest campaign by date. */
 export const latest: Campaign = first;
+/** The campaign shown first, set by "featured" in src/data/site.json. It need not be the newest. */
+export const featured: Campaign = pickFeatured(campaigns, site.featured);
+export const featuredReason: string | null = site.featuredReason ?? null;
+/** The featured campaign, then the others, newest first. */
+export const ordered: readonly Campaign[] = [featured, ...campaigns.filter((c) => c !== featured)];
 
 export const campaignById = (id: string): Campaign | undefined => campaigns.find((c) => c.id === id);
 
@@ -96,9 +131,9 @@ export const trackNameInline = (id: string): string => {
   return /^[A-Z][a-z]/.test(name) && !name.startsWith("JavaScript") ? name.charAt(0).toLowerCase() + name.slice(1) : name;
 };
 
-/** Each campaign's run of one track, newest first. */
+/** Each campaign's run of one track: the featured campaign's first, then the others, newest first. */
 export const runsOfTrack = (id: string): { campaign: Campaign; track: CampaignTrack }[] =>
-  campaigns.flatMap((campaign) => campaign.tracks.filter((t) => t.id === id).map((track) => ({ campaign, track })));
+  ordered.flatMap((campaign) => campaign.tracks.filter((t) => t.id === id).map((track) => ({ campaign, track })));
 
 export const providerSlug = (id: string): string => (({ contextdev: "context-dev", you: "you-com", brightdata: "bright-data" }) as Record<string, string>)[id] ?? id;
 
@@ -128,14 +163,20 @@ export function standing(track: CampaignTrack, provider: string): Standing {
   return { kind: "not-run", reason: track.notRun.find((n) => n.provider === provider)?.reason ?? null };
 }
 
-/** Every provider the campaign names that has no row here, with the reason when the run recorded one. */
-export function absent(campaign: Campaign, track: CampaignTrack): { provider: string; reason: string | null; stopped: boolean }[] {
+/** The note of a provider's run under way on this track, or null when it has none. */
+export const underWay = (campaign: Campaign, track: CampaignTrack, provider: string): string | null =>
+  campaign.upcoming?.find((u) => u.provider === provider && u.tracks.includes(track.id))?.note ?? null;
+/** A provider's runs under way in a campaign. */
+export const upcomingFor = (campaign: Campaign, provider: string): Upcoming[] => (campaign.upcoming ?? []).filter((u) => u.provider === provider);
+
+/** Every provider the campaign names that has no row here, with the reason when the run recorded one, and the note of a run under way. */
+export function absent(campaign: Campaign, track: CampaignTrack): { provider: string; reason: string | null; stopped: boolean; underWay: string | null }[] {
   const stopped = new Map(track.unranked.map((u) => [u.provider, u.reason]));
   const has = new Set(track.rows.filter((r) => !(r.separateRun && stopped.has(r.provider))).map((r) => r.provider));
   const why = new Map(track.notRun.map((n) => [n.provider, n.reason]));
   return campaign.providers
     .filter((p) => !has.has(p.id))
-    .map((p) => ({ provider: p.id, reason: stopped.get(p.id) ?? why.get(p.id) ?? null, stopped: stopped.has(p.id) }))
+    .map((p) => ({ provider: p.id, reason: stopped.get(p.id) ?? why.get(p.id) ?? null, stopped: stopped.has(p.id), underWay: underWay(campaign, track, p.id) }))
     .sort((a, b) => providerName(a.provider).localeCompare(providerName(b.provider), "en"));
 }
 

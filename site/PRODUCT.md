@@ -46,3 +46,4 @@ Campaign summaries in `src/data/` (v3.json, v3-tracks/, provider-tracks/, result
 2. Every provider is drawn the same way.
 3. Agents are a first-class reader: JSON-LD, JSON downloads, llms.txt, stable anchors.
 4. A campaign is a file: no code change to publish the next one.
+5. The campaign shown first is a setting in `src/data/site.json`, with its reason printed. The newest campaign is always named as the newest.

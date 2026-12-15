@@ -3,7 +3,7 @@ import { DetailTable, RankedChart } from "@/components/ds/chart";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import { Boxes } from "@/components/ds/sheet";
-import { providerName, runsOfTrack, trackIds, trackName } from "@/lib/campaigns";
+import { featured, featuredReason, latest, providerName, runsOfTrack, trackIds, trackName } from "@/lib/campaigns";
 import { day, pct } from "@/lib/format";
 import { dataPath, datasetLd, repoFile } from "@/lib/site";
 import { trackInfo, type TrackInfo } from "@/lib/tracks";
@@ -49,7 +49,7 @@ function SampleTask({ sample }: { sample: NonNullable<TrackInfo["sample"]> }) {
 
 export function TrackPage({ id }: { id: string }) {
   const info = trackInfo(id);
-  const [current, ...earlier] = runsOfTrack(id);
+  const [current, ...others] = runsOfTrack(id);
   const at = trackIds.indexOf(id);
   const next = trackIds[(at + 1) % trackIds.length] ?? trackIds[0] ?? "";
   if (!current) return null;
@@ -69,6 +69,11 @@ export function TrackPage({ id }: { id: string }) {
           Campaign {campaign.name}, {day(track.date)}
         </h2>
         <p className="section-note">{track.scoreNote}</p>
+        {campaign === featured && featured !== latest && featuredReason && others.some((o) => o.campaign === latest) ? (
+          <p className="section-note">
+            {featuredReason} <a href={`#${latest.id}`}>Campaign {latest.name} is the newest</a>.
+          </p>
+        ) : null}
         <RankedChart campaign={campaign} track={track} anchor="ranked" />
         {track.gaps.length ? (
           <div className="prose">
@@ -93,12 +98,10 @@ export function TrackPage({ id }: { id: string }) {
         </p>
       </section>
 
-      {info.sample ? <SampleTask sample={info.sample} /> : null}
-
-      {earlier.length ? (
-        <Section id="earlier" title="Earlier campaigns">
-          <p className="section-note">Each campaign used its own tasks, so a score that moved between two of them is not a change in the provider.</p>
-          {earlier.map((e) => (
+      {others.length ? (
+        <Section id="other" title="Other campaigns">
+          <p className="section-note">Each campaign has its own chart. Scores from two campaigns cannot be compared, because each used its own tasks. A score that moved between two of them is not a change in the provider.</p>
+          {others.map((e) => (
             <div key={e.campaign.id} className="earlier">
               <h3 id={e.campaign.id}>
                 <Link href={`/${e.campaign.id}`}>Campaign {e.campaign.name}</Link>, {day(e.track.date)}
@@ -108,6 +111,8 @@ export function TrackPage({ id }: { id: string }) {
           ))}
         </Section>
       ) : null}
+
+      {info.sample ? <SampleTask sample={info.sample} /> : null}
 
       <p className="next">
         Next track: <Link href={`/${next}`}>{trackName(next)}</Link>

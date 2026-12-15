@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
-import { campaigns, closedNote, latest, providerBySlug, providers, rankedIn, ranIn, scoreText, separate, separateText, shortfall, standing, trackName, type Provider, type SeparateRow, type Standing } from "@/lib/campaigns";
+import { campaigns, closedNote, latest, ordered, providerBySlug, providers, rankedIn, ranIn, scoreText, separate, separateText, shortfall, standing, trackName, trackNameInline, underWay, upcomingFor, type Provider, type SeparateRow, type Standing } from "@/lib/campaigns";
 import { ciText, cents, day, daySpan, dollars, listText, seconds, shortDay } from "@/lib/format";
 import { providerFiles } from "@/lib/providers";
 import { absoluteUrl, pageMetadata, repoFile } from "@/lib/site";
@@ -92,7 +92,7 @@ function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Pr
                   </>
                 ) : (
                   <td colSpan={5} className="quiet">
-                    {at.kind === "unranked" ? `Not ranked: ${at.reason}.` : `Not run in this campaign${at.reason ? `: ${at.reason}` : ""}.${closedNote(campaign, track) ? ` ${closedNote(campaign, track)}` : ""}`}
+                    {at.kind === "unranked" ? `Not ranked: ${at.reason}.` : underWay(campaign, track, provider.id) !== null ? `Run under way, on the same tasks. ${underWay(campaign, track, provider.id)}` : `Not run in this campaign${at.reason ? `: ${at.reason}` : ""}.${closedNote(campaign, track) ? ` ${closedNote(campaign, track)}` : ""}`}
                   </td>
                 )}
               </tr>
@@ -145,12 +145,12 @@ export default async function ProviderPage({ params }: Props) {
       <div className="page-head">
         <h1>{p.name}</h1>
         <p className="lede">
-          {absentFromLatest ? `Not run in campaign ${latest.name}, the latest. ` : ""}
+          {absentFromLatest ? `Not run in campaign ${latest.name}, the newest. ` : ""}
           {unranked.length ? `Run separately beside campaign ${listText(unranked.map((c) => c.name).reverse())} and not ranked there. ` : ""}
           {scored.length ? `Scored in ${scored.map((c) => c.name).reverse().join(", ")}.` : unranked.length ? "" : "It has not run in a campaign yet."} The tasks, the agent and the grader are the same for every {apart ? "ranked row" : "provider"}.
         </p>
       </div>
-      {campaigns
+      {ordered
         .filter((c) => ranIn(c, p.id) || c.providers.some((x) => x.id === p.id))
         .map((c) => (
           <Section key={c.id} id={c.id} title={`Campaign ${c.name}`}>
@@ -159,6 +159,7 @@ export default async function ProviderPage({ params }: Props) {
             ) : (
               <p className="section-note">
                 Not run in this campaign. The run recorded the reason as: {c.tracks.flatMap((t) => t.notRun.filter((n) => n.provider === p.id).map((n) => n.reason))[0] ?? "none given"}.
+                {upcomingFor(c, p.id).map((u) => ` A run on ${listText(u.tracks.map(trackNameInline))} is under way, on the same tasks. ${u.note}`)}
               </p>
             )}
           </Section>

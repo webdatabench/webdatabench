@@ -802,6 +802,10 @@
     font-weight: 700;
   }
 
+  .not-run .under-way {
+    display: block;
+  }
+
   .not-run dd {
     max-width: 54ch;
   }

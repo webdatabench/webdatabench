@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ScoreCell } from "@/components/ds/chart";
-import { latest, providers, rankedIn, trackName, campaigns } from "@/lib/campaigns";
+import { featured, providers, rankedIn, trackName, campaigns } from "@/lib/campaigns";
 import { daySpan } from "@/lib/format";
 import { pageMetadata, REPO } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
@@ -8,10 +8,10 @@ import { trackInfo } from "@/lib/tracks";
 export const metadata = pageMetadata({
   path: "/providers",
   title: "Every web data API in the benchmark",
-  description: `${providers.length} web data APIs, with each one's score on every agent track of campaign ${latest.name} or the fact that it was not run.`,
+  description: `${providers.length} web data APIs, with each one's score on every agent track of campaign ${featured.name} or the fact that it was not run.`,
 });
 
-const tracks = latest.tracks.filter((t) => trackInfo(t.id).kind === "agent");
+const tracks = featured.tracks.filter((t) => trackInfo(t.id).kind === "agent");
 
 export default function Providers() {
   return (
@@ -23,7 +23,7 @@ export default function Providers() {
       <div className="scroller" tabIndex={0} role="region" aria-label="Providers">
         <table className="plain">
           <caption>
-            Campaign {latest.name}, {daySpan(latest.from, latest.to)}. A dagger marks a row measured later than the rest of its track.
+            Campaign {featured.name}, {daySpan(featured.from, featured.to)}. A dagger marks a row measured later than the rest of its track.
           </caption>
           <thead>
             <tr>
@@ -45,7 +45,7 @@ export default function Providers() {
                   <Link href={`/providers/${p.slug}`}>{p.name}</Link>
                 </th>
                 {tracks.map((t) => (
-                  <ScoreCell key={t.id} track={t} provider={p.id} />
+                  <ScoreCell key={t.id} campaign={featured} track={t} provider={p.id} />
                 ))}
                 <td className="num">
                   {campaigns

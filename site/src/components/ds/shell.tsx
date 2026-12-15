@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { campaigns, latest, trackIds, trackName } from "@/lib/campaigns";
+import { featured, ordered, trackIds, trackName } from "@/lib/campaigns";
 import { MAINTAINED_BY, REPO, SITE_NAME, UPSTREAM_REPO } from "@/lib/site";
 
 /** The mark: three answer ovals, the middle one filled in. */
@@ -15,7 +15,7 @@ export function Mark() {
 }
 
 const NAV = [
-  { href: `/${latest.id}`, label: "Results" },
+  { href: `/${featured.id}`, label: "Results" },
   { href: "/providers", label: "Providers" },
   { href: "/methodology", label: "Methodology" },
   { href: "/updates", label: "Changelog" },
@@ -57,7 +57,7 @@ export function Footer() {
           ))}
         </nav>
         <nav aria-label="Campaigns and project">
-          {campaigns.map((c) => (
+          {ordered.map((c) => (
             <Link key={c.id} href={`/${c.id}`}>
               Campaign {c.name}
             </Link>

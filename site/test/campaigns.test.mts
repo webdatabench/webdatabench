@@ -4,7 +4,8 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { Addon } from "@/lib/campaign-schema";
-import { campaignById, campaigns, providers, ranked, separate, standing, trackIds, withAddon } from "@/lib/campaigns";
+import { absent, campaignById, campaigns, featured, latest, ordered, pickFeatured, providers, ranked, runsOfTrack, separate, standing, trackIds, withAddon, withUpcoming } from "@/lib/campaigns";
+import { llmsText } from "@/lib/llms";
 import { trackInfo } from "@/lib/tracks";
 import { v3 } from "@/lib/v3";
 
@@ -75,4 +76,44 @@ test("no address is both a track and a campaign, and every sample task names a f
     const sample = trackInfo(id).sample;
     if (sample) assert.ok(existsSync(`${site}../${sample.file}`), sample.file);
   }
+});
+
+test("the featured campaign is the one site.json names, and a name with no file stops the build", () => {
+  assert.equal(pickFeatured(campaigns, featured.id), featured);
+  assert.throws(() => pickFeatured(campaigns, "v99"), /v99/);
+  assert.equal(ordered[0], featured);
+  assert.deepEqual([...ordered.slice(1)], campaigns.filter((c) => c !== featured));
+  assert.ok(campaigns.every((c) => c.from <= latest.from));
+  for (const id of trackIds) {
+    const runs = runsOfTrack(id);
+    assert.equal(new Set(runs.map((r) => r.campaign.id)).size, runs.length, `${id} has one chart a campaign`);
+    if (featured.tracks.some((t) => t.id === id)) assert.equal(runs[0]?.campaign, featured, id);
+  }
+});
+
+test("a run under way has no row, leaves the not-run line and names only what the campaign has", () => {
+  const all = campaigns.flatMap((c) => (c.upcoming ?? []).map((u) => ({ c, u })));
+  for (const { c, u } of all)
+    for (const id of u.tracks) {
+      const t = track(c.id, id);
+      assert.equal(standing(t, u.provider).kind, "not-run", `${c.id}/${id}/${u.provider}`);
+      assert.equal(absent(c, t).find((a) => a.provider === u.provider)?.underWay, u.note);
+    }
+  for (const c of campaigns) for (const t of c.tracks) for (const a of absent(c, t)) assert.equal(a.underWay !== null, (c.upcoming ?? []).some((u) => u.provider === a.provider && u.tracks.includes(t.id)), `${c.id}/${t.id}/${a.provider}`);
+  const base = campaignById("v3");
+  assert.ok(base);
+  const row = ranked(track("v3", "scrape"))[0]!;
+  const shut = base.tracks.find((t) => t.closed);
+  assert.ok(shut);
+  assert.throws(() => withUpcoming(base, [{ provider: row.provider, tracks: ["scrape"], note: "x" }]), /Delete its entry/);
+  assert.throws(() => withUpcoming(base, [{ provider: "nobody", tracks: ["scrape"], note: "x" }]));
+  assert.throws(() => withUpcoming(base, [{ provider: row.provider, tracks: ["teleport"], note: "x" }]));
+  assert.throws(() => withUpcoming(base, [{ provider: row.provider, tracks: [shut.id], note: "x" }]));
+});
+
+test("llms.txt calls only the newest campaign the latest, and names each run under way without a score", () => {
+  const text = llmsText();
+  assert.ok(text.includes(`## Latest results, campaign ${latest.name}`));
+  assert.equal(text.includes(`## Featured results, campaign ${featured.name}`), featured !== latest);
+  for (const c of campaigns) assert.equal(text.includes(`Run under way in campaign ${c.name}`), Boolean(c.upcoming?.length), c.id);
 });
