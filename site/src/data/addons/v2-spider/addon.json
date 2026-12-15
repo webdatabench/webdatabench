@@ -1,0 +1,31 @@
+{
+  "addsTo": "v2",
+  "campaign": "measure-v2-spider",
+  "date": "2026-12-15",
+  "note": "Web Data Bench ran it on December 15, 2026, on the same frozen tasks with the same harness and grader, against the keys frozen on October 19, 2026. In the first run Spider ran scrape only. On 11 of the 14 tasks it missed across search, map and crawl, the answer had changed since the keys were frozen, and on 9 of those its answer matches the new one. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+  "providers": [
+    {
+      "id": "spider",
+      "name": "Spider"
+    }
+  ],
+  "tracks": {
+    "search": "search.json",
+    "map": "map.json",
+    "crawl": "crawl.json"
+  },
+  "notes": {
+    "search": [
+      "Spider's search responses report no cost, so each call is counted at the 0.02 USD reserved for it, the rule for every provider. Spider's own request log charged less: at that charge its cost per finished task would be 1.51¢, not 7.23¢."
+    ],
+    "crawl": [
+      "Spider returned a native page title on 0 of 91 expected pages."
+    ]
+  },
+  "sources": [
+    "results/measure-v2-spider",
+    "results/wb-v2-core-search-spider-v1",
+    "results/wb-v2-core-map-spider-v1",
+    "results/wb-v2-core-crawl-spider-v1"
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "track": "crawl",
+  "coreTasks": 12,
+  "coreSites": 12,
+  "fullTasks": 40,
+  "leader": "scrapfly",
+  "providers": [
+    {
+      "provider": "firecrawl",
+      "agent": {
+        "successes": 12,
+        "tasks": 12,
+        "rate": 1,
+        "ci": [
+          1,
+          1
+        ]
+      },
+      "retrieval": {
+        "successes": 12,
+        "tasks": 12,
+        "rate": 1,
+        "ci": [
+          1,
+          1
+        ]
+      },
+      "costPerSuccessUsd": 0.08293708333333334,
+      "medianMs": 27101.208119999923,
+      "coverage": null,
+      "medianNoise": null,
+      "medianBytes": 93839.5,
+      "answerFound": null,
+      "answerPast12k": null,
+      "titles": {
+        "expected": 91,
+        "returnedWithTitle": 91,
+        "returnedNoTitle": 0,
+        "exact": 91,
+        "loose": 91
+      },
+      "diagnostics": {
+        "parseFailures": 0,
+        "strictParseFailures": 1,
+        "readLimitHits": 0,
+        "argMismatches": 0,
+        "pagesRead": 16,
+        "agentPassRetrievalFail": []
+      },
+      "tokens": {
+        "input": 326730,
+        "output": 16703,
+        "modelUsd": 0.410245
+      },
+      "tier": "top"
+    },
+    {
+      "provider": "contextdev",
+      "agent": {
+        "successes": 11,
+        "tasks": 12,
+        "rate": 0.9166666666666666,
+        "ci": [
+          0.75,
+          1
+        ]
+      },
+      "retrieval": {
+        "successes": 11,
+        "tasks": 12,
+        "rate": 0.9166666666666666,
+        "ci": [
+          0.75,
+          1
+        ]
+      },
+      "costPerSuccessUsd": 0.05857054545454545,
+      "medianMs": 22589.535693000013,
+      "coverage": null,
+      "medianNoise": null,
+      "medianBytes": 215015.5,
+      "answerFound": null,
+      "answerPast12k": null,
+      "titles": {
+        "expected": 91,
+        "returnedWithTitle": 90,
+        "returnedNoTitle": 0,
+        "exact": 42,
+        "loose": 90
+      },
+      "diagnostics": {
+        "parseFailures": 0,
+        "strictParseFailures": 2,
+        "readLimitHits": 0,
+        "argMismatches": 0,
+        "pagesRead": 15,
+        "agentPassRetrievalFail": []
+      },
+      "tokens": {
+        "input": 291851,
+        "output": 19445,
+        "modelUsd": 0.389076
+      },
+      "tier": "top"
+    },
+    {
+      "provider": "scrapfly",
+      "agent": {
+        "successes": 12,
+        "tasks": 12,
+        "rate": 1,
+        "ci": [
+          1,
+          1
+        ]
+      },
+      "retrieval": {
+        "successes": 12,
+        "tasks": 12,
+        "rate": 1,
+        "ci": [
+          1,
+          1
+        ]
+      },
+      "costPerSuccessUsd": 0.03494608333333333,
+      "medianMs": 15188.308131999982,
+      "coverage": null,
+      "medianNoise": null,
+      "medianBytes": 81333.5,
+      "answerFound": null,
+      "answerPast12k": null,
+      "titles": {
+        "expected": 91,
+        "returnedWithTitle": 91,
+        "returnedNoTitle": 0,
+        "exact": 91,
+        "loose": 91
+      },
+      "diagnostics": {
+        "parseFailures": 0,
+        "strictParseFailures": 0,
+        "readLimitHits": 0,
+        "argMismatches": 0,
+        "pagesRead": 18,
+        "agentPassRetrievalFail": []
+      },
+      "tokens": {
+        "input": 325413,
+        "output": 15188,
+        "modelUsd": 0.40135300000000007
+      },
+      "tier": "top"
+    },
+    {
+      "provider": "spider",
+      "agent": {
+        "successes": 12,
+        "tasks": 12,
+        "rate": 1,
+        "ci": [
+          1,
+          1
+        ]
+      },
+      "retrieval": {
+        "successes": 12,
+        "tasks": 12,
+        "rate": 1,
+        "ci": [
+          1,
+          1
+        ]
+      },
+      "costPerSuccessUsd": 0.0811652146666667,
+      "medianMs": 25147.922145500008,
+      "coverage": null,
+      "medianNoise": null,
+      "medianBytes": 75437.5,
+      "answerFound": null,
+      "answerPast12k": null,
+      "titles": {
+        "expected": 91,
+        "returnedWithTitle": 0,
+        "returnedNoTitle": 91,
+        "exact": 0,
+        "loose": 0
+      },
+      "diagnostics": {
+        "parseFailures": 0,
+        "strictParseFailures": 0,
+        "readLimitHits": 1,
+        "argMismatches": 0,
+        "pagesRead": 36,
+        "agentPassRetrievalFail": []
+      },
+      "tokens": {
+        "input": 850373,
+        "output": 20055,
+        "modelUsd": 0.9506480000000002
+      },
+      "tier": "top"
+    }
+  ],
+  "gaps": [
+    {
+      "provider": "spider",
+      "reference": "scrapfly",
+      "pairedTasks": 12,
+      "difference": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "resolved": false
+    },
+    {
+      "provider": "firecrawl",
+      "reference": "scrapfly",
+      "pairedTasks": 12,
+      "difference": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "resolved": false
+    },
+    {
+      "provider": "contextdev",
+      "reference": "scrapfly",
+      "pairedTasks": 12,
+      "difference": -0.08333333333333333,
+      "ci": [
+        -0.25,
+        0
+      ],
+      "resolved": false
+    }
+  ],
+  "controls": {
+    "none": {
+      "successes": 0,
+      "tasks": 12,
+      "rate": 0,
+      "ci": [
+        0,
+        0
+      ]
+    },
+    "correctPage": null
+  },
+  "full": [
+    {
+      "provider": "contextdev",
+      "tasks": 40,
+      "retrieval": {
+        "successes": 36,
+        "tasks": 40,
+        "rate": 0.9,
+        "ci": [
+          0.7,
+          1
+        ]
+      },
+      "coverage": null
+    }
+  ]
+}
