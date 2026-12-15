@@ -8,10 +8,10 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "data": "node --import ./test/aliases.mjs scripts/campaigns.mts",
-    "test": "node --import ./test/aliases.mjs --test --test-concurrency=4 test/campaigns.test.mts test/copy.test.mts test/v3.test.mts test/v3-site-data.test.mts test/v21.test.mts"
+    "test": "node --import ./test/aliases.mjs --test --test-concurrency=4 'test/*.test.mts'"
   },
   "dependencies": {
-    "next": "16.4.2",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7"
