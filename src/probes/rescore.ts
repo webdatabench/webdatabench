@@ -6,13 +6,14 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { checkPage } from './check.ts';
-import { freshnessPages, FRESHNESS_SPARE_WINDOWS, FRESHNESS_WINDOWS, pagesOf, PROBES } from './pages.ts';
+import { allPages } from './pages.ts';
 import { probeProviders } from './providers.ts';
 import { readCalls } from './run.ts';
 
 async function main(dir: string | undefined): Promise<void> {
   if (!dir) throw new Error('name the results directory');
-  const pages = new Map([...PROBES.flatMap(pagesOf), ...Array.from({ length: FRESHNESS_SPARE_WINDOWS }, (_, i) => freshnessPages(FRESHNESS_WINDOWS + 1 + i)).flat()].map(p => [p.id, p]));
+  const { campaign } = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8')) as { campaign: string };
+  const pages = new Map(allPages(campaign).map(p => [p.id, p]));
   const tracks: Record<string, { calls: number; firstPass: number; rescoredPass: number }> = {};
   const changed: { id: string; first: boolean; rescored: boolean }[] = [];
   for (const row of await readCalls(dir)) {

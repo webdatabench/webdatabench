@@ -3,7 +3,6 @@
 import { categories, generateSite, sections, type SiteData } from '../../fixtures/site/src/data.ts';
 
 export const SITE_ORIGIN = 'https://northstar-instruments.leoisadev.workers.dev';
-export const CAMPAIGN = '20261215a';
 export const PROBES = ['speed', 'rendering', 'fidelity', 'freshness', 'extraction'] as const;
 export type ProbeName = (typeof PROBES)[number];
 export type CacheSetting = 'provider-default' | 'matrix';
@@ -22,7 +21,9 @@ export interface ProbePage {
   readonly change?: { readonly window: number; readonly setting: CacheSetting; readonly when: 'before' | 'after' };
 }
 
-export const seedOf = (probe: ProbeName, n: number | string): string => `wdb-${CAMPAIGN}-${probe}-${n}`;
+/** A campaign is a run date and a letter. It is part of every seed, so each campaign gets pages with new values. */
+export const isCampaign = (value: string): boolean => /^\d{8}[a-z]$/.test(value);
+export const seedOf = (campaign: string, probe: ProbeName, n: number | string): string => `wdb-${campaign}-${probe}-${n}`;
 const at = <T>(items: readonly T[], index: number): T => {
   const item = items[index];
   if (item === undefined) throw new Error(`no item ${index}`);
@@ -33,9 +34,9 @@ function page(probe: ProbeName, family: string, seed: string, path: string, extr
   return { id: `${probe}-${label}`, probe, family, seed, path, url: `${SITE_ORIGIN}/r/${seed}${path}`, ...extra };
 }
 
-function speed(): ProbePage[] {
+function speed(campaign: string): ProbePage[] {
   return [1, 2, 3].flatMap(s => {
-    const seed = seedOf('speed', s), data = generateSite(seed);
+    const seed = seedOf(campaign, 'speed', s), data = generateSite(seed);
     return [
       ...[s, 20 + s, 40 + s].map(n => page('speed', 'product', seed, at(data.products, n - 1).path)),
       ...[s, 20 + s, 40 + s].map(n => page('speed', 'docs', seed, at(data.docs, n - 1).path)),
@@ -45,10 +46,10 @@ function speed(): ProbePage[] {
     ];
   });
 }
-const rendering = (): ProbePage[] => [1, 2, 3, 4].flatMap(s => ['js', 'lazy', 'iframe', 'shadow'].map(kind => page('rendering', kind, seedOf('rendering', s), `/resources/${kind}`)));
-function fidelity(): ProbePage[] {
+const rendering = (campaign: string): ProbePage[] => [1, 2, 3, 4].flatMap(s => ['js', 'lazy', 'iframe', 'shadow'].map(kind => page('rendering', kind, seedOf(campaign, 'rendering', s), `/resources/${kind}`)));
+function fidelity(campaign: string): ProbePage[] {
   return [1, 2, 3].flatMap(s => {
-    const seed = seedOf('fidelity', s), data = generateSite(seed);
+    const seed = seedOf(campaign, 'fidelity', s), data = generateSite(seed);
     return [
       page('fidelity', 'docs', seed, at(data.docs, 9 + s).path),
       page('fidelity', 'product-table', seed, at(data.products, 9 + s).path),
@@ -65,17 +66,17 @@ function fidelity(): ProbePage[] {
 export const FRESHNESS_WINDOWS = 3;
 export const FRESHNESS_SPARE_WINDOWS = 2;
 /** Every window and cache setting has its own seed, so its first call is the first time anyone asks for that URL. */
-export const freshnessPages = (window: number): ProbePage[] => (['before', 'after'] as const).flatMap(when => (['provider-default', 'matrix'] as const).map(setting =>
-  page('freshness', 'revision', seedOf('freshness', `${setting === 'matrix' ? 'off' : 'default'}${window}`), '/resources/freshness', { change: { window, setting, when } })));
+export const freshnessPages = (window: number, campaign: string): ProbePage[] => (['before', 'after'] as const).flatMap(when => (['provider-default', 'matrix'] as const).map(setting =>
+  page('freshness', 'revision', seedOf(campaign, 'freshness', `${setting === 'matrix' ? 'off' : 'default'}${window}`), '/resources/freshness', { change: { window, setting, when } })));
 
 const object = (properties: { [key: string]: Json }): Json => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 const field = (type: Json, description: string): Json => ({ type, description });
 const list = (items: Json, description: string): Json => ({ type: 'array', description, items });
 const usd = (price: string): number => Number(/^(\d+(?:\.\d+)?) USD/.exec(price)?.[1]);
 const leading = (value: string): number => Number(/^\d+/.exec(value)?.[0]);
-function extraction(): ProbePage[] {
+function extraction(campaign: string): ProbePage[] {
   return [1, 2, 3].flatMap(s => {
-    const seed = seedOf('extraction', s), data = generateSite(seed);
+    const seed = seedOf(campaign, 'extraction', s), data = generateSite(seed);
     const product = at(data.products, 29 + s), units = at(data.products, 32 + s), absent = at(data.products, 35 + s);
     const post = at(data.posts, 9 + s), doc = at(data.docs, 29 + s), category = at(categories, s);
     const command = (platform: string) => doc.commands.find(c => c.platform === platform)?.command ?? '';
@@ -106,16 +107,21 @@ function extraction(): ProbePage[] {
   });
 }
 
-export function pagesOf(probe: ProbeName): ProbePage[] {
+export function pagesOf(probe: ProbeName, campaign: string): ProbePage[] {
   switch (probe) {
-    case 'speed': return speed();
-    case 'rendering': return rendering();
-    case 'fidelity': return fidelity();
-    case 'freshness': return Array.from({ length: FRESHNESS_WINDOWS }, (_, i) => freshnessPages(i + 1)).flat();
-    case 'extraction': return extraction();
+    case 'speed': return speed(campaign);
+    case 'rendering': return rendering(campaign);
+    case 'fidelity': return fidelity(campaign);
+    case 'freshness': return Array.from({ length: FRESHNESS_WINDOWS }, (_, i) => freshnessPages(i + 1, campaign)).flat();
+    case 'extraction': return extraction(campaign);
     default: { const exhaustive: never = probe; return exhaustive; }
   }
 }
+/** Every page a campaign may call, the spare freshness windows included. */
+export const allPages = (campaign: string): ProbePage[] => [
+  ...PROBES.flatMap(p => pagesOf(p, campaign)),
+  ...Array.from({ length: FRESHNESS_SPARE_WINDOWS }, (_, i) => freshnessPages(FRESHNESS_WINDOWS + 1 + i, campaign)).flat(),
+];
 export function familyCounts(pages: readonly ProbePage[]): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const p of pages) counts[p.family] = (counts[p.family] ?? 0) + 1;

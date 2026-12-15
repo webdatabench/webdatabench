@@ -27,7 +27,7 @@ export const callSchema = z.object({
 });
 export type CallRow = z.infer<typeof callSchema>;
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
-export interface RunContext { readonly provider: ProbeProvider; readonly dir: string; readonly privateDir: string; readonly fetch?: Fetch; readonly now?: () => number; readonly wait?: (ms: number) => Promise<unknown>; readonly timeoutMs?: number }
+export interface RunContext { readonly provider: ProbeProvider; readonly campaign: string; readonly dir: string; readonly privateDir: string; readonly fetch?: Fetch; readonly now?: () => number; readonly wait?: (ms: number) => Promise<unknown>; readonly timeoutMs?: number }
 
 export async function readCalls(dir: string): Promise<CallRow[]> {
   const path = join(dir, 'calls.jsonl');
@@ -100,7 +100,7 @@ async function runFreshness(ctx: RunContext, report: (row: CallRow) => void): Pr
   let kept = 0;
   for (let window = 1; kept < FRESHNESS_WINDOWS && window <= FRESHNESS_WINDOWS + FRESHNESS_SPARE_WINDOWS; window++) {
     const boundary = (windowAt(now() + BEFORE_MS) + 1) * WINDOW_MS;
-    const pages = freshnessPages(window), rows: CallRow[] = [];
+    const pages = freshnessPages(window, ctx.campaign), rows: CallRow[] = [];
     for (const when of ['before', 'after'] as const) {
       await wait(Math.max(0, boundary + (when === 'before' ? -BEFORE_MS : AFTER_MS) - now()));
       for (const page of pages.filter(p => p.change?.when === when)) { const row = await once(page, ctx); rows.push(row); report(row); }
@@ -112,7 +112,7 @@ async function runFreshness(ctx: RunContext, report: (row: CallRow) => void): Pr
 
 export async function runProbe(probe: ProbeName, ctx: RunContext, report: (row: CallRow) => void = () => {}): Promise<void> {
   if (probe === 'freshness') return runFreshness(ctx, report);
-  for (const page of pagesOf(probe)) {
+  for (const page of pagesOf(probe, ctx.campaign)) {
     const row = await once(page, ctx);
     report(row);
     if (row.outcome === 'not-on-account') return;

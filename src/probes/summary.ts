@@ -2,7 +2,7 @@
 // (site/src/lib/provider-tracks.ts, probeSchema), plus a `separateRun` note on what differs.
 import { isDeepStrictEqual } from 'node:util';
 import { windowAt } from './check.ts';
-import { CAMPAIGN, FRESHNESS_WINDOWS, pagesOf, type ProbeName } from './pages.ts';
+import { FRESHNESS_WINDOWS, pagesOf, type ProbeName } from './pages.ts';
 import type { ProbeProvider } from './providers.ts';
 import type { CallRow } from './run.ts';
 
@@ -53,11 +53,11 @@ export function cachePairs(rows: readonly CallRow[], setting: CallRow['setting']
   return count;
 }
 
-export function summarize(probe: ProbeName, provider: ProbeProvider, calls: readonly CallRow[], separateRun: SeparateRun): ProbeSummary {
-  const planned = pagesOf(probe);
+export function summarize(probe: ProbeName, campaign: string, provider: ProbeProvider, calls: readonly CallRow[], separateRun: SeparateRun): ProbeSummary {
+  const planned = pagesOf(probe, campaign);
   const mine = calls.filter(c => c.probe === probe && c.provider === provider.id);
   const { kept: rows, excluded } = probe === 'freshness' ? keptWindows(mine) : { kept: mine, excluded: 0 };
-  const head = { probe, campaign: CAMPAIGN, tasks: planned.length, eligible: planned.length, excludedWindows: excluded };
+  const head = { probe, campaign, tasks: planned.length, eligible: planned.length, excludedWindows: excluded };
   const refusal = mine.find(r => r.outcome === 'not-on-account');
   if (refusal) return { ...head, providers: [], leftOut: [{ provider: provider.id, reason: refusal.errorMessage ?? 'not on this account' }], separateRun };
   if (rows.length !== planned.length) throw new Error(`${probe}: ${rows.length} of ${planned.length} pages called`);
