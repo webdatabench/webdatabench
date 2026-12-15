@@ -7,6 +7,8 @@ import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { readAddons, v3AddonRun } from "@/lib/addons";
 import { campaignSchema, type Addon, type Campaign } from "@/lib/campaign-schema";
+import { withAddon } from "@/lib/campaigns";
+import { results } from "@/lib/results";
 import { addonRunSchema, v3, type V3AddonRun } from "@/lib/v3";
 
 // The add-on path from report file to page text, on made-up runs. Every value in them is fake: 2099 dates, 77.77 dollars,
@@ -193,4 +195,65 @@ test("tracks whose tasks were never published say so once a campaign has add-on 
 
 test("an add-on file still passes the campaign schema once merged", () => {
   assert.doesNotThrow(() => campaignSchema.parse(apart.campaign));
+});
+
+/* A later run on a v2 track: one track of a MEASURE-v2 summary, holding the posted rows and the added provider's. */
+
+const v2 = campaignSchema.parse(JSON.parse(readFileSync(join(site, "src/data/campaigns/v2.json"), "utf8")));
+type Measured = { track: string; coreTasks: number; providers: { provider: string; tier: string; agent: object; retrieval: object; costPerSuccessUsd: number | null; medianMs: number | null }[]; gaps: object[] };
+/** The posted v2 search track as a measured build would write it, with a made-up Exa row added. */
+function measuredSearch(change: (t: Measured) => void = () => undefined): Measured {
+  const posted = results.tracks.find((t) => t.id === "search");
+  assert.ok(posted);
+  const metric = (successes: number, tasks: number) => ({ successes, tasks, rate: successes / tasks, ci: [0.11, 0.99] });
+  const t: Measured = {
+    track: "search",
+    coreTasks: posted.tasks,
+    providers: [
+      ...posted.providers.flatMap((p) => (p.agent ? [{ provider: p.id, tier: posted.detected.some((d) => d.provider === p.label) ? "below" : "top", agent: metric(p.agent.successes, p.agent.tasks), retrieval: metric(1, 27), costPerSuccessUsd: 77.77, medianMs: 99 }] : [])),
+      { provider: "exa", tier: "below", agent: metric(3, posted.tasks), retrieval: metric(9, 27), costPerSuccessUsd: 77.77, medianMs: 9999 },
+    ],
+    gaps: [
+      { provider: "exa", reference: "linkup", difference: -0.83, ci: [-0.99, -0.55], resolved: true },
+      ...posted.providers.filter((p) => p.id !== "linkup").map((p) => ({ provider: p.id, reference: "linkup", difference: -0.1, ci: [-0.2, 0.1], resolved: false })),
+    ],
+  };
+  change(t);
+  return t;
+}
+let folderCount = 0;
+function v2Folder(file: Measured, about: object = {}): string {
+  const root = join(scratch, `v2-addons-${folderCount++}`);
+  mkdirSync(join(root, "later"), { recursive: true });
+  writeFileSync(join(root, "later/addon.json"), JSON.stringify({ addsTo: "v2", campaign: "fixture-v2-later", date: "2099-02-03", note: "A fixture note.", providers: [{ id: "exa", name: "Exa" }], tracks: { search: "search.json" }, sources: ["results/fixture"], ...about }));
+  writeFileSync(join(root, "later/search.json"), JSON.stringify(file));
+  return root;
+}
+
+test("a later run on a v2 track comes from a measured build: its row ranks, with its tier, its gap and its date", () => {
+  const [[name, addon]] = readAddons(v2Folder(measuredSearch())) as [[string, Addon]];
+  assert.equal(name, "addon-later");
+  assert.deepEqual(addon.tracks.map((t) => [t.id, t.rows.map((r) => r.provider)]), [["search", ["exa"]]], "only the add-on's own provider is taken from the file");
+  assert.deepEqual(addon.sources, ["site/src/data/addons/later", "results/fixture"]);
+  const merged = withAddon(v2, addon);
+  const search = merged.tracks.find((t) => t.id === "search");
+  const before = v2.tracks.find((t) => t.id === "search");
+  assert.ok(search && before);
+  const row = search.rows.find((r) => r.provider === "exa");
+  assert.deepEqual(row, { provider: "exa", rate: 0.1, successes: 3, tasks: 30, ci: [0.11, 0.99], tier: "below", costUsd: 77.77, medianMs: 9999, p95Ms: null, responseRate: 9 / 27, settings: "default settings", recommended: null, breakdown: [], laterRun: { campaign: "fixture-v2-later", date: "2099-02-03", note: "A fixture note." }, separateRun: null });
+  assert.deepEqual(search.rows.filter((r) => r.provider !== "exa"), before.rows.filter((r) => r.provider !== "exa"), "every posted row is untouched");
+  assert.deepEqual(search.gaps, [...before.gaps, { provider: "exa", reference: "linkup", difference: -0.83, ci: [-0.99, -0.55] }]);
+  assert.equal(merged.to, "2099-02-03");
+  assert.ok(merged.providers.some((p) => p.id === "exa" && p.name === "Exa"));
+  assert.doesNotThrow(() => campaignSchema.parse(merged));
+});
+
+test("a v2 later run is refused unless the build left every posted row as it was", () => {
+  const refused = (change: (t: Measured) => void, why: RegExp, about: object = {}) => assert.throws(() => readAddons(v2Folder(measuredSearch(change), about)), why);
+  refused((t) => { t.track = "map"; }, /holds the map track, not search/);
+  refused((t) => { t.coreTasks = 29; }, /not the same frozen set/);
+  refused((t) => { (t.providers[0] as { agent: { successes: number } }).agent.successes -= 1; }, /score differs from the posted one/);
+  refused((t) => { const p = t.providers.find((x) => x.provider === "firecrawl"); if (p) p.tier = "below"; }, /moves firecrawl to the below tier/);
+  refused((t) => { t.gaps = [{ provider: "linkup", reference: "exa", difference: -0.1, ci: [-0.2, 0.1], resolved: false }, ...t.gaps.filter((g) => (g as { provider: string }).provider !== "exa")]; }, /exa now leads search/);
+  refused((t) => { t.providers = t.providers.filter((p) => p.provider !== "exa"); }, /no search score for exa/);
 });

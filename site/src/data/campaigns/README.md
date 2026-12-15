@@ -55,6 +55,20 @@ For another track, or for a run that has only its report files, make a folder:
 
 Then run `bun run data` in `site/`. It writes `addon-<name>.json` here.
 
+For v2, the tasks and runners of all four tracks are published, so a provider can be added to any of them. Measure
+the run in a build that holds the posted rows beside the new ones (`scripts/v2-spider-measure.mjs` is one), then
+copy one entry of `tracks` from that build's `summary.json` for each track:
+
+    site/src/data/addons/<name>/addon.json     "addsTo": "v2", and "sources" for the run's folders in results/
+    site/src/data/addons/<name>/search.json    the search entry of `tracks` in the build's summary.json
+    site/src/data/addons/<name>/map.json       the map entry
+    site/src/data/addons/<name>/crawl.json     the crawl entry
+
+Only the rows of the providers `addon.json` names are taken. Every other row in the file must be the row the site
+already shows, with the same tasks, score and tier, or the build stops. A gap to the best provider that rules out
+chance comes across with the row. If the new provider leads a track that has posted gaps, or moves another provider's
+tier, the whole track has to change together: rebuild `src/data/results.json` from the build instead.
+
 ### A separate run: rebuilt pages, another checker, another machine
 
 This is not the same measurement, so the row sits below the ranked ones under "Run separately". It has no rank and no
