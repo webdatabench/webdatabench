@@ -1,0 +1,80 @@
+{
+  "pass": true,
+  "modelBackend": "claude-cli",
+  "postedBackend": "openai-compatible-proxy",
+  "rule": "For each track, the paired difference in the model-alone control (this run minus the posted one, on the same core tasks) has a 95% site-clustered bootstrap interval containing 0.",
+  "controls": [
+    {
+      "track": "search",
+      "ours": {
+        "runId": "wb-v2-controls-search-none-cli-v1",
+        "tasks": 30,
+        "successes": 6,
+        "errored": []
+      },
+      "posted": {
+        "runId": "wb-v2-controls-search-none-v1",
+        "tasks": 30,
+        "successes": 5
+      },
+      "pairedTasks": 30,
+      "difference": 0.03333333333333333,
+      "ci": [
+        0,
+        0.1
+      ],
+      "withinInterval": true,
+      "disagreements": [
+        {
+          "taskId": "search-none-puppeteer",
+          "ours": true,
+          "posted": false
+        }
+      ]
+    },
+    {
+      "track": "map",
+      "ours": {
+        "runId": "wb-v2-controls-map-none-cli-v1",
+        "tasks": 15,
+        "successes": 0,
+        "errored": []
+      },
+      "posted": {
+        "runId": "wb-v2-controls-map-none-v1",
+        "tasks": 15,
+        "successes": 0
+      },
+      "pairedTasks": 15,
+      "difference": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "withinInterval": true,
+      "disagreements": []
+    },
+    {
+      "track": "crawl",
+      "ours": {
+        "runId": "wb-v2-controls-crawl-none-cli-v1",
+        "tasks": 12,
+        "successes": 0,
+        "errored": []
+      },
+      "posted": {
+        "runId": "wb-v2-controls-crawl-none-v1",
+        "tasks": 12,
+        "successes": 0
+      },
+      "pairedTasks": 12,
+      "difference": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "withinInterval": true,
+      "disagreements": []
+    }
+  ]
+}
