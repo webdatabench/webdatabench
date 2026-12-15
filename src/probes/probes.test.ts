@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { checkPage, hasRow, hasValue, markdownLinks, visibleText, WINDOW_MS, windowAt } from './check.ts';
-import { sourceHtml, sourceMarkdown } from './oracle.ts';
+import worker from '../../fixtures/site/src/worker.ts';
+import { renderedMarkdown, sourceHtml, sourceMarkdown } from './oracle.ts';
 import { familyCounts, freshnessPages, pagesOf, PROBES, siteOf, type ProbeName, type ProbePage } from './pages.ts';
 import { probeProviders, type ProbeProvider } from './providers.ts';
 import { callPage, readCalls, runProbe, type CallRow, type Fetch } from './run.ts';
@@ -64,6 +65,30 @@ test('rendering: the value is absent from the first HTML, and passes only as vis
     assert.equal(passes(page, `# Title\n\n## Service reference\n\n${value}\n`), true, page.id);
     assert.equal(passes(page, `${value}7`), false, page.id);
     assert.equal(passes(page, `[details](https://example.com/${value})`), false, page.id);
+  }
+});
+
+test('rendering: every page passes on its rendered source, with the value the site itself serves', async () => {
+  const LOGS = { prepare: () => ({ bind: () => ({ run: async () => ({}) }) }) };
+  const serve = worker.fetch as unknown as (request: Request, env: { LOGS: typeof LOGS; LOG_TOKEN: string }) => Promise<Response>;
+  for (const page of pagesOf('rendering')) {
+    const response = await serve(new Request(page.url.replace('/resources/', '/content/')), { LOGS, LOG_TOKEN: '' });
+    assert.equal(response.status, 200, page.id);
+    assert.deepEqual(checkPage(page, { content: renderedMarkdown(page, await response.text()), extracted: undefined, startedAtMs: T0 }).filter(c => !c.pass), [], page.id);
+  }
+});
+test('fidelity: a good page passes in the other common Markdown styles too', () => {
+  const styles: readonly [string, (md: string) => string][] = [
+    ['underlined headings', md => md.replace(/^# (.+)$/gm, '$1\n=====').replace(/^## (.+)$/gm, '$1\n-----')],
+    ['dash bullets and tilde fences', md => md.replace(/^\* /gm, '- ').replaceAll('```', '~~~')],
+    ['tight, aligned tables', md => md.replace(/ --- /g, ':---').replace(/ \| /g, '|')],
+    ['Windows line ends', md => md.replaceAll('\n', '\r\n')],
+    ['no blank lines around blocks', md => md.replace(/\n{2,}/g, '\n')],
+    ['the document title as a first line', md => `Title | Northstar Instruments\n\n${md}`],
+    ['named code fences', md => md.replace(/```\n(?=brew|pip|winget)/g, '```bash\n')],
+  ];
+  for (const page of pagesOf('fidelity')) for (const [name, style] of styles) {
+    assert.deepEqual(checkPage(page, { content: style(main(page)), extracted: undefined, startedAtMs: T0 }).filter(c => !c.pass), [], `${page.id}: ${name}`);
   }
 });
 

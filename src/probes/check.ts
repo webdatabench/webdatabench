@@ -136,12 +136,14 @@ export const windowAt = (ms: number): number => Math.floor(ms / WINDOW_MS);
 
 export interface Answer { readonly content: string; readonly extracted: unknown; readonly startedAtMs: number }
 export function checkPage(page: ProbePage, answer: Answer): Check[] {
+  // Line ends are not content: the same page with CRLF must score the same.
+  const content = answer.content.replace(/\r\n?/g, '\n');
   switch (page.probe) {
-    case 'speed': return checkSpeed(page, answer.content);
-    case 'rendering': return checkRendering(page, answer.content);
-    case 'fidelity': return checkFidelity(page, answer.content);
+    case 'speed': return checkSpeed(page, content);
+    case 'rendering': return checkRendering(page, content);
+    case 'fidelity': return checkFidelity(page, content);
     case 'freshness': {
-      const got = revisionIn(answer.content), want = windowAt(answer.startedAtMs);
+      const got = revisionIn(content), want = windowAt(answer.startedAtMs);
       return [{ name: 'current revision', pass: got === want, note: `got ${got ?? 'none'}; expected ${want}` }];
     }
     case 'extraction': return checkExtraction(page, answer.extracted);

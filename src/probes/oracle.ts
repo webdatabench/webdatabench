@@ -54,3 +54,11 @@ export function sourceMarkdown(page: ProbePage, scope: 'main' | 'whole-page', ve
   if (scope === 'whole-page') return toMarkdown(nodes);
   return toMarkdown((find(nodes, 'main')?.childNodes ?? []).filter(content));
 }
+
+/** The page after its scripts and frames have loaded: `loaded` is what the site's content endpoint serves for this page. */
+export function renderedMarkdown(page: ProbePage, loaded: string): string {
+  const html = sourceHtml(page, 0);
+  const target = /<section id="result"[^>]*><\/section>|<iframe [^>]*><\/iframe>/;
+  if (!target.test(html)) throw new Error(`${page.id} has no place for loaded content`);
+  return toMarkdown(parse(html.replace(target, `<section>${loaded}</section>`)).childNodes as Node[]);
+}
