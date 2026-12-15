@@ -1,0 +1,412 @@
+{
+  "at": "2026-12-15T21:49:11.690Z",
+  "keysFrozen": "2026-10-19",
+  "checked": 15,
+  "drifted": 11,
+  "errors": 3,
+  "tasks": [
+    {
+      "taskId": "search-hex-phoenix",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": true,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.8.15"
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.8.19"
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "search-pypi-pydantic",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.14.1"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "pip install pydantic",
+            "python -m pip install pydantic",
+            "python3 -m pip install pydantic"
+          ]
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.14.4"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "pip install pydantic",
+            "python -m pip install pydantic",
+            "python3 -m pip install pydantic"
+          ]
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "search-revenue-0001341439",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "error": "fetch failed"
+    },
+    {
+      "taskId": "search-fresh-neovim-neovim",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "v0.12.6"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-10-09"
+        }
+      ],
+      "live": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "v0.13.0"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-12-09"
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "search-pub-http",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.6.0"
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.7.0"
+        }
+      ],
+      "agentPassLive": false,
+      "retrievalPassLive": false
+    },
+    {
+      "taskId": "search-crates-bytes",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.12.1"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "cargo add bytes"
+          ]
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.12.2"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "cargo add bytes"
+          ]
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": false
+    },
+    {
+      "taskId": "search-revenue-0000078003",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": true,
+      "error": "fetch failed"
+    },
+    {
+      "taskId": "search-fresh-vitejs-vite",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "create-vite@9.3.0"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-10-19"
+        }
+      ],
+      "live": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "v8.4.4"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-12-15"
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "search-homebrew-git",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.56.0"
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.56.1"
+        }
+      ],
+      "agentPassLive": false,
+      "retrievalPassLive": false
+    },
+    {
+      "taskId": "search-pypi-typer",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "0.27.3"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "pip install typer",
+            "python -m pip install typer",
+            "python3 -m pip install typer"
+          ]
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "0.29.3"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "pip install typer",
+            "python -m pip install typer",
+            "python3 -m pip install typer"
+          ]
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "search-revenue-0000051143",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "error": "fetch failed"
+    },
+    {
+      "taskId": "search-fresh-oven-sh-bun",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "liveSource": "the release recipe without its 14-day age rule",
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "bun-v1.4.3"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-10-10"
+        }
+      ],
+      "live": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "bun-v1.4.5"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-11-19"
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "search-rubygems-sinatra",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "4.2.1"
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "4.2.2"
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    },
+    {
+      "taskId": "search-pypi-attrs",
+      "track": "search",
+      "core": true,
+      "agentPass": true,
+      "retrievalPass": false,
+      "drifted": false
+    },
+    {
+      "taskId": "search-crates-rusqlite",
+      "track": "search",
+      "core": true,
+      "agentPass": false,
+      "retrievalPass": false,
+      "drifted": true,
+      "frozen": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "0.40.2"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "cargo add rusqlite"
+          ]
+        }
+      ],
+      "live": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "0.44.0"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "cargo add rusqlite"
+          ]
+        }
+      ],
+      "agentPassLive": true,
+      "retrievalPassLive": true
+    }
+  ]
+}

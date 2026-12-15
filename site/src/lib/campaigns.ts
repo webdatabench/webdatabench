@@ -44,7 +44,7 @@ export function withAddon(campaign: Campaign, addon: Addon): Campaign {
     providers: [...names].map(([id, name]) => ({ id, name })),
     sources: [...campaign.sources, ...addon.sources],
     tracks: campaign.tracks.map((track) => {
-      const { rows = [], notes = [] } = addon.tracks.find((t) => t.id === track.id) ?? {};
+      const { rows = [], notes = [], gaps = [] } = addon.tracks.find((t) => t.id === track.id) ?? {};
       if (!rows.length) return track;
       const added = rows.map((r) => ({ ...r, laterRun: r.separateRun ? null : laterRun }));
       const replaced = (provider: string, run: string | null): boolean => rows.some((r) => r.provider === provider && (r.separateRun?.campaign ?? null) === run);
@@ -57,6 +57,7 @@ export function withAddon(campaign: Campaign, addon: Addon): Campaign {
         unranked: track.unranked.filter((x) => !replaced(x.provider, null)),
         notRun: track.notRun.filter((x) => !rows.some((r) => r.provider === x.provider)),
         notes: [...track.notes, ...notes],
+        gaps: [...track.gaps.filter((g) => !replaced(g.provider, null)), ...gaps],
       };
     }),
   };

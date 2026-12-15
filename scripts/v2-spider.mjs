@@ -1,0 +1,61 @@
+// Runs Spider on the frozen v2 search, map and crawl core tasks with the same runBenchmark settings
+// scripts/v2-campaign.mjs used for the original providers, the way scripts/v2-string.mjs added String. Spider had a
+// v2 scrape row only, because its free wallet could not fund a bounded multi-page or search call in October. These
+// runs came later, on a standard paid account, and never touch selected-runs.json or another provider's budget.
+//
+//   node --experimental-strip-types scripts/v2-spider.mjs <search|map|crawl> smoke|core
+//   node --experimental-strip-types scripts/v2-spider.mjs <search|map|crawl> controls
+//
+// "controls" reruns the model-alone control on the same core tasks through the model endpoint in use, so its scores
+// can be compared with the posted wb-v2-controls-<track>-none-v1 before any provider row is published
+// (scripts/v2-spider-fidelity.mjs). The model endpoint is WDB_MODEL_BASE_URL (default http://127.0.0.1:8317) with
+// ANTHROPIC_AUTH_TOKEN as its bearer token. The adapter (src/adapters/spider.ts) and its default lane are used as
+// frozen on 2026-10-17. The wallet balance is read before and after each run for the spend reconciliation.
+import { z } from 'zod';
+import { taskSchema } from '../src/core/schema.ts';
+import { runBenchmark } from '../src/run/index.ts';
+import { bearer, Session } from '../src/adapters/http.ts';
+import { root, read, save, config } from './v2-common.mjs';
+if (process.env.WEB_BENCH_ENV_FILE) process.loadEnvFile(process.env.WEB_BENCH_ENV_FILE);
+if (!process.env.ANTHROPIC_AUTH_TOKEN) throw Error('ANTHROPIC_AUTH_TOKEN is required');
+const track = z.enum(['search', 'map', 'crawl']).parse(process.argv[2]);
+const kind = z.enum(['smoke', 'core', 'controls']).parse(process.argv[3]);
+const modelBaseUrl = process.env.WDB_MODEL_BASE_URL ?? 'http://127.0.0.1:8317';
+// Reservations per call, set before any call was made. A reported cost replaces the reservation; where Spider reports
+// none, the reservation stays as the recorded cost. Search: the frozen Spider scrape bound. Map: the bound String's
+// 1,000-URL sitemap call used, which fits the task limit with room for a second call. Crawl: Firecrawl's crawl bound.
+const bounds = { search: { maxCallUsd: 0.02, apiMaxUsd: 3 }, map: { maxCallUsd: 0.12, apiMaxUsd: 4 }, crawl: { maxCallUsd: 0.15, apiMaxUsd: 3 } }[track];
+const core = z.array(taskSchema).parse(await read(`${root}/core-${track}.json`));
+const tasks = kind === 'smoke' ? core.slice(0, 1) : core;
+const rev = process.env.WEB_BENCH_REV ?? 'v1';
+const provider = kind === 'controls' ? 'none' : 'spider';
+const runId = kind === 'controls' ? `wb-v2-controls-${track}-none-cli-${rev}` : `wb-v2-${kind}-${track}-spider-${rev}`;
+const providerConfig = kind === 'controls'
+  ? { none: { concurrency: 1, perSecond: 1, burst: 1, maxUsd: 30, apiMaxUsd: 0, maxCallUsd: 0 } }
+  : { spider: { concurrency: 1, perSecond: 1, burst: 1, maxUsd: 30, apiMaxUsd: kind === 'smoke' ? 0.5 : bounds.apiMaxUsd, maxCallUsd: bounds.maxCallUsd } };
+await save(`${root}/${runId}-config.json`, providerConfig);
+
+/** How the model endpoint reaches the model: the shim names its backend, the upstream proxy does not. */
+async function modelBackend() {
+  const res = await fetch(`${modelBaseUrl}/v1/models`, { headers: { Authorization: `Bearer ${process.env.ANTHROPIC_AUTH_TOKEN}` }, signal: AbortSignal.timeout(10_000) });
+  if (!res.ok) throw Error(`model endpoint HTTP ${res.status}`);
+  return res.headers.get('x-model-shim-backend') ?? 'openai-compatible-proxy';
+}
+const credits = async () => (await new Session(AbortSignal.timeout(20_000)).json('https://api.spider.cloud/data/credits', z.object({ data: z.object({ credits: z.coerce.number() }) }), { headers: bearer('SPIDER_API_KEY') })).data.credits;
+
+const walletPath = `${root}/${runId}-wallet.json`;
+let wallet = [];
+try { wallet = await read(walletPath); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+const note = async entry => { wallet.push({ at: new Date().toISOString(), ...entry }); await save(walletPath, wallet); };
+const backend = await modelBackend();
+if (kind !== 'controls') await note({ phase: 'before', modelBackend: backend, credits: await credits() });
+process.env.SPIDER_AUTH_MODE = 'key';
+process.env.WEB_BENCH_SMOKE = '1';
+console.log(JSON.stringify({ runId, provider, track, tasks: tasks.length, modelBackend: backend, ...providerConfig[provider] }));
+try {
+  const result = await runBenchmark({ tasks, providers: [provider], lane: 'default', mode: kind === 'controls' ? 'agent' : 'both', client: 'mac-us-1', seed: config.seed, concurrency: 1, runId, providerConfig, modelBaseUrl });
+  console.log(JSON.stringify({ ...result, modelBackend: backend }));
+} finally {
+  if (kind !== 'controls') await note({ phase: 'after', credits: await credits() });
+  else await note({ phase: 'controls', modelBackend: backend });
+}

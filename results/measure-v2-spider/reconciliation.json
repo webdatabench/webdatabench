@@ -1,0 +1,706 @@
+{
+  "checkedAt": "2026-12-15T21:53:56.186Z",
+  "source": "GET https://api.spider.cloud/data/crawl_logs (the account's request log) and GET /data/credits (the wallet), read with the run's own key",
+  "usdPerCredit": 0.0001,
+  "runs": [
+    {
+      "runId": "wb-v2-smoke-search-spider-v1",
+      "track": "search",
+      "from": "2026-12-15T21:30:01.619Z",
+      "to": "2026-12-15T21:30:13.860Z",
+      "ledger": {
+        "providerCalls": 2,
+        "failedCalls": 1,
+        "reportedUsd": 0,
+        "callsWithNoReportedCost": 2,
+        "reservedForThemUsd": 0.04
+      },
+      "requestLog": {
+        "rowsInWindow": 2,
+        "matchedCalls": 2,
+        "credits": 10,
+        "usd": 0.001
+      },
+      "wallet": {
+        "before": 380206.093008,
+        "after": 380196.093008,
+        "usd": 0.001
+      }
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "track": "search",
+      "from": "2026-12-15T21:31:14.550Z",
+      "to": "2026-12-15T21:39:36.592Z",
+      "ledger": {
+        "providerCalls": 58,
+        "failedCalls": 5,
+        "reportedUsd": 0,
+        "callsWithNoReportedCost": 58,
+        "reservedForThemUsd": 1.16
+      },
+      "requestLog": {
+        "rowsInWindow": 57,
+        "matchedCalls": 57,
+        "credits": 530,
+        "usd": 0.053
+      },
+      "wallet": {
+        "before": 380099.161668,
+        "after": 379328.000176,
+        "usd": 0.077116
+      }
+    },
+    {
+      "runId": "wb-v2-smoke-map-spider-v1",
+      "track": "map",
+      "from": "2026-12-15T21:22:56.056Z",
+      "to": "2026-12-15T21:23:01.930Z",
+      "ledger": {
+        "providerCalls": 1,
+        "failedCalls": 0,
+        "reportedUsd": 0.001052,
+        "callsWithNoReportedCost": 0,
+        "reservedForThemUsd": 0
+      },
+      "requestLog": {
+        "rowsInWindow": 1,
+        "matchedCalls": 1,
+        "credits": 10.549947,
+        "usd": 0.001055
+      },
+      "wallet": {
+        "before": 380802.939221,
+        "after": 380792.389274,
+        "usd": 0.001055
+      }
+    },
+    {
+      "runId": "wb-v2-core-map-spider-v1",
+      "track": "map",
+      "from": "2026-12-15T21:23:42.504Z",
+      "to": "2026-12-15T21:26:19.713Z",
+      "ledger": {
+        "providerCalls": 16,
+        "failedCalls": 0,
+        "reportedUsd": 0.02548,
+        "callsWithNoReportedCost": 0,
+        "reservedForThemUsd": 0
+      },
+      "requestLog": {
+        "rowsInWindow": 16,
+        "matchedCalls": 16,
+        "credits": 257.631765,
+        "usd": 0.025763
+      },
+      "wallet": {
+        "before": 380736.462648,
+        "after": 380442.048001,
+        "usd": 0.029441
+      }
+    },
+    {
+      "runId": "wb-v2-smoke-crawl-spider-v1",
+      "track": "crawl",
+      "from": "2026-12-15T21:23:13.715Z",
+      "to": "2026-12-15T21:23:30.518Z",
+      "ledger": {
+        "providerCalls": 1,
+        "failedCalls": 0,
+        "reportedUsd": 0.001132,
+        "callsWithNoReportedCost": 0,
+        "reservedForThemUsd": 0
+      },
+      "requestLog": {
+        "rowsInWindow": 1,
+        "matchedCalls": 1,
+        "credits": 11.350067,
+        "usd": 0.001135
+      },
+      "wallet": {
+        "before": 380753.404012,
+        "after": 380737.647278,
+        "usd": 0.001576
+      }
+    },
+    {
+      "runId": "wb-v2-core-crawl-spider-v1",
+      "track": "crawl",
+      "from": "2026-12-15T21:26:26.848Z",
+      "to": "2026-12-15T21:29:42.214Z",
+      "ledger": {
+        "providerCalls": 12,
+        "failedCalls": 0,
+        "reportedUsd": 0.023335,
+        "callsWithNoReportedCost": 0,
+        "reservedForThemUsd": 0
+      },
+      "requestLog": {
+        "rowsInWindow": 12,
+        "matchedCalls": 12,
+        "credits": 235.954995,
+        "usd": 0.023595
+      },
+      "wallet": {
+        "before": 380442.048001,
+        "after": 380206.093008,
+        "usd": 0.023595
+      }
+    }
+  ],
+  "unreported": [
+    {
+      "runId": "wb-v2-smoke-search-spider-v1",
+      "callId": "99046c54-8db6-4bc7-a6c5-365418948106",
+      "taskId": "search-page-https-typer-tiangolo-com-tutorial-arguments-optional",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-smoke-search-spider-v1",
+      "callId": "153d78fe-f615-4ef1-b408-d942cbf10acb",
+      "taskId": "search-page-https-typer-tiangolo-com-tutorial-arguments-optional",
+      "mode": "raw",
+      "logStatus": 503,
+      "credits": 0,
+      "usd": 0
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "3b779b3b-7435-4821-aa10-4a42927a03ef",
+      "taskId": "search-fresh-vitejs-vite",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "63fd3642-f7e6-4c55-80a4-857db8a54178",
+      "taskId": "search-fresh-vitejs-vite",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "3c7f2dde-e4a2-4046-a835-4ac96aaed0ff",
+      "taskId": "search-page-https-pydantic-dev-docs-ai-api-models-groq",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "70d460a9-2205-4926-a15d-737e5764e1b1",
+      "taskId": "search-revenue-0000078003",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "2a1188b6-9893-4529-9b86-3f96fa4676f4",
+      "taskId": "search-revenue-0000078003",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "d9a9c76a-b9a6-4521-af8d-b3b8d25008e4",
+      "taskId": "search-go-go-uber-org-zap",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "1335a80a-9756-457e-9fbc-725a3cf13a7b",
+      "taskId": "search-go-go-uber-org-zap",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "962c83aa-ae8d-49ae-9ab5-2155917c3425",
+      "taskId": "search-revenue-0001341439",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "96837b4d-1103-43cf-95fa-73f885a16b50",
+      "taskId": "search-revenue-0001341439",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "145ccc37-a93a-413f-82ec-ed10654aa98e",
+      "taskId": "search-revenue-0001341439",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "d9c85715-fbca-4621-bee9-8ce93d415ef6",
+      "taskId": "search-page-https-docs-linkup-so-pages-documentation-endpoints-extract-list",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "b1d6f646-688a-4414-8a8f-5dc9d39b97fc",
+      "taskId": "search-page-https-docs-linkup-so-pages-documentation-endpoints-extract-list",
+      "mode": "raw",
+      "logStatus": 503,
+      "credits": 0,
+      "usd": 0
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "7f6525a3-1211-4ddf-b93b-eee457e7efee",
+      "taskId": "search-page-https-fastapi-tiangolo-com-tutorial-header-param-models",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "22263de1-5154-42dc-9131-f5489b77e8b9",
+      "taskId": "search-page-https-fastapi-tiangolo-com-tutorial-header-param-models",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "290c2f9d-fb19-4f3f-a478-b8959edf2cb0",
+      "taskId": "search-page-https-typer-tiangolo-com-tutorial-arguments-optional",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "9049dda0-3707-4417-a2fd-fe8adfe62e71",
+      "taskId": "search-page-https-typer-tiangolo-com-tutorial-arguments-optional",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "9d48b4dd-4313-4507-98c2-a438a2194a1a",
+      "taskId": "search-founding-Q19900",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "6cd476dc-18a5-43dc-8167-320526640588",
+      "taskId": "search-none-ky",
+      "mode": "agent",
+      "logStatus": 503,
+      "credits": 0,
+      "usd": 0
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "6f41cce7-5ccf-4b9a-b2f8-64baa097b816",
+      "taskId": "search-none-ky",
+      "mode": "agent",
+      "logStatus": 503,
+      "credits": 0,
+      "usd": 0
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "86f9d36b-dddf-4e55-9476-e0c1aba285b7",
+      "taskId": "search-none-ky",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "7c8bcfe2-38ca-4680-aab0-7f99f1408cbf",
+      "taskId": "search-fresh-oven-sh-bun",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "1228a69c-d063-4769-83cf-d9ba93c97158",
+      "taskId": "search-none-puppeteer",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "ed413dd6-9ade-4bc8-9eae-c1c92feb2363",
+      "taskId": "search-crates-rayon",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "3ddd2dcb-19b8-4dd4-ba86-68e0e8e531d2",
+      "taskId": "search-founding-Q9396",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "435d4775-5bd0-4239-90ec-fd062e19e856",
+      "taskId": "search-founding-Q9396",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "432e53bb-6225-427b-91b8-ea882838ce8d",
+      "taskId": "search-fresh-neovim-neovim",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "ba445f4f-93ee-43b7-afe4-75c6b3f1d2db",
+      "taskId": "search-fresh-neovim-neovim",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "fc959f2c-abf5-4523-b939-306a75107d14",
+      "taskId": "search-page-https-docs-firecrawl-dev-advanced-scraping-guide",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "7a9e26ad-1a47-47c0-b881-51c308ded749",
+      "taskId": "search-page-https-docs-firecrawl-dev-advanced-scraping-guide",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "b53e9c64-0aba-44ca-a7cc-81eac6d0d8eb",
+      "taskId": "search-founding-Q39064",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "d37a3a30-7b86-42a5-8ec1-ae8b353d384a",
+      "taskId": "search-rubygems-sinatra",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "b49f4dc4-4982-4bcd-963b-307b9c0cdbc0",
+      "taskId": "search-pypi-attrs",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "d8d268ba-37da-42ed-825b-bfe3a302d8d4",
+      "taskId": "search-pypi-attrs",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "70bf750f-0f16-4eca-8da7-bee98453715f",
+      "taskId": "search-page-https-uvicorn-dev-contributing",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "eeac6e13-ecf6-41e7-9a65-1cf3949f9160",
+      "taskId": "search-page-https-uvicorn-dev-contributing",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "f9a309da-b5cb-4ad2-b9a3-8a3a4778f0cc",
+      "taskId": "search-page-https-uvicorn-dev-contributing",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "b1e059e0-a236-4a98-9109-483ea91273eb",
+      "taskId": "search-crates-bytes",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "8a1c487c-96e4-42ce-9222-19954f750cd0",
+      "taskId": "search-crates-bytes",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "8a4e8f20-f2ea-4b11-968a-e0e95b57f14c",
+      "taskId": "search-crates-rusqlite",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "015b5b73-8e1a-490b-b06e-a25975acd0fb",
+      "taskId": "search-none-vitest",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "94aea022-6ebd-4b79-bde4-341b18ffa823",
+      "taskId": "search-none-vitest",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "2a116162-f9ee-4ac0-abab-0762e8a86b64",
+      "taskId": "search-pypi-typer",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "87c31000-b032-49ac-80cd-d6828ec34263",
+      "taskId": "search-pypi-typer",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "c686cb99-b51f-4663-a8b7-c98d40015cfa",
+      "taskId": "search-revenue-0000051143",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "3cf0fcf8-95d3-468e-953d-13736c78b93d",
+      "taskId": "search-revenue-0000051143",
+      "mode": "agent",
+      "logStatus": 503,
+      "credits": 0,
+      "usd": 0
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "aa2aee1c-d9d0-427a-ae7d-587b2f7cdbf2",
+      "taskId": "search-revenue-0000051143",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "5fc75d92-2f8f-4422-b794-79a121748705",
+      "taskId": "search-homebrew-git",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "1ea1990a-079e-4fb5-9a04-91e63cbe9d37",
+      "taskId": "search-homebrew-git",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "3d5b6b4a-f15b-47ef-832a-dfa93c5a5996",
+      "taskId": "search-homebrew-git",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "1f727de3-5174-47b5-9aba-a9c7e447b2d9",
+      "taskId": "search-hex-phoenix",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "e9872cf7-7958-4767-a5a6-ac9334e11a73",
+      "taskId": "search-hex-phoenix",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "a4dd6d26-b63b-416d-ad15-89bb62ad214c",
+      "taskId": "search-pub-http",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "2e157c0c-9582-4f6f-b48f-5c25b3a700eb",
+      "taskId": "search-pub-http",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "3f656ff8-f75f-4c11-a5cf-d22febe05928",
+      "taskId": "search-pub-http",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "44e39457-c213-4083-9769-c045b5897828",
+      "taskId": "search-pub-http",
+      "mode": "raw",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "1afe7bb0-096e-41f5-85a0-15cb5e2ebc3b",
+      "taskId": "search-metacpan-try-tiny",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    },
+    {
+      "runId": "wb-v2-core-search-spider-v1",
+      "callId": "6ab34eac-b1d7-4c7e-9b3f-ec41a8f87ee8",
+      "taskId": "search-pypi-pydantic",
+      "mode": "agent",
+      "logStatus": 200,
+      "credits": 10,
+      "usd": 0.001
+    }
+  ],
+  "totals": {
+    "providerCalls": 90,
+    "matchedToRequestLog": 89,
+    "requestLogUsd": 0.105548,
+    "reportedInResponsesUsd": 0.050999,
+    "chargedForCallsWithNoReportedCostUsd": 0.054,
+    "walletDifferenceUsd": 0.133783,
+    "driftCheck": {
+      "what": "key drift check, fetched through the forward proxy on the same account",
+      "from": "2026-12-15T21:49:11Z",
+      "to": "2026-12-15T21:49:19Z",
+      "proxyRowsInWindow": 6,
+      "upperBoundUsd": 0.000873,
+      "note": "Another Web Data Bench run used the proxy on this account in the same window, so this is an upper bound."
+    }
+  },
+  "match": {
+    "calls": "89 of 90 provider calls have their row in the request log",
+    "spendUsd": "0.105548 in the request log = 0.051548 for calls whose response reported a cost (the responses reported 0.050999) + 0.054 for calls whose response reported none",
+    "wallet": "The balance fell by 0.133783 across the runs. Another Web Data Bench run drew on the same account while these ran, so the balance is an upper bound and the request log is the record."
+  },
+  "summary": "Spider's request log holds a row for 89 of the 90 calls these runs made, and charged 0.1055 USD for them. The responses themselves reported 0.0510 USD; search responses report no cost, and the log shows 0.0540 USD for those calls. The account balance fell by 0.1338 USD between the first and last reading of each run. Another Web Data Bench run drew on the same account at the same time, so the balance is an upper bound. The key drift check went through the forward proxy on the same account and cost at most 0.0009 USD. reconciliation.json has each run."
+}

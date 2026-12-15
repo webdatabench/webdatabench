@@ -44,6 +44,7 @@ export const rowSchema = z.object({
 });
 
 const absent = z.object({ provider: z.string(), reason: z.string() });
+const gapSchema = z.object({ provider: z.string(), reference: z.string(), difference: z.number(), ci: interval });
 
 export const trackSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
@@ -65,7 +66,7 @@ export const trackSchema = z.object({
   notRun: z.array(absent),
   controls: z.array(z.object({ name: z.string(), rate: z.number() })),
   /** Gaps to the best provider whose 95% interval excludes zero. */
-  gaps: z.array(z.object({ provider: z.string(), reference: z.string(), difference: z.number(), ci: interval })),
+  gaps: z.array(gapSchema),
   notes: z.array(z.string()),
   /** Why no provider can be added to this track later. Null when one can. */
   closed: z.string().nullable().default(null),
@@ -97,7 +98,15 @@ export const addonSchema = z.object({
   date: day,
   note: z.string(),
   providers: z.array(z.object({ id: z.string(), name: z.string() })),
-  tracks: z.array(z.object({ id: z.string(), rows: z.array(rowSchema.omit({ laterRun: true })), notes: z.array(z.string()).default([]) })),
+  tracks: z.array(
+    z.object({
+      id: z.string(),
+      rows: z.array(rowSchema.omit({ laterRun: true })),
+      notes: z.array(z.string()).default([]),
+      /** Gaps from these rows to the best provider that rule out chance, when the run's report tests them. */
+      gaps: z.array(gapSchema).optional(),
+    }),
+  ),
   /** Its files, as paths in the repository. Listed with the campaign's own. */
   sources: z.array(z.string()).default([]),
 });

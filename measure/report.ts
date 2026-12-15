@@ -40,8 +40,11 @@ const cents = (usd: number | null) => (usd === null ? "n/a" : `${(usd * 100).toF
 const secs = (ms: number | null) => (ms === null ? "n/a" : `${(ms / 1000).toFixed(1)} s`);
 const kb = (b: number | null) => (b === null ? "n/a" : `${(b / 1000).toFixed(1)} KB`);
 
-export async function writeReport({ summary, out }: { summary: SummaryLike; out: string }) {
-  const lines: string[] = ["# v2, re-measured", "", "Every number below comes from the stored v2 provider responses under docs/MEASURE-v2.md. No provider was called again.", ""];
+const INTRO = ["# v2, re-measured", "", "Every number below comes from the stored v2 provider responses under docs/MEASURE-v2.md. No provider was called again.", ""];
+
+/** `intro` replaces the opening lines and `after` is appended, for a build that adds a later run to the posted one. */
+export async function writeReport({ summary, out, intro = INTRO, after = [] }: { summary: SummaryLike; out: string; intro?: readonly string[]; after?: readonly string[] }) {
+  const lines: string[] = [...intro];
   lines.push("## Build gates", "", "| Gate | Result | Detail |", "|---|---|---|");
   for (const g of summary.gates) lines.push(`| ${g.name} | ${g.pass ? "PASS" : "FAIL"} | ${g.detail} |`);
   lines.push("", `Reference pages: ${summary.referencePages.usable} usable, ${summary.referencePages.changed} changed since the run, ${summary.referencePages.unavailable} unavailable.`, "");
@@ -76,5 +79,6 @@ export async function writeReport({ summary, out }: { summary: SummaryLike; out:
     }
     lines.push("");
   }
+  lines.push(...after);
   await writeFile(join(out, "REPORT.md"), `${lines.join("\n")}\n`);
 }

@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "addsTo": "v2",
+ "campaign": "measure-v2-spider",
+ "date": "2026-12-15",
+ "note": "Web Data Bench ran it on December 15, 2026, on the same frozen tasks with the same harness and grader, against the keys frozen on October 19, 2026. In the first run Spider ran scrape only. On 11 of the 14 tasks it missed across search, map and crawl, the answer had changed since the keys were frozen, and on 9 of those its answer matches the new one. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+ "providers": [
+  {
+   "id": "spider",
+   "name": "Spider"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "search",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 0.5333333333333333,
+     "successes": 16,
+     "tasks": 30,
+     "ci": [
+      0.3125,
+      0.7727272727272727
+     ],
+     "tier": "below",
+     "costUsd": 0.07230381250000004,
+     "medianMs": 16688.435458500004,
+     "p95Ms": null,
+     "responseRate": 0.5185185185185185,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": [
+    "Spider's search responses report no cost, so each call is counted at the 0.02 USD reserved for it, the rule for every provider. Spider's own request log charged less: at that charge its cost per finished task would be 1.51¢, not 7.23¢."
+   ],
+   "gaps": [
+    {
+     "provider": "spider",
+     "reference": "linkup",
+     "difference": -0.4,
+     "ci": [
+      -0.6001315789473682,
+      -0.19230769230769232
+     ]
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 1,
+     "successes": 15,
+     "tasks": 15,
+     "ci": [
+      1,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.011481380623333334,
+     "medianMs": 10117.717707999982,
+     "p95Ms": null,
+     "responseRate": 1,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "crawl",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 1,
+     "successes": 12,
+     "tasks": 12,
+     "ci": [
+      1,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.0811652146666667,
+     "medianMs": 25147.922145500008,
+     "p95Ms": null,
+     "responseRate": 1,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": [
+    "Spider returned a native page title on 0 of 91 expected pages."
+   ]
+  }
+ ],
+ "sources": [
+  "site/src/data/addons/v2-spider",
+  "results/measure-v2-spider",
+  "results/wb-v2-core-search-spider-v1",
+  "results/wb-v2-core-map-spider-v1",
+  "results/wb-v2-core-crawl-spider-v1"
+ ]
+}

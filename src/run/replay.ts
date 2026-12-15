@@ -18,13 +18,13 @@ export const storedModelSchema = z.object({ request: z.object({
 
 // Fail closed before fetch: replay has no provider credentials or adapter registry.
 // Checking the full endpoint also prevents another loopback service being used.
-export function installReplayNetworkGuard(onEvent: (event: { kind: string; endpoint: string }) => Promise<void>) {
+export function installReplayNetworkGuard(onEvent: (event: { kind: string; endpoint: string }) => Promise<void>, modelEndpoint = 'http://127.0.0.1:8317/v1/chat/completions') {
   const original = globalThis.fetch;
   const previous = process.env.WEB_BENCH_REPLAY_ONLY;
   process.env.WEB_BENCH_REPLAY_ONLY = '1';
   globalThis.fetch = async (input, init) => {
     const url = new URL(input instanceof Request ? input.url : String(input));
-    if (url.href !== 'http://127.0.0.1:8317/v1/chat/completions' || init?.method !== 'POST') {
+    if (url.href !== modelEndpoint || init?.method !== 'POST') {
       await onEvent({ kind: 'blocked-network-dispatch', endpoint: url.origin + url.pathname });
       throw new Error('Network provider dispatch forbidden in replay');
     }

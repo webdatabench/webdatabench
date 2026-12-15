@@ -1,0 +1,9 @@
+{
+  "spider": {
+    "usd": 0.04424500000000001,
+    "apiUsd": 0.04,
+    "modelUsd": 0.004245000000000006,
+    "maxUsd": 30,
+    "reached": false
+  }
+}
