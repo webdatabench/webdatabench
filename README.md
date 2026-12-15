@@ -65,6 +65,8 @@ Each person runs the shim with their own Claude login. The maintainers' shim is 
 
 The harness fetches answer keys from official APIs, checks robots.txt and renders every task page in a headless browser before and after each task window. To send all of that through a forward proxy, set `HTTPS_PROXY` and `NODE_USE_ENV_PROXY=1`. Node's fetch and `gh` read the variable, and the browser gets it as Playwright's launch `proxy`. A live command refuses to start if `HTTPS_PROXY` is set without `NODE_USE_ENV_PROXY=1`, and `WDB_REQUIRE_PROXY=1` makes a proxy mandatory. List hosts that should go direct, such as a provider's API and 127.0.0.1, in `NO_PROXY`.
 
+Chromium sends proxy credentials only after the proxy challenges it with a 407. Some proxies answer an unauthenticated CONNECT with another status, and the browser then reports a failed tunnel. So when the proxy URL carries credentials, the harness points the browser at a small relay on 127.0.0.1. The relay adds the credentials to every request and passes bytes through unchanged. It never connects to a target itself. A refused CONNECT reaches the browser as a 502, and the render's own retry handles it.
+
 Stored provider responses aren't in this repository. They hold full copies of third-party pages. `calls.jsonl` records each response's SHA-256 instead.
 
 ## What's here
