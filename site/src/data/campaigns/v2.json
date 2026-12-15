@@ -88,7 +88,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "contextdev",
@@ -107,7 +108,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -126,7 +128,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "spider",
@@ -145,7 +148,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -164,7 +168,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "scrapfly",
@@ -183,7 +188,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "browserbase",
@@ -202,7 +208,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "you",
@@ -221,7 +228,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "jina",
@@ -240,7 +248,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -263,7 +272,8 @@
       "campaign": "measure-v2-string",
       "date": "2026-10-24",
       "note": "Run after the other providers, against the same keys frozen on October 19."
-     }
+     },
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -336,7 +346,8 @@
    ],
    "notes": [
     "Most of these tasks ask for a documentation page's heading. Jina Reader ran under a cap of 5,000 tokens a page to fit its free allowance, and it refuses pages over the cap."
-   ]
+   ],
+   "closed": null
   },
   {
    "id": "search",
@@ -370,7 +381,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "contextdev",
@@ -389,7 +401,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "tinyfish",
@@ -408,7 +421,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "linkup",
@@ -427,7 +441,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "browserbase",
@@ -446,7 +461,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "you",
@@ -465,7 +481,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -488,7 +505,8 @@
       "campaign": "measure-v2-string",
       "date": "2026-10-24",
       "note": "Run after the other providers, against the same keys frozen on October 19."
-     }
+     },
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -528,7 +546,8 @@
      ]
     }
    ],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "map",
@@ -562,7 +581,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "contextdev",
@@ -581,7 +601,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "string",
@@ -604,7 +625,8 @@
       "campaign": "measure-v2-string",
       "date": "2026-10-24",
       "note": "Run after the other providers, against the same keys frozen on October 19."
-     }
+     },
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -616,7 +638,8 @@
     }
    ],
    "gaps": [],
-   "notes": []
+   "notes": [],
+   "closed": null
   },
   {
    "id": "crawl",
@@ -650,7 +673,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "contextdev",
@@ -669,7 +693,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     },
     {
      "provider": "scrapfly",
@@ -688,7 +713,8 @@
      "settings": "default settings",
      "recommended": null,
      "breakdown": [],
-     "laterRun": null
+     "laterRun": null,
+     "separateRun": null
     }
    ],
    "unranked": [],
@@ -702,12 +728,14 @@
    "gaps": [],
    "notes": [
     "The pages returned decide this score. Exact titles were reported separately."
-   ]
+   ],
+   "closed": null
   }
  ],
  "sources": [
   "site/src/data/results.json",
   "docs/MEASURE-v2.md",
   "results/campaign-v2"
- ]
+ ],
+ "addons": []
 }

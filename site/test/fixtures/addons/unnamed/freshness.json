@@ -1,0 +1,35 @@
+{
+  "probe": "freshness",
+  "campaign": "20990101-fixture",
+  "tasks": 99,
+  "eligible": 99,
+  "excludedWindows": 0,
+  "providers": [
+    {
+      "provider": "fixture-co",
+      "status": "ranked",
+      "calls": 99,
+      "ok": 99,
+      "pass": 11,
+      "passRate": 0.1111111111111111,
+      "errors": {},
+      "p50Ms": 7777,
+      "p95Ms": 8888,
+      "usdPer1k": 77.77,
+      "costBasis": "list-price",
+      "families": {
+        "fixture-page": {
+          "pass": 11,
+          "total": 99
+        }
+      }
+    }
+  ],
+  "leftOut": [],
+  "separateRun": {
+    "date": "2099-01-01",
+    "pages": "Fixture freshness pages.",
+    "checker": "A fixture checker graded it",
+    "client": "Fixture calls came from a fixture machine."
+  }
+}

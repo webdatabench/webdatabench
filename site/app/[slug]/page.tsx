@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { CampaignPage } from "@/components/ds/campaign-page";
 import { TrackPage } from "@/components/ds/track-page";
-import { campaignById, campaigns, latest, runsOfTrack, trackIds, trackName, trackNameInline } from "@/lib/campaigns";
+import { campaignById, campaigns, latest, ranked, runsOfTrack, trackIds, trackName, trackNameInline } from "@/lib/campaigns";
 import { daySpan } from "@/lib/format";
 import { pageMetadata } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
   const run = runsOfTrack(slug)[0];
   return pageMetadata({
     path: `/${slug}`,
-    title: `${trackName(slug)} benchmark: ${run?.track.rows.length ?? 0} web data APIs ranked`,
+    title: `${trackName(slug)} benchmark: ${run ? ranked(run.track).length : 0} web data APIs ranked`,
     description: `${trackInfo(slug).does} ${run ? `${run.track.tasks} tasks in campaign ${run.campaign.name}. ` : ""}Scores, cost and time for each provider, with the task and key that produced them.`,
     image: slug,
   });

@@ -11,6 +11,14 @@ const interval = z.tuple([z.number(), z.number()]);
 /** Set when a provider's row was measured after the rest of its track, on the same frozen tasks. */
 const laterRun = z.object({ campaign: z.string(), date: day, note: z.string() });
 
+/**
+ * Set when a row comes from a run of its own: the same kinds of page rebuilt, another checker, another machine. It is
+ * not the same measurement as the rest of the track, so it has no rank and no tier. `pages`, `checker` and `client` each
+ * say in plain words what differs. A provider can have several on one track, newest first, and then `changed` says what
+ * changed since the run before.
+ */
+const separateRun = z.object({ campaign: z.string(), date: day, pages: z.string(), checker: z.string(), client: z.string(), changed: z.string().nullable().default(null) });
+
 export const rowSchema = z.object({
   provider: z.string(),
   /** The score, 0 to 1. Null only on a track ranked by time that has no pass rate. */
@@ -32,6 +40,7 @@ export const rowSchema = z.object({
   recommended: z.object({ rate: z.number(), ci: interval.nullable(), settings: z.string() }).nullable(),
   breakdown: z.array(z.object({ name: z.string(), pass: z.number().int(), total: z.number().int() })),
   laterRun: laterRun.nullable(),
+  separateRun: separateRun.nullable().default(null),
 });
 
 const absent = z.object({ provider: z.string(), reason: z.string() });
@@ -58,6 +67,8 @@ export const trackSchema = z.object({
   /** Gaps to the best provider whose 95% interval excludes zero. */
   gaps: z.array(z.object({ provider: z.string(), reference: z.string(), difference: z.number(), ci: interval })),
   notes: z.array(z.string()),
+  /** Why no provider can be added to this track later. Null when one can. */
+  closed: z.string().nullable().default(null),
 });
 
 export const campaignSchema = z.object({
@@ -74,9 +85,11 @@ export const campaignSchema = z.object({
   tracks: z.array(trackSchema).min(1),
   /** The harness files this one was built from, as paths in the repository. */
   sources: z.array(z.string()),
+  /** The runs whose rows were merged in from add-on files, oldest first. */
+  addons: z.array(z.string()).default([]),
 });
 
-/** Rows measured after a campaign on its frozen tasks. Merged into that campaign, each marked as a later run. */
+/** Rows a later run adds to a campaign. Each is merged in marked as a later run, or as a separate run when it says so. */
 export const addonSchema = z.object({
   format: z.literal(1),
   addsTo: z.string(),
@@ -84,10 +97,13 @@ export const addonSchema = z.object({
   date: day,
   note: z.string(),
   providers: z.array(z.object({ id: z.string(), name: z.string() })),
-  tracks: z.array(z.object({ id: z.string(), rows: z.array(rowSchema.omit({ laterRun: true })) })),
+  tracks: z.array(z.object({ id: z.string(), rows: z.array(rowSchema.omit({ laterRun: true })), notes: z.array(z.string()).default([]) })),
+  /** Its files, as paths in the repository. Listed with the campaign's own. */
+  sources: z.array(z.string()).default([]),
 });
 
 export type Campaign = z.infer<typeof campaignSchema>;
 export type CampaignTrack = z.infer<typeof trackSchema>;
 export type Row = z.infer<typeof rowSchema>;
+export type SeparateRun = z.infer<typeof separateRun>;
 export type Addon = z.infer<typeof addonSchema>;

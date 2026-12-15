@@ -41,6 +41,9 @@ interval is a line through it.
 - Filled: the gap to the best provider could be chance.
 - Open: the gap rules out chance.
 - Dashed: the chart has tiers and this row's gap was not tested.
+- Box: the row comes from a separate run on rebuilt pages. It sits below the ranked rows under "Run separately", with no
+  rank and no tier, and the note under the chart says what differs. If the provider ran separately more than once, the
+  newest run is the row. Each earlier run is a smaller, dated line under it with its own score.
 
 State is shown by the mark, never by colour. Each caption names the campaign, the run and the date. A row measured later
 carries a dagger and a dated note. No provider has its own colour, badge or position. `test/copy.test.mts` fails if the

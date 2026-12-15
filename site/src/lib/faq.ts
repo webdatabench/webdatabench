@@ -1,12 +1,20 @@
-import { campaigns, latest, trackIds, trackNameInline } from "@/lib/campaigns";
+import { campaigns, latest, rankedIn, ranIn, separate, standing, trackIds, trackNameInline } from "@/lib/campaigns";
 import { listText } from "@/lib/format";
 
 /** Questions people ask about the benchmark. Plain text, because the same words go into the page and its JSON-LD. */
 
 export type Faq = { id: string; q: string; a: string; link?: { href: string; text: string } };
 
-const spiderRuns = campaigns.filter((c) => c.tracks.some((t) => t.rows.some((r) => r.provider === "spider")));
-const inLatest = spiderRuns.some((c) => c.id === latest.id);
+const spiderRuns = campaigns.filter((c) => rankedIn(c, "spider"));
+const inLatest = ranIn(latest, "spider");
+const spiderApart = latest.tracks.filter((t) => separate(t).some((r) => r.provider === "spider"));
+const spiderClosed = latest.tracks.filter((t) => t.closed && !spiderApart.includes(t) && standing(t, "spider").kind === "not-run");
+const named = (tracks: typeof latest.tracks): string => listText(tracks.map((t) => trackNameInline(t.id)));
+const spiderAnswer = [
+  rankedIn(latest, "spider") ? `Spider has rows in campaign ${latest.name}, drawn the same way as everyone else's. A dagger marks any that were measured later than the rest.` : `Spider has no ranked row in campaign ${latest.name}.`,
+  ...(spiderApart.length ? [`On ${named(spiderApart)}, Web Data Bench ran it separately. Those rows sit below the ranked ones and have no rank.`] : []),
+  ...(spiderClosed.length ? [`It was not run on ${named(spiderClosed)}. The tasks for those tracks were not published, so no provider can be added to them.`] : []),
+].join(" ");
 
 export const faqs: readonly Faq[] = [
   {
@@ -24,7 +32,7 @@ export const faqs: readonly Faq[] = [
     id: "spider",
     q: inLatest ? "How did Spider do?" : `Why is Spider missing from ${latest.name}?`,
     a: inLatest
-      ? `Spider has rows in campaign ${latest.name}, drawn the same way as everyone else's. A dagger marks any that were measured later than the rest.`
+      ? spiderAnswer
       : `${latest.ranBy.name} ran campaign ${latest.name} before this fork and did not call Spider in it. Spider's rows in ${listText(spiderRuns.map((c) => c.name).reverse())} are there, ranked like any other.`,
     link: { href: "/providers/spider", text: "Spider's rows" },
   },

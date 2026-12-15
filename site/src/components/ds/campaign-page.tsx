@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { RankedChart } from "@/components/ds/chart";
+import { RankedChart, ScoreCell } from "@/components/ds/chart";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
-import { providerName, providerSlug, scoreText, standing, trackName, trackNameInline } from "@/lib/campaigns";
+import { providerName, providerSlug, separate, trackName, trackNameInline } from "@/lib/campaigns";
 import { daySpan } from "@/lib/format";
 import { dataPath, datasetLd, repoFile } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
@@ -20,7 +20,7 @@ function AtAGlance({ campaign }: { campaign: Campaign }) {
   return (
     <div className="scroller" tabIndex={0} role="region" aria-label={`Every score in campaign ${campaign.name}`}>
       <table className="plain">
-        <caption>Every score, providers in alphabetical order. Tracks in seconds show the median call, where lower is better.</caption>
+        <caption>Every score, providers in alphabetical order. Tracks in seconds show the median call, where lower is better.{campaign.tracks.some((t) => separate(t).length) ? " A score marked run separately comes from a run of its own and has no rank." : null}</caption>
         <thead>
           <tr>
             <th scope="col">Track</th>
@@ -37,14 +37,9 @@ function AtAGlance({ campaign }: { campaign: Campaign }) {
               <th scope="row">
                 <a href={`#${t.id}`}>{trackName(t.id)}</a>
               </th>
-              {ids.map((id) => {
-                const at = standing(t, id);
-                return (
-                  <td key={id} className="num">
-                    {at.kind === "ranked" ? `${scoreText(t, at.row)}${at.row.laterRun ? "†" : ""}` : <span className="quiet">{at.kind === "unranked" ? "not ranked" : "not run"}</span>}
-                  </td>
-                );
-              })}
+              {ids.map((id) => (
+                <ScoreCell key={id} track={t} provider={id} />
+              ))}
             </tr>
           ))}
         </tbody>

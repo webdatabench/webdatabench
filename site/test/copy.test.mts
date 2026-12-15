@@ -13,13 +13,13 @@ const sources = (dir: string): string[] => readdirSync(`${site}${dir}`, { recurs
 const read = (path: string): string => readFileSync(`${site}${path}`, "utf8");
 
 test("no dash separators or curly quotes in the site's own words", () => {
-  const files = [...sources("app"), ...sources("src/components/ds"), "src/lib/faq.ts", "src/lib/updates.ts", "src/lib/site.ts", "src/lib/llms.ts", "src/data/updates.json", "src/data/tracks.json", "scripts/campaigns.mts"];
+  const files = [...sources("app"), ...sources("src/components/ds"), "src/lib/faq.ts", "src/lib/updates.ts", "src/lib/site.ts", "src/lib/llms.ts", "src/lib/campaigns.ts", "src/lib/addons.ts", "src/data/updates.json", "src/data/tracks.json", "scripts/campaigns.mts"];
   for (const f of files) assert.doesNotMatch(read(f), /[–—‘’“”]/, f);
   for (const c of campaigns) assert.doesNotMatch(c.about.join(" ") + c.tracks.map((t) => t.scoreNote + t.intervalNote + t.cost.note).join(" "), /[–—]/, c.id);
 });
 
 test("the footer says how the bench is run", () => {
-  assert.match(MAINTAINED_BY, /^Every provider runs the same tasks and grader\./);
+  assert.match(MAINTAINED_BY, campaigns.some((c) => c.tracks.some((t) => t.rows.some((r) => r.separateRun))) ? /^Every ranked provider runs the same tasks and grader\./ : /^Every provider runs the same tasks and grader\./);
   assert.ok(read("src/components/ds/shell.tsx").includes("{MAINTAINED_BY}"));
 });
 

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { addonSchema, campaignSchema, type Addon, type Campaign, type CampaignTrack, type Row } from "@/lib/campaign-schema";
-import { pct, seconds } from "@/lib/format";
+import { addonSchema, campaignSchema, type Addon, type Campaign, type CampaignTrack, type Row, type SeparateRun } from "@/lib/campaign-schema";
+import { day, listText, pct, seconds } from "@/lib/format";
 import { trackInfo, TRACK_IDS } from "@/lib/tracks";
 
 /**
@@ -11,31 +11,52 @@ import { trackInfo, TRACK_IDS } from "@/lib/tracks";
 
 const DIR = join(process.cwd(), "src/data/campaigns");
 
+/** The rows that compare with each other, best first. A row from a separate run is never among them. */
 export const ranked = (track: CampaignTrack): Row[] => {
   const by = track.rankBy === "medianMs" ? (r: Row) => -(r.medianMs ?? Infinity) : (r: Row) => r.rate;
-  return [...track.rows].sort((a, b) => by(b) - by(a) || a.provider.localeCompare(b.provider, "en"));
+  return track.rows.filter((r) => !r.separateRun).sort((a, b) => by(b) - by(a) || a.provider.localeCompare(b.provider, "en"));
 };
 
-/** Puts an add-on's rows into its campaign, each marked as a later run, and drops those providers from "not run". */
+export type SeparateRow = Row & { separateRun: SeparateRun };
+const newestFirst = (a: SeparateRow, b: SeparateRow): number => b.separateRun.date.localeCompare(a.separateRun.date) || b.separateRun.campaign.localeCompare(a.separateRun.campaign);
+/** The rows from runs of their own: by provider name, because they have no rank, and each provider's newest run first. */
+export const separate = (track: CampaignTrack): SeparateRow[] =>
+  track.rows.filter((r): r is SeparateRow => r.separateRun !== null).sort((a, b) => a.provider.localeCompare(b.provider, "en") || newestFirst(a, b));
+/** The same rows, one entry a provider: its newest run, and the ones before it. */
+export const separateByProvider = (track: CampaignTrack): { newest: SeparateRow; earlier: SeparateRow[] }[] =>
+  [...Map.groupBy(separate(track), (r) => r.provider).values()].flatMap(([newest, ...earlier]) => (newest ? [{ newest, earlier }] : []));
+
+/**
+ * Puts an add-on's rows into its campaign and drops those providers from "not run". A row that says it is from a
+ * separate run stays marked as one, and leaves the provider's ranked row and its other separate runs alone. Every other
+ * row is marked as a later run and takes the place of the provider's earlier row.
+ */
 export function withAddon(campaign: Campaign, addon: Addon): Campaign {
   const laterRun = { campaign: addon.campaign, date: addon.date, note: addon.note };
+  const later = addon.tracks.some((t) => t.rows.some((r) => !r.separateRun));
   const unknown = addon.tracks.find((t) => !campaign.tracks.some((c) => c.id === t.id));
   if (unknown) throw new Error(`Add-on ${addon.campaign} has a ${unknown.id} track, and ${campaign.id} does not.`);
   const names = new Map([...campaign.providers, ...addon.providers].map((p) => [p.id, p.name]));
   return {
     ...campaign,
-    to: addon.date > campaign.to ? addon.date : campaign.to,
+    to: later && addon.date > campaign.to ? addon.date : campaign.to,
+    addons: [...new Set([...campaign.addons, addon.campaign, ...addon.tracks.flatMap((t) => t.rows.flatMap((r) => (r.separateRun ? [r.separateRun.campaign] : [])))])],
     providers: [...names].map(([id, name]) => ({ id, name })),
+    sources: [...campaign.sources, ...addon.sources],
     tracks: campaign.tracks.map((track) => {
-      const rows = addon.tracks.find((t) => t.id === track.id)?.rows ?? [];
+      const { rows = [], notes = [] } = addon.tracks.find((t) => t.id === track.id) ?? {};
       if (!rows.length) return track;
-      const added = new Set(rows.map((r) => r.provider));
-      const absent = (list: CampaignTrack["notRun"]) => list.filter((x) => !added.has(x.provider));
+      const added = rows.map((r) => ({ ...r, laterRun: r.separateRun ? null : laterRun }));
+      const replaced = (provider: string, run: string | null): boolean => rows.some((r) => r.provider === provider && (r.separateRun?.campaign ?? null) === run);
+      const all = { ...track, rows: [...track.rows.filter((r) => !replaced(r.provider, r.separateRun?.campaign ?? null)), ...added] };
       return {
         ...track,
-        rows: [...track.rows.filter((r) => !added.has(r.provider)), ...rows.map((r) => ({ ...r, laterRun }))],
-        unranked: absent(track.unranked),
-        notRun: absent(track.notRun),
+        // "Every provider returned all 30 pages right" is about the ranked rows only.
+        scoreNote: rows.some((r) => r.separateRun) ? track.scoreNote.replace(/^Every provider /, "Every ranked provider ") : track.scoreNote,
+        rows: [...all.rows.filter((r) => !r.separateRun), ...separate(all)],
+        unranked: track.unranked.filter((x) => !replaced(x.provider, null)),
+        notRun: track.notRun.filter((x) => !rows.some((r) => r.provider === x.provider)),
+        notes: [...track.notes, ...notes],
       };
     }),
   };
@@ -106,8 +127,87 @@ export function standing(track: CampaignTrack, provider: string): Standing {
   return { kind: "not-run", reason: track.notRun.find((n) => n.provider === provider)?.reason ?? null };
 }
 
+/** Every provider the campaign names that has no row here, with the reason when the run recorded one. */
+export function absent(campaign: Campaign, track: CampaignTrack): { provider: string; reason: string | null; stopped: boolean }[] {
+  const stopped = new Map(track.unranked.map((u) => [u.provider, u.reason]));
+  const has = new Set(track.rows.filter((r) => !(r.separateRun && stopped.has(r.provider))).map((r) => r.provider));
+  const why = new Map(track.notRun.map((n) => [n.provider, n.reason]));
+  return campaign.providers
+    .filter((p) => !has.has(p.id))
+    .map((p) => ({ provider: p.id, reason: stopped.get(p.id) ?? why.get(p.id) ?? null, stopped: stopped.has(p.id) }))
+    .sort((a, b) => providerName(a.provider).localeCompare(providerName(b.provider), "en"));
+}
+
 /** The number a track is ranked by, as text. */
 export const scoreText = (track: CampaignTrack, row: Row): string => (track.rankBy === "medianMs" ? (row.medianMs === null ? "no time" : seconds(row.medianMs)) : pct(row.rate));
 
-/** True when a campaign scored this provider anywhere. */
+/** How many pages came back right, when the track is ranked by time and this row missed some. Null when the score already says it. */
+export const shortfall = (track: CampaignTrack, row: Row): string | null => (track.rankBy === "medianMs" && row.rate < 1 ? `${row.successes ?? Math.round(row.rate * row.tasks)} of ${row.tasks} right` : null);
+
+/** True when a campaign has a row for this provider anywhere, ranked or from a separate run. */
 export const ranIn = (campaign: Campaign, provider: string): boolean => campaign.tracks.some((t) => t.rows.some((r) => r.provider === provider));
+/** True when a campaign ranks this provider anywhere. */
+export const rankedIn = (campaign: Campaign, provider: string): boolean => campaign.tracks.some((t) => t.rows.some((r) => r.provider === provider && !r.separateRun));
+
+/** The day a campaign's file last changed: its last call, or the date of a separate run added since. */
+export const updatedOn = (campaign: Campaign): string => campaign.tracks.flatMap((t) => separate(t).map((r) => r.separateRun.date)).reduce((a, b) => (b > a ? b : a), campaign.to);
+
+/**
+ * Why nobody can be added to this track, once the campaign has rows from a later or separate run. Before that, no row
+ * on the site raises the question.
+ */
+export const closedNote = (campaign: Campaign, track: CampaignTrack): string | null => (campaign.addons.length ? track.closed : null);
+
+/** A run file's words as a sentence: a capital first, a full stop last. */
+export const sentence = (text: string): string => {
+  const t = text.trim();
+  return `${t.charAt(0).toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? "" : "."}`;
+};
+
+export type Separate = { track: CampaignTrack; row: SeparateRow };
+/**
+ * What sets separate-run rows apart, in plain words: `shared` holds for all the rows given, `own` is what differs from
+ * one track to the next. The words about pages, checker, client and what changed are the run files' own. Where a
+ * provider has several runs on a track, the newest is described and the ones before it are named by date.
+ */
+export function separateText(rows: readonly Separate[]): { shared: string; own: { track: CampaignTrack; text: string }[] } {
+  const distinct = (values: readonly string[]): string[] => [...new Set(values)];
+  const daysOf = (list: readonly Separate[]): string => listText(distinct(list.map((x) => x.row.separateRun.date)).sort().map(day));
+  const newest = rows.filter((x) => !rows.some((y) => y.track.id === x.track.id && y.row.provider === x.row.provider && newestFirst(y.row, x.row) < 0));
+  const earlier = rows.filter((x) => !newest.includes(x));
+  const first = newest[0]?.row.separateRun;
+  if (!first) return { shared: "", own: [] };
+  const parts = (["pages", "checker", "client"] as const).map((key) => ({ key, same: distinct(newest.map((x) => x.row.separateRun[key])).length === 1 }));
+  return {
+    shared: [
+      `Web Data Bench ran ${listText(distinct(newest.map((x) => providerName(x.row.provider))))} separately on ${daysOf(newest)}. That is not the same measurement as the ranked rows, so it has no rank.`,
+      ...parts.filter((p) => p.same).map((p) => sentence(first[p.key])),
+      ...(newest.some((x) => x.track.rankBy === "medianMs") ? ["The calls came from a different machine and place, so small differences in time mean nothing."] : []),
+      ...(earlier.length ? [`The scores from ${daysOf(earlier)} are shown too.`, ...distinct(newest.flatMap((x) => (x.row.separateRun.changed ? [sentence(x.row.separateRun.changed)] : [])))] : []),
+    ].join(" "),
+    own: parts.every((p) => p.same) ? [] : newest.map(({ track, row }) => ({ track, text: parts.filter((p) => !p.same).map((p) => sentence(row.separateRun[p.key])).join(" ") })),
+  };
+}
+
+const rightOf = (r: Row): string => `${r.successes ?? Math.round(r.rate * r.tasks)} of ${r.tasks}`;
+
+/**
+ * One track's notes on its separate-run rows. First a note for each newest run, with how many pages each provider got
+ * right. Then one for each run before it: its date and score, what it did differently, and what changed after it.
+ */
+export function separateNotes(track: CampaignTrack): { earlier: boolean; text: string }[] {
+  const providers = separateByProvider(track);
+  const current = [...Map.groupBy(providers.map((p) => p.newest), (r) => JSON.stringify(r.separateRun)).values()].map((rows) => ({
+    earlier: false,
+    text: [separateText(rows.map((row) => ({ track, row }))).shared, ...rows.map((r) => `${providerName(r.provider)} returned ${rightOf(r)} pages right.`)].join(" "),
+  }));
+  const before = providers.flatMap(({ newest, earlier }) =>
+    earlier.map((row, i) => {
+      const next = earlier[i - 1] ?? newest;
+      const timed = track.rankBy === "medianMs" && row.medianMs !== null ? `, with a median call of ${seconds(row.medianMs)}` : "";
+      const differed = (["pages", "checker", "client"] as const).filter((k) => row.separateRun[k] !== next.separateRun[k]).map((k) => sentence(row.separateRun[k]));
+      return { earlier: true, text: [`${providerName(row.provider)}'s earlier run, on ${day(row.separateRun.date)}, returned ${rightOf(row)} pages right${timed}.`, ...differed, ...(next.separateRun.changed ? [sentence(next.separateRun.changed)] : [])].join(" ") };
+    }),
+  );
+  return [...current, ...before];
+}

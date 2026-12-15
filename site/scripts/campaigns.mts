@@ -1,6 +1,6 @@
 // Writes the files every page reads, from the harness's own report files:
 //   src/data/campaigns/<id>.json   one campaign each, in the shape src/lib/campaign-schema.ts checks
-//   src/data/campaigns/addon-*.json   rows measured later on a campaign's frozen tasks
+//   src/data/campaigns/addon-*.json   rows measured later, on a campaign's frozen tasks or as a separate run
 //   src/data/providers.json        each provider's adapter and settings file
 //   src/data/tracks.json           each track's definition and one real task from a frozen set
 //
@@ -8,40 +8,30 @@
 //   bun run data --check    write nothing; exit 1 when a committed file differs (test/campaigns.test.mts runs this)
 //
 // Scores, intervals, costs and times are copied, never computed. Anything a report does not give stays null, and the
-// page says so. To publish an add-on run, put its report files in src/data/addons/<name>/ beside an addon.json that
-// says which campaign it adds to (src/data/campaigns/README.md), then run this.
+// page says so. To publish an add-on run, put its files where src/data/campaigns/README.md says, then run this.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import v1Raw from "@/data/results-v1.json";
+import { blank, callNotes, dayOf, pair, probeRow, readAddons, requestText, scrapeRow, taskRow, v3AddonRun } from "@/lib/addons";
 import { addonSchema, campaignSchema, type Addon, type Campaign, type CampaignTrack, type Row } from "@/lib/campaign-schema";
-import { probeSchema, probes, type Probe } from "@/lib/provider-tracks";
+import { probes, type Probe } from "@/lib/provider-tracks";
 import { publishable, results, type Results } from "@/lib/results";
-import { providerName, rerunSchema, v3, type V3Interval, type V3Rerun } from "@/lib/v3";
-import { trackSchema, v3Tracks, type V3Track } from "@/lib/v3-tracks";
+import { v3, type V3Rerun } from "@/lib/v3";
+import { v3Tracks, type V3Track } from "@/lib/v3-tracks";
 
 const site = fileURLToPath(new URL("../", import.meta.url));
 const repo = join(site, "..");
 const UPSTREAM = { name: "OpenCore", url: "https://github.com/opencoredev/scraping-bench" };
 const MODEL = "Claude Haiku 5.5";
 
-const pair = (ci: V3Interval | undefined): [number, number] | null => (ci && ci[0] !== null && ci[1] !== null ? [ci[0], ci[1]] : null);
-const dayOf = (campaign: string): string => `${campaign.slice(0, 4)}-${campaign.slice(4, 6)}-${campaign.slice(6, 8)}`;
-const blank = { ci: null, tier: null, p95Ms: null, responseRate: null, settings: "default settings", recommended: null, breakdown: [], laterRun: null } satisfies Partial<Row>;
-
 const RESAMPLED = "The 95% interval comes from resampling whole sites, so tasks on one site count together.";
 const NO_INTERVAL = "This track's report gives no interval, so none is drawn and no gap is called.";
+/** True of OpenCore's search, documents, map, crawl and hard extraction runs: only their summaries are public. */
+const CLOSED = "The tasks for this track were not published, so no provider can be added to it.";
 
 /* v3 scrape: results/wb-v3-20261125-core, agent mode, default lane. */
-
-/** The setting names a recommended request switches on. */
-const requestText = (request: Record<string, unknown>): string => Object.entries(request).map(([k, v]) => (v === true ? k.split(".").at(-1) : `${k.split(".").at(-1)}: ${String(v)}`)).join(", ");
-
-function scrapeRow(entry: V3Rerun["entry"], agent: { rate: number | null; successes: number; tasks: number; operatorCi: V3Interval }): Row {
-  if (agent.rate === null) throw new Error(`${entry.provider} has no agent score`);
-  return { ...blank, provider: entry.provider, rate: agent.rate, successes: agent.successes, tasks: agent.tasks, ci: pair(agent.operatorCi), costUsd: entry.cost.perSolvedAgent, medianMs: entry.latency.p50Ms, p95Ms: entry.latency.p95Ms, responseRate: entry.raw.rate };
-}
 
 const laterScrape = (r: V3Rerun): Row => scrapeRow(r.entry, r.agent);
 
@@ -78,15 +68,11 @@ function scrapeTrack(): CampaignTrack {
     controls: controls.flatMap((c) => (c.onEligible.rate === null ? [] : [{ name: c.control === "no-tool" ? "Model with no tool" : "Model given the right page", rate: c.onEligible.rate }])),
     gaps: lane("default").flatMap((s) => (s.tier === "below" && s.gap && s.gap.difference !== null && pair(s.gap.operatorCi) ? [{ provider: s.provider, reference: s.gap.leader, difference: s.gap.difference, ci: pair(s.gap.operatorCi) as [number, number] }] : [])),
     notes: [],
+    closed: null,
   };
 }
 
 /* v3 search, documents, map and crawl: the v3-tracks report summaries. */
-
-function taskRow(p: V3Track["providers"][number]): Row {
-  if (p.agentShared === null || p.rawShared === null) throw new Error(`${p.provider} is ranked without a shared score`);
-  return { ...blank, provider: p.provider, rate: p.agentShared, successes: null, tasks: p.rawShared.tasks, costUsd: p.usdPerSolvedRawTask, medianMs: p.latencyMs.p50, p95Ms: p.latencyMs.p95, responseRate: p.rawShared.rate };
-}
 
 const taskTrack = (t: V3Track): CampaignTrack => ({
   id: t.track,
@@ -108,24 +94,12 @@ const taskTrack = (t: V3Track): CampaignTrack => ({
   controls: [{ name: "Model with no tool", rate: t.controls.noTool }, { name: "Model given the right page", rate: t.controls.correctPage }],
   gaps: [],
   notes: [],
+  closed: CLOSED,
 });
 
 /* The provider tracks: one call per hosted page, no agent. */
 
 const PROBE_IDS: Record<Probe["probe"], string> = { speed: "speed", rendering: "rendering", fidelity: "fidelity", freshness: "freshness", extraction: "extraction", "extraction-hard": "extraction-hard" };
-
-const probeRow = (p: Probe["providers"][number]): Row => ({
-  ...blank,
-  provider: p.provider,
-  rate: p.passRate,
-  successes: p.pass,
-  tasks: p.calls,
-  costUsd: p.usdPer1k,
-  medianMs: p.p50Ms,
-  p95Ms: p.p95Ms,
-  settings: p.costBasis === "reported" ? "price as reported" : p.costBasis === "list-price" ? "price from its list" : "price as reported and from its list",
-  breakdown: Object.entries(p.families).map(([name, f]) => ({ name, pass: f.pass, total: f.total })),
-});
 
 const probeTrack = (p: Probe): CampaignTrack => ({
   id: PROBE_IDS[p.probe],
@@ -143,7 +117,8 @@ const probeTrack = (p: Probe): CampaignTrack => ({
   notRun: p.leftOut.map((l) => ({ provider: l.provider, reason: l.reason })),
   controls: [],
   gaps: [],
-  notes: p.providers.flatMap((x) => Object.entries(x.errors).map(([kind, n]) => `${providerName(x.provider)}: ${n} of ${x.calls} calls failed (${kind}), counted as ${n === 1 ? "a miss" : "misses"}.`)),
+  notes: callNotes(p),
+  closed: p.probe === "extraction-hard" ? CLOSED : null,
 });
 
 /* v1 and v2: one results file each. */
@@ -204,6 +179,7 @@ function resultTracks(r: Results): CampaignTrack[] {
         return ci ? [{ provider: idOf(d.provider), reference: idOf(d.reference), difference: d.difference, ci }] : [];
       }),
       notes: [...(CAVEATS[`${r.runId}/${t.id}`] ?? [])],
+      closed: null,
     } satisfies CampaignTrack;
   });
 }
@@ -232,6 +208,7 @@ function campaigns(): Campaign[] {
       providers: v3.providers.map((p) => ({ id: p.id, name: p.name })),
       tracks: v3tracks,
       sources: ["site/src/data/v3.json", "site/src/data/v3-tracks", "site/src/data/provider-tracks", `results/${v3.runId}`],
+      addons: [],
     },
     {
       format: 1,
@@ -247,6 +224,7 @@ function campaigns(): Campaign[] {
       providers: labels(results),
       tracks: resultTracks(results),
       sources: ["site/src/data/results.json", "docs/MEASURE-v2.md", "results/campaign-v2"],
+      addons: [],
     },
     {
       format: 1,
@@ -259,32 +237,15 @@ function campaigns(): Campaign[] {
       providers: labels(v1),
       tracks: resultTracks(v1),
       sources: ["site/src/data/results-v1.json", "results/wb-20261017-final"],
+      addons: [],
     },
   ];
 }
 
-/* Add-on runs: src/data/addons/<name>/addon.json, with each track's report file beside it. */
+/* Add-on runs: rows measured after the campaign. */
 
-const addonMeta = z.object({ addsTo: z.string(), campaign: z.string(), date: z.string(), note: z.string(), providers: addonSchema.shape.providers, tracks: z.record(z.string(), z.string()) });
-
-function addonRows(track: string, file: unknown): Omit<Row, "laterRun">[] {
-  const kept = ({ laterRun: _, ...row }: Row): Omit<Row, "laterRun"> => row;
-  if (track === "scrape") return [kept(laterScrape(rerunSchema.parse(file)))];
-  if (typeof file === "object" && file !== null && "probe" in file) return probeSchema.parse(file).providers.map((p) => kept(probeRow(p)));
-  return trackSchema.parse(file).providers.filter((p) => p.status === "ranked").map((p) => kept(taskRow(p)));
-}
-
-function addons(): [string, Addon][] {
-  const root = join(site, "src/data/addons");
-  if (!existsSync(root)) return [];
-  return readdirSync(root, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => {
-      const read = (file: string): unknown => JSON.parse(readFileSync(join(root, d.name, file), "utf8"));
-      const { tracks, ...meta } = addonMeta.parse(read("addon.json"));
-      return [`addon-${d.name}`, { format: 1, ...meta, tracks: Object.entries(tracks).map(([id, file]) => ({ id, rows: addonRows(id, read(file)) })) }];
-    });
-}
+/** The folders in src/data/addons/, and the add-on runs scripts/v3-site-data.mjs wrote into v3.json. */
+const addons = (): [string, Addon][] => [...v3.addons.map((run): [string, Addon] => [`addon-v3-${run.provider}`, v3AddonRun(run)]), ...readAddons(join(site, "src/data/addons"))];
 
 /* Track definitions, each with a task copied from a frozen file. */
 
@@ -354,6 +315,12 @@ const files: [string, unknown][] = [
 
 const check = process.argv.includes("--check");
 let stale = 0;
+// An add-on file whose report files are gone would keep its rows on the site.
+for (const f of readdirSync(join(site, "src/data/campaigns"))) {
+  if (!f.startsWith("addon-") || files.some(([path]) => path.endsWith(`/${f}`))) continue;
+  stale++;
+  process.stderr.write(`src/data/campaigns/${f} has no report files behind it. Delete it.\n`);
+}
 for (const [path, data] of files) {
   const text = `${JSON.stringify(data, null, 1)}\n`;
   const full = join(site, path);

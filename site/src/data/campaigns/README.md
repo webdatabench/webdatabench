@@ -16,12 +16,31 @@ A track id the site has not seen gets a page named after the id. Give it a name 
 
 ## Add rows to a campaign that already ran
 
-For a provider measured later on the same frozen tasks, make a folder with the run's own report files:
+There are two kinds, and the site draws them differently. Both need Node 24.3 or later and the bun version in
+`package.json`.
+
+### A later run: same frozen tasks, same grader
+
+The row ranks with the others and carries a dagger with its date. For v3 scrape, from the repository root:
+
+1. Copy the run's folders: `results/wb-v3-<add-on campaign>-core/` and `results/campaign-v3/<add-on campaign>/`.
+2. Write `v3.json`. Keep the first three arguments, which rebuild what is there now:
+
+       node scripts/v3-site-data.mjs results/wb-v3-20261125-core results/wb-v3-20261125c-core browserbase \
+         --addon results/wb-v3-<add-on campaign>-core <provider>
+
+3. In `site/`, run `bun run data`. It writes `addon-v3-<provider>.json` here.
+4. Commit the two folders, `src/data/v3.json` and the new file here.
+
+The date, the note, and the score on recommended settings come from the run's own records. If the run left tasks out, or
+reached the agent's model another way, the note says so.
+
+For another track, or for a run that has only its report files, make a folder:
 
     site/src/data/addons/<name>/addon.json
     site/src/data/addons/<name>/search.json    results/<run>/report/summary.json from a v3 task track
     site/src/data/addons/<name>/speed.json     summary.json from an API track
-    site/src/data/addons/<name>/scrape.json    the `rerun` object scripts/v3-site-data.mjs writes into v3.json
+    site/src/data/addons/<name>/scrape.json    the `rerun` object, or one entry of `addons`, from v3.json
 
 `addon.json` says where the rows go:
 
@@ -34,5 +53,46 @@ For a provider measured later on the same frozen tasks, make a folder with the r
       "tracks": { "search": "search.json", "speed": "speed.json" }
     }
 
-Then run `bun run data` in `site/`. It writes `addon-<name>.json` here. Each of its rows gets a dagger with the date
-and the note, the provider leaves the "not run" list for that track, and the download includes the rows.
+Then run `bun run data` in `site/`. It writes `addon-<name>.json` here.
+
+### A separate run: rebuilt pages, another checker, another machine
+
+This is not the same measurement, so the row sits below the ranked ones under "Run separately". It has no rank and no
+tier, and it does not count as a provider ranked.
+
+1. Copy the run's files into a folder named after the run. Name each file after its track: `speed.json`,
+   `rendering.json`, `fidelity.json`, `freshness.json` or `extraction.json`.
+
+       site/src/data/addons/<name>/<run id>/<track>.json
+
+2. In `site/`, run `bun run data`. It writes `addon-<name>-<run id>.json` here.
+3. Commit the folder and the new file here.
+
+To add a second run, add its folder beside the first and leave the first in place. The site draws the newest run as the
+row and each earlier one as a smaller, dated line under it. Order comes from `date`, then from the file's `campaign`,
+which must differ from run to run.
+
+Each file has the shape of `src/data/provider-tracks/<track>.json`, with one more object:
+
+    "separateRun": {
+      "date": "2026-12-16",
+      "pages": "One sentence on how the pages differ.",
+      "checker": "One sentence on how the checker differs.",
+      "client": "One sentence on where the calls came from.",
+      "changed": "Only on a run that follows another. One sentence on what changed since."
+    }
+
+The site prints these sentences as they are, under each chart. Make each one clear by itself, because the home page
+leaves out any that differ from track to track. A file without `separateRun` stops the build, and so does a second run
+without `changed`.
+
+The site already has a name for every provider in a campaign. For any other provider, put an `addon.json` in
+`<name>/` that holds only the name:
+
+    { "providers": [{ "id": "example", "name": "Example" }] }
+
+### Either kind
+
+The provider leaves the "Not run in this campaign" list on the tracks where it now has a row, and the download includes
+the rows. Run `bun run test` and `bun run build` before you push. To take a run out, delete its folder or rebuild
+`v3.json` without it, then delete its `addon-*.json` here.

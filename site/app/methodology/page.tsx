@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
-import { latest, trackIds, trackName } from "@/lib/campaigns";
+import { campaigns, latest, separate, trackIds, trackName } from "@/lib/campaigns";
 import { absoluteUrl, MAINTAINED_BY, pageMetadata, REPO, repoFile, SITE_NAME, UPSTREAM_REPO } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
 
@@ -10,6 +10,9 @@ export const metadata = pageMetadata({
   title: "How a campaign is frozen, run and graded",
   description: "Frozen tasks, one agent, one tool, a script that checks every answer against an official source, and intervals from resampling whole sites. Who runs it and where it came from.",
 });
+
+const added = campaigns.some((c) => c.addons.length);
+const anySeparate = campaigns.some((c) => c.tracks.some((t) => separate(t).length));
 
 export default function Methodology() {
   return (
@@ -32,7 +35,7 @@ export default function Methodology() {
       <Section id="origin" title="Where it came from">
         <div className="prose">
           <p>
-            {SITE_NAME} is a fork of <a href={UPSTREAM_REPO}>scraping-bench</a> by OpenCore, released under the MIT license. The harness, the grader, the task format and campaigns v1 to v3 are their work. Those rows are their runs, and the pages say so. Results here and on scrapingbench.com come from different runs, so do not mix the two in one comparison.
+            {SITE_NAME} is a fork of <a href={UPSTREAM_REPO}>scraping-bench</a> by OpenCore, released under the MIT license. The harness, the grader, the task format and campaigns v1 to v3 are their work. Those rows are their runs, and the pages say so.{added ? ` ${SITE_NAME} ran the rows added since, and each carries the date and a note.` : null} Results here and on scrapingbench.com come from different runs, so do not mix the two in one comparison.
           </p>
         </div>
       </Section>
@@ -101,6 +104,19 @@ export default function Methodology() {
           <p>Some {latest.name} reports carry no interval. Their charts draw none and claim no tiers.</p>
         </div>
       </Section>
+
+      {anySeparate ? (
+        <Section id="separate" title="Rows run separately">
+          <div className="prose">
+            <p>
+              For some tracks OpenCore published its summaries and the source of its test pages, and not the exact tasks. A provider added to one of those tracks is called on the same kinds of page, rebuilt with a different seed. The calls come from another machine, and another checker grades them.
+            </p>
+            <p>
+              That is not the same measurement. The row is drawn below the ranked ones with a box in place of the oval. It gets no rank and no tier, and it does not count as a provider ranked. The note under each chart says what differed. If a provider has run this way more than once, the newest run is the row and each earlier one stays under it with its date and score. Any provider added this way is drawn the same.
+            </p>
+          </div>
+        </Section>
+      ) : null}
 
       <Section id="cost" title="Cost">
         <div className="prose">

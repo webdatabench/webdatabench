@@ -1,0 +1,35 @@
+{
+  "probe": "speed",
+  "campaign": "20981231-fixture",
+  "tasks": 99,
+  "eligible": 99,
+  "excludedWindows": 0,
+  "providers": [
+    {
+      "provider": "exa",
+      "status": "ranked",
+      "calls": 99,
+      "ok": 99,
+      "pass": 11,
+      "passRate": 0.1111111111111111,
+      "errors": {},
+      "p50Ms": 9999,
+      "p95Ms": 11111,
+      "usdPer1k": 77.77,
+      "costBasis": "list-price",
+      "families": {
+        "fixture-page": {
+          "pass": 11,
+          "total": 99
+        }
+      }
+    }
+  ],
+  "leftOut": [],
+  "separateRun": {
+    "date": "2098-12-31",
+    "pages": "Older fixture speed pages.",
+    "checker": "A fixture checker graded it",
+    "client": "Fixture calls came from a fixture machine."
+  }
+}

@@ -16,10 +16,10 @@ const OUT = "site/src/data/v3.json";
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(repo, path), "utf8"));
 const run = z.object({ campaign: z.string() }).parse(readJson(`${V3_RESULTS_DIR}/manifest.json`));
 const freezeDir = `results/campaign-v3/${run.campaign}`;
-// The committed v3.json names the rerun it was built with, so the arguments here are the ones that built it.
+// The committed v3.json names the rerun and the add-ons it was built with, so the arguments here are the ones that built it.
 const rerun = v3.rerun;
 const RERUN_DIR = rerun ? `results/${rerun.runId}` : null;
-const ARGS = [V3_RESULTS_DIR, ...(rerun && RERUN_DIR ? [RERUN_DIR, rerun.provider] : [])];
+const ARGS = [V3_RESULTS_DIR, ...(rerun && RERUN_DIR ? [RERUN_DIR, rerun.provider] : []), ...v3.addons.flatMap((a) => ["--addon", `results/${a.runId}`, a.provider])];
 const REDACTED = "results/campaign-v3/redacted-inputs.json";
 const INPUTS = [
   `${V3_RESULTS_DIR}/manifest.json`,
@@ -40,6 +40,7 @@ const INPUTS = [
   ...(rerun && RERUN_DIR
     ? [RERUN_DIR, `results/campaign-v3/${rerun.campaign}`, "results/campaign-v3/settings-matrix-v3.2.json"]
     : []),
+  ...v3.addons.flatMap((a) => [`results/${a.runId}`, `results/campaign-v3/${a.campaign}`]),
 ] as const;
 
 type Edit = (root: string) => void;

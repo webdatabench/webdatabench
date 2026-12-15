@@ -89,7 +89,8 @@ test("providers that were not run are named with a reason and have no scores", (
   assert.ok(v3.summary.notRun.length > 0);
   for (const p of v3.summary.notRun) {
     assert.ok(p.reason.length > 0);
-    assert.equal(v3.providers.find((x) => x.id === p.provider)?.status, "not-run");
+    // An add-on run leaves the provider on the campaign's own not-run list and marks it as run later.
+    assert.equal(v3.providers.find((x) => x.id === p.provider)?.status, v3.addons.some((a) => a.provider === p.provider) ? "run-later" : "not-run");
     assert.ok(!v3.summary.headline.some((h) => h.provider === p.provider));
   }
   for (const h of v3.summary.headline) assert.equal(v3.providers.find((p) => p.id === h.provider)?.status, "run");

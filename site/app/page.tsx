@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { absent, RankedChart } from "@/components/ds/chart";
+import { RankedChart, SeparateLabel, SeparateScore } from "@/components/ds/chart";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import { AnswerSheet } from "@/components/ds/sheet";
 import type { CampaignTrack } from "@/lib/campaign-schema";
-import { latest, providerName, ranked, scoreText, trackName, trackNameInline } from "@/lib/campaigns";
+import { absent, latest, providerName, ranked, scoreText, separate, separateByProvider, separateText, trackName, trackNameInline } from "@/lib/campaigns";
 import { daySpan, listText, shortDay } from "@/lib/format";
 import { dataPath, datasetLd, pageMetadata, REPO, SITE_NAME, SITE_URL } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
@@ -21,7 +21,9 @@ export const metadata = pageMetadata({
 
 /** The API tracks side by side: a row for each provider, a column for each track. */
 function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
-  const ids = [...new Set(tracks.flatMap((t) => t.rows.map((r) => r.provider)))].sort((a, b) => providerName(a).localeCompare(providerName(b), "en"));
+  const names = (rows: readonly { provider: string }[]) => [...new Set(rows.map((r) => r.provider))].sort((a, b) => providerName(a).localeCompare(providerName(b), "en"));
+  const ids = names(tracks.flatMap(ranked));
+  const apart = names(tracks.flatMap(separate));
   return (
     <div className="scroller" tabIndex={0} role="region" aria-label="API tracks by provider">
       <table className="plain">
@@ -47,13 +49,48 @@ function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
                 const row = ranked(t).find((r) => r.provider === id);
                 return (
                   <td key={t.id} className="num">
-                    {row ? scoreText(t, row) : <span className="quiet">not run</span>}
+                    {row ? scoreText(t, row) : <span className="quiet">{separate(t).some((r) => r.provider === id) ? "see below" : "not run"}</span>}
                   </td>
                 );
               })}
             </tr>
           ))}
         </tbody>
+        {apart.length ? (
+          <tbody>
+            <SeparateLabel columns={tracks.length + 1} />
+            {apart.map((id) => {
+              const runs = tracks.map((track) => ({ track, all: separateByProvider(track).find((p) => p.newest.provider === id) }));
+              const before = Math.max(...runs.map((r) => r.all?.earlier.length ?? 0));
+              return [
+                <tr key={id}>
+                  <th scope="row">{providerName(id)}</th>
+                  {runs.map(({ track, all }) => (
+                    <td key={track.id} className="num">
+                      {all ? <SeparateScore track={track} row={all.newest} /> : <span className="quiet">{ranked(track).some((r) => r.provider === id) ? "see above" : "not run"}</span>}
+                    </td>
+                  ))}
+                </tr>,
+                ...Array.from({ length: before }, (_, i) => (
+                  <tr key={`${id} ${i}`} className="earlier-run">
+                    <th scope="row">
+                      <span className="sr-only">{providerName(id)}, earlier run, </span>
+                      {listText([...new Set(runs.flatMap((r) => (r.all?.earlier[i] ? [r.all.earlier[i].separateRun.date] : [])))].sort().map(shortDay))}
+                    </th>
+                    {runs.map(({ track, all }) => {
+                      const row = all?.earlier[i];
+                      return (
+                        <td key={track.id} className="num">
+                          {row ? <SeparateScore track={track} row={row} /> : null}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                )),
+              ];
+            })}
+          </tbody>
+        ) : null}
       </table>
     </div>
   );
@@ -61,6 +98,7 @@ function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
 
 export default function Home() {
   const [lead, ...rest] = agentTracks;
+  const apart = separateText(apiTracks.flatMap((track) => separate(track).map((row) => ({ track, row }))));
   const everywhereAbsent = latest.providers.filter((p) => latest.tracks.every((t) => absent(latest, t).some((a) => a.provider === p.id && !a.stopped))).sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
     <>
@@ -101,6 +139,12 @@ export default function Home() {
         <Section id="api-tracks" title="The API by itself">
           <p className="section-note">These tracks leave the agent out. Each provider is called once for every hosted test page, and the right answer is known.</p>
           <ApiTracks tracks={apiTracks} />
+          {apart.shared ? (
+            <p className="section-note">
+              {apart.shared}
+              {apart.own.length ? " Each track's page says what else its run changed." : null}
+            </p>
+          ) : null}
         </Section>
       ) : null}
 
