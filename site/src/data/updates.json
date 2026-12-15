@@ -1,6 +1,12 @@
 [
  {
   "date": "2026-12-15",
+  "title": "Campaign v2 is shown first",
+  "text": "The home and track pages now start with campaign v2, because its tasks, runner and grader are published for all four tracks. Campaign v3 is still the newest, and its charts follow under their own heading.",
+  "href": "/v2"
+ },
+ {
+  "date": "2026-12-15",
   "title": "Web Data Bench forked from scraping-bench",
   "text": "The harness, the grader and the v1 to v3 campaigns are OpenCore's work, kept with their full history. Campaigns run from here on are Web Data Bench's own and are listed beside them.",
   "href": "/methodology#origin"

@@ -1,7 +1,21 @@
-import { campaigns, latest, providers, ranked, scoreText, separate, shortfall, trackIds, trackName, providerName } from "@/lib/campaigns";
+import type { Campaign } from "@/lib/campaign-schema";
+import { campaigns, featured, featuredReason, latest, ordered, providers, ranked, scoreText, separate, shortfall, trackIds, trackName, trackNameInline, providerName } from "@/lib/campaigns";
 import { ciText, daySpan, listText } from "@/lib/format";
 import { absoluteUrl, dataPath, REPO, SITE_NAME, UPSTREAM_REPO } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
+
+/** One campaign's rows, a line a track, then who was not run and whose run is under way. */
+function results(c: Campaign): string {
+  const notRun = c.providers.filter((p) => !c.tracks.some((t) => t.rows.some((r) => r.provider === p.id))).map((p) => p.name);
+  const coming = (c.upcoming ?? []).map((u) => `${providerName(u.provider)} on ${listText(u.tracks.map(trackNameInline))}`);
+  return [
+    c.tracks
+      .map((t) => `- ${trackName(t.id)} (${t.tasks} ${t.cost.label === "per 1,000 pages" ? "pages" : "tasks"}, ${t.date}, ${t.scoreLabel.toLowerCase()}): ${ranked(t).map((r) => `${providerName(r.provider)} ${scoreText(t, r)}${r.ci ? ` [${ciText(r.ci)}]` : ""}${r.laterRun ? ` (later run ${r.laterRun.date})` : ""}`).join(", ")}${separate(t).map((r, i) => `${i ? ", " : ". Run separately, not ranked, newest first: "}${providerName(r.provider)} ${scoreText(t, r)} (${[r.separateRun.date, shortfall(t, r)].filter(Boolean).join(", ")})`).join("")}`)
+      .join("\n"),
+    ...(notRun.length ? [`Not run in campaign ${c.name}: ${listText(notRun)}.`] : []),
+    ...(coming.length ? [`Run under way in campaign ${c.name}, on the same tasks, with no score yet: ${listText(coming)}.`] : []),
+  ].join("\n\n");
+}
 
 /** llms.txt (llmstxt.org), rebuilt from the campaign files with every deploy. */
 export function llmsText(): string {
@@ -28,16 +42,19 @@ The files share one shape. \`format\` is 1. \`tracks\` holds one entry per track
 - \`gaps[]\` lists the gaps that rule out chance. Quote an order between two providers only from that list.
 - \`notRun[]\` and \`unranked[]\` name providers without a score. Absence is not a low score.
 - \`closed\` says why no provider can be added to a track, or is null. \`addons[]\`, beside \`tracks\`, lists the later and separate runs whose rows were merged in.
+- \`upcoming[]\`, beside \`tracks\`, names each \`provider\` whose run on the listed \`tracks\` is under way. It has no score there yet, so do not quote or guess one. The entry goes when the row lands.
 
 When you cite a figure, give the campaign, its date and the track. Do not compare scores from two campaigns, because each used different tasks.
 
-## Latest results, campaign ${latest.name}
+${featured === latest ? "" : `## Featured results, campaign ${featured.name}
 
-${latest.tracks
-  .map((t) => `- ${trackName(t.id)} (${t.tasks} ${t.cost.label === "per 1,000 pages" ? "pages" : "tasks"}, ${t.date}, ${t.scoreLabel.toLowerCase()}): ${ranked(t).map((r) => `${providerName(r.provider)} ${scoreText(t, r)}${r.ci ? ` [${ciText(r.ci)}]` : ""}${r.laterRun ? ` (later run ${r.laterRun.date})` : ""}`).join(", ")}${separate(t).map((r, i) => `${i ? ", " : ". Run separately, not ranked, newest first: "}${providerName(r.provider)} ${scoreText(t, r)} (${[r.separateRun.date, shortfall(t, r)].filter(Boolean).join(", ")})`).join("")}`)
-  .join("\n")}
+${featuredReason ? `${featuredReason} ` : ""}Campaign ${latest.name} is the newest by date and follows below.
 
-Not run in campaign ${latest.name}: ${listText(latest.providers.filter((p) => !latest.tracks.some((t) => t.rows.some((r) => r.provider === p.id))).map((p) => p.name))}.
+${results(featured)}
+
+`}## Latest results, campaign ${latest.name}
+
+${results(latest)}
 
 ## Tracks
 
@@ -45,7 +62,7 @@ ${trackIds.map((id) => row(trackName(id), `/${id}`, `${trackInfo(id).does} ${tra
 
 ## Campaigns
 
-${campaigns.map((c) => row(`Campaign ${c.name}`, `/${c.id}`, daySpan(c.from, c.to))).join("\n")}
+${ordered.map((c) => row(`Campaign ${c.name}`, `/${c.id}`, `${daySpan(c.from, c.to)}${featured !== latest && c === featured ? ". Shown first on the home and track pages" : ""}${featured !== latest && c === latest ? ". The newest" : ""}`)).join("\n")}
 
 ## Providers
 
@@ -58,6 +75,6 @@ ${row("Changelog", "/updates", "campaigns, later runs and project changes")}
 ${row("Questions", "/faq", "who runs it, what counts as finished, what the cost includes")}
 - [Contributing](${REPO}/blob/main/CONTRIBUTING.md): add a provider, change settings, dispute a key
 
-Anchors are stable: /<campaign>#<track>, /<track>#ranked-<provider>, /<track>#separate-<provider>, /<track>#task, /providers/<provider>#<campaign>.
+On a track page the featured campaign's chart is first and each other campaign's chart follows under its own heading. Anchors are stable: /<campaign>#<track>, /<track>#ranked-<provider>, /<track>#ranked-<campaign>, /<track>#separate-<provider>, /<track>#task, /providers/<provider>#<campaign>.
 `;
 }

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { CampaignPage } from "@/components/ds/campaign-page";
 import { TrackPage } from "@/components/ds/track-page";
-import { campaignById, campaigns, latest, ranked, runsOfTrack, trackIds, trackName, trackNameInline } from "@/lib/campaigns";
+import { campaignById, campaigns, featured, featuredReason, latest, ranked, runsOfTrack, trackIds, trackName, trackNameInline } from "@/lib/campaigns";
 import { daySpan } from "@/lib/format";
 import { pageMetadata } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
     return pageMetadata({
       path: `/${slug}`,
       title: `Campaign ${campaign.name}: ${campaign.tracks.length} tracks, ${daySpan(campaign.from, campaign.to)}`,
-      description: `Every row of campaign ${campaign.name}, run by ${campaign.ranBy.name}: scores, 95% intervals where the report gives them, cost and time for ${campaign.tracks.map((t) => trackNameInline(t.id)).join(", ")}.`,
+      description: `Every row of campaign ${campaign.name}, run by ${campaign.ranBy.name}: scores, 95% intervals where the report gives them, cost and time for ${campaign.tracks.map((t) => trackNameInline(t.id)).join(", ")}.${featured !== latest && campaign === latest ? " The newest campaign." : ""}${featured !== latest && campaign === featured && featuredReason ? ` ${featuredReason}` : ""}`,
       image: campaign.id === latest.id ? "campaign" : "home",
     });
   }

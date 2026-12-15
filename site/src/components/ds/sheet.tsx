@@ -1,5 +1,5 @@
 import { count } from "@/lib/format";
-import { latest, ranked } from "@/lib/campaigns";
+import { featured, ranked } from "@/lib/campaigns";
 import { sheetTracks } from "@/lib/tracks";
 
 /**
@@ -33,12 +33,12 @@ export function AnswerSheet() {
           <th scope="col">Track</th>
           <th scope="col">Task</th>
           <th scope="col">Key</th>
-          <th scope="col">Result in {latest.name}</th>
+          <th scope="col">Result in {featured.name}</th>
         </tr>
       </thead>
       <tbody>
         {sheetTracks.map((t) => {
-          const run = latest.tracks.find((x) => x.id === t.id);
+          const run = featured.tracks.find((x) => x.id === t.id);
           return (
             <tr key={t.id}>
               <th scope="row">{t.name}</th>
@@ -52,7 +52,7 @@ export function AnswerSheet() {
               <td className="sheet-key">
                 <Boxes text={t.sample.keyText} />
               </td>
-              <td className="sheet-result">{run ? <a href={`#${t.id}`}>{count(ranked(run).length, "provider")} ranked</a> : <a href={`/${t.id}`}>Earlier runs</a>}</td>
+              <td className="sheet-result">{run ? <a href={`#${t.id}`}>{count(ranked(run).length, "provider")} ranked</a> : <a href={`/${t.id}`}>Other campaigns</a>}</td>
             </tr>
           );
         })}

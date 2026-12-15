@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
-import { providerName, providers, ranked, runsOfTrack, scoreText, separate, separateText, shortfall, trackIds, trackName, campaigns, updatedOn } from "@/lib/campaigns";
+import { ordered, providerName, providers, ranked, runsOfTrack, scoreText, separate, separateText, shortfall, trackIds, trackName, campaigns, updatedOn } from "@/lib/campaigns";
 import { pct, shortDay } from "@/lib/format";
 
 /** Where the site lives, what it links to, and the parts of a page that machines read. */
@@ -17,13 +17,13 @@ export const absoluteUrl = (path: string): string => (path === "/" ? SITE_URL : 
 export const repoFile = (path: string): string => `${REPO}/blob/main/${path}`;
 export const dataPath = (id: string): string => `/data/${id}.json`;
 
-/** Every page, for the sitemap and llms.txt, with the day its numbers are from. */
+/** Every page, for the sitemap and llms.txt, with the day its numbers are from. The featured campaign's page comes first. */
 export const pages = (): { path: string; title: string; date: string }[] => {
-  const newest = campaigns[0] ? updatedOn(campaigns[0]) : "";
+  const newest = campaigns.map(updatedOn).sort().at(-1) ?? "";
   return [
     { path: "/", title: "Results", date: newest },
-    ...campaigns.map((c) => ({ path: `/${c.id}`, title: `Campaign ${c.name}`, date: updatedOn(c) })),
-    ...trackIds.map((id) => ({ path: `/${id}`, title: trackName(id), date: runsOfTrack(id).map((r) => updatedOn(r.campaign))[0] ?? newest })),
+    ...ordered.map((c) => ({ path: `/${c.id}`, title: `Campaign ${c.name}`, date: updatedOn(c) })),
+    ...trackIds.map((id) => ({ path: `/${id}`, title: trackName(id), date: runsOfTrack(id).map((r) => updatedOn(r.campaign)).sort().at(-1) ?? newest })),
     { path: "/providers", title: "Providers", date: newest },
     ...providers.map((p) => ({ path: `/providers/${p.slug}`, title: p.name, date: newest })),
     { path: "/methodology", title: "Methodology", date: newest },

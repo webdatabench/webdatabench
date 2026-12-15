@@ -72,6 +72,12 @@ export const trackSchema = z.object({
   closed: z.string().nullable().default(null),
 });
 
+/**
+ * A run that has started and has no row yet: the provider, the tracks it is running, and a sentence the charts print.
+ * It carries no score and no date. Delete the entry when the row lands.
+ */
+export const upcomingSchema = z.object({ provider: z.string(), tracks: z.array(z.string()).min(1), note: z.string() });
+
 export const campaignSchema = z.object({
   format: z.literal(1),
   id: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/),
@@ -88,6 +94,16 @@ export const campaignSchema = z.object({
   sources: z.array(z.string()),
   /** The runs whose rows were merged in from add-on files, oldest first. */
   addons: z.array(z.string()).default([]),
+  /** Runs under way. The site fills this from src/data/site.json, so a campaign file rarely holds it. */
+  upcoming: z.array(upcomingSchema).optional(),
+});
+
+/** src/data/site.json: which campaign the home and track pages show first and why, and the runs under way in each campaign. */
+export const siteSchema = z.object({
+  featured: z.string(),
+  /** One sentence, printed wherever the order needs a reason. */
+  featuredReason: z.string().optional(),
+  upcoming: z.record(z.string(), z.array(upcomingSchema)).default({}),
 });
 
 /** Rows a later run adds to a campaign. Each is merged in marked as a later run, or as a separate run when it says so. */
@@ -116,3 +132,4 @@ export type CampaignTrack = z.infer<typeof trackSchema>;
 export type Row = z.infer<typeof rowSchema>;
 export type SeparateRun = z.infer<typeof separateRun>;
 export type Addon = z.infer<typeof addonSchema>;
+export type Upcoming = z.infer<typeof upcomingSchema>;

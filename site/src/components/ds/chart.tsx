@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Campaign, CampaignTrack, Row } from "@/lib/campaign-schema";
-import { absent, closedNote, providerName, providerSlug, ranked, scoreText, separate, separateByProvider, separateNotes, shortfall, standing, trackName } from "@/lib/campaigns";
+import { absent, closedNote, providerName, providerSlug, ranked, scoreText, separate, separateByProvider, separateNotes, shortfall, standing, trackName, underWay } from "@/lib/campaigns";
 import { cents, ciText, day, dollars, listText, seconds, shortDay } from "@/lib/format";
 
 /**
@@ -8,6 +8,7 @@ import { cents, ciText, day, dollars, listText, seconds, shortDay } from "@/lib/
  * a ruled scale, with its 95% interval as a line through it. Every provider is drawn the same way. Rows from a separate
  * run sit below the ranked ones under their own label, marked with a box in place of the oval. When a provider has run
  * separately more than once, its newest run is the row, and each run before it is a smaller, dated line underneath.
+ * A provider whose run is under way has no row. The notes name it on a line of its own, apart from the ones not run.
  */
 
 const ROW = 40;
@@ -77,12 +78,13 @@ function Plot({ track, row, scale, earlier }: { track: CampaignTrack; row: Row; 
 const costText = (track: CampaignTrack, row: Row): string => (row.costUsd === null ? "no figure" : track.cost.label === "per 1,000 pages" ? dollars(row.costUsd) : cents(row.costUsd));
 
 /** One provider's score on one track, for the tables that set many tracks side by side. */
-export function ScoreCell({ track, provider }: { track: CampaignTrack; provider: string }) {
+export function ScoreCell({ campaign, track, provider }: { campaign: Campaign; track: CampaignTrack; provider: string }) {
   const at = standing(track, provider);
   const apart = separate(track).filter((r) => r.provider === provider);
+  const coming = at.kind === "not-run" && underWay(campaign, track, provider) !== null;
   return (
     <td className="num">
-      {at.kind === "ranked" ? `${scoreText(track, at.row)}${at.row.laterRun ? "†" : ""}` : apart.length && at.kind === "not-run" ? null : <span className="quiet">{at.kind === "unranked" ? "not ranked" : "not run"}</span>}
+      {at.kind === "ranked" ? `${scoreText(track, at.row)}${at.row.laterRun ? "†" : ""}` : apart.length && at.kind === "not-run" ? null : <span className="quiet">{at.kind === "unranked" ? "not ranked" : coming ? "run under way" : "not run"}</span>}
       {apart.map((row, i) => (
         <SeparateScore key={row.separateRun.campaign} track={track} row={row} label={i ? shortDay(row.separateRun.date) : "run separately"} />
       ))}
@@ -137,7 +139,8 @@ export function RankedChart({ campaign, track, anchor, notes = true }: { campaig
   const later = rows.filter((r) => r.laterRun);
   const missing = absent(campaign, track);
   const stopped = missing.filter((m) => m.stopped);
-  const notRun = missing.filter((m) => !m.stopped);
+  const notRun = missing.filter((m) => !m.stopped && m.underWay === null);
+  const coming = [...Map.groupBy(missing.filter((m) => !m.stopped && m.underWay !== null), (m) => m.underWay ?? "")];
   const closed = notRun.length ? closedNote(campaign, track) : null;
   const timed = track.rankBy === "medianMs";
   return (
@@ -222,6 +225,11 @@ export function RankedChart({ campaign, track, anchor, notes = true }: { campaig
             </p>
           ))}
           {stopped.length ? <p>Not ranked: {stopped.map((s) => `${providerName(s.provider)}, ${s.reason}`).join(". ")}.</p> : null}
+          {coming.map(([note, list]) => (
+            <p key={note}>
+              Run under way: {listText(list.map((m) => providerName(m.provider)))}, on the same tasks. {note}
+            </p>
+          ))}
           {notRun.length ? (
             <p>
               Not run in this campaign: {listText(notRun.map((m) => providerName(m.provider)))}.{closed ? ` ${closed}` : null}

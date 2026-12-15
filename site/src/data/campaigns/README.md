@@ -1,10 +1,40 @@
 # Campaign files
 
 The site reads every `*.json` here at build time. A new file adds a page at `/<id>`, a download at
-`/data/<id>.json`, its charts on the home and track pages, and its rows on each provider page. The newest campaign by
-`from` date leads the home page. Nothing else needs a change.
+`/data/<id>.json`, its charts on the track pages, and its rows on each provider page. Nothing else needs a change.
 
 `src/lib/campaign-schema.ts` is the shape, and a file that does not match fails the build.
+
+## Which campaign is shown first
+
+`src/data/site.json` decides, not the date:
+
+    {
+      "featured": "v2",
+      "featuredReason": "One sentence on why, printed on the home page, the track pages and in llms.txt."
+    }
+
+The home page draws the featured campaign's charts. Each track page draws its chart first and every other campaign's
+chart below, under that campaign's own heading and date. Rows from two campaigns never share a chart. To move the
+site to another campaign, change `featured` to its id and rewrite the reason. An id with no file here stops the
+build.
+
+The newest campaign by `from` date is still called the newest everywhere. When it is not the featured one, the home
+page gives it a short section with a link to its page.
+
+## A run that is under way
+
+To say a provider's run has started before its row exists, add an entry under the campaign's id in `site.json`:
+
+    "upcoming": {
+      "v3": [{ "provider": "example", "tracks": ["scrape"], "note": "One sentence, printed after the provider's name." }]
+    }
+
+On those tracks the chart moves the provider from "Not run in this campaign" to a line that starts "Run under way".
+It draws no score, no bar and no date. The entry also appears as `upcoming` in `/data/<id>.json` and in llms.txt.
+
+Delete the entry in the commit that adds the row. The build stops if a provider has both a ranked row and an entry on
+one track, and if an entry names a track that takes no later runs.
 
 ## Add a campaign
 

@@ -1,4 +1,4 @@
-import { campaigns, latest, rankedIn, ranIn, separate, standing, trackIds, trackNameInline } from "@/lib/campaigns";
+import { campaigns, featured, featuredReason, latest, rankedIn, ranIn, separate, standing, trackIds, trackNameInline, upcomingFor } from "@/lib/campaigns";
 import { listText } from "@/lib/format";
 
 /** Questions people ask about the benchmark. Plain text, because the same words go into the page and its JSON-LD. */
@@ -10,6 +10,7 @@ const inLatest = ranIn(latest, "spider");
 const spiderApart = latest.tracks.filter((t) => separate(t).some((r) => r.provider === "spider"));
 const spiderClosed = latest.tracks.filter((t) => t.closed && !spiderApart.includes(t) && standing(t, "spider").kind === "not-run");
 const named = (tracks: typeof latest.tracks): string => listText(tracks.map((t) => trackNameInline(t.id)));
+const spiderComing = upcomingFor(latest, "spider").map((u) => ` A run on ${listText(u.tracks.map(trackNameInline))} is under way, on the same tasks, and has no score yet.`).join("");
 const spiderAnswer = [
   rankedIn(latest, "spider") ? `Spider has rows in campaign ${latest.name}, drawn the same way as everyone else's. A dagger marks any that were measured later than the rest.` : `Spider has no ranked row in campaign ${latest.name}.`,
   ...(spiderApart.length ? [`On ${named(spiderApart)}, Web Data Bench ran it separately. Those rows sit below the ranked ones and have no rank.`] : []),
@@ -28,12 +29,22 @@ export const faqs: readonly Faq[] = [
     q: "Which web data API is best?",
     a: `There is no overall winner here, on purpose. The tracks (${listText(trackIds.map(trackNameInline))}) measure different jobs, and a provider that does well on one can trail on another. Pick the track closest to your own work, check the interval, then check the cost.`,
   },
+  ...(featured !== latest && featuredReason
+    ? [
+        {
+          id: "featured-campaign",
+          q: `Why does the home page start with campaign ${featured.name} when ${latest.name} is newer?`,
+          a: `${featuredReason} Campaign ${latest.name} is the newest by date, and it has its own page and its own charts. Scores from the two cannot be compared, because each used its own tasks.`,
+          link: { href: `/${latest.id}`, text: `Campaign ${latest.name}` },
+        },
+      ]
+    : []),
   {
     id: "spider",
     q: inLatest ? "How did Spider do?" : `Why is Spider missing from ${latest.name}?`,
     a: inLatest
       ? spiderAnswer
-      : `${latest.ranBy.name} ran campaign ${latest.name} before this fork and did not call Spider in it. Spider's rows in ${listText(spiderRuns.map((c) => c.name).reverse())} are there, ranked like any other.`,
+      : `${latest.ranBy.name} ran campaign ${latest.name} before this fork and did not call Spider in it. Spider's rows in ${listText(spiderRuns.map((c) => c.name).reverse())} are there, ranked like any other.${spiderComing}`,
     link: { href: "/providers/spider", text: "Spider's rows" },
   },
   {

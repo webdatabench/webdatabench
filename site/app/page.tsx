@@ -3,20 +3,22 @@ import { RankedChart, SeparateLabel, SeparateScore } from "@/components/ds/chart
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import { AnswerSheet } from "@/components/ds/sheet";
-import type { CampaignTrack } from "@/lib/campaign-schema";
-import { absent, latest, providerName, ranked, scoreText, separate, separateByProvider, separateText, trackName, trackNameInline } from "@/lib/campaigns";
+import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
+import { absent, featured, featuredReason, latest, providerName, ranked, scoreText, separate, separateByProvider, separateText, trackName, trackNameInline } from "@/lib/campaigns";
 import { daySpan, listText, shortDay } from "@/lib/format";
 import { dataPath, datasetLd, pageMetadata, REPO, SITE_NAME, SITE_URL } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
 
-const agentTracks = latest.tracks.filter((t) => trackInfo(t.id).kind === "agent");
-const apiTracks = latest.tracks.filter((t) => trackInfo(t.id).kind === "api");
-const span = daySpan(latest.from, latest.to);
+/** The home page leads with the featured campaign. The newest one follows in a short section when it is another. */
+const agentTracks = featured.tracks.filter((t) => trackInfo(t.id).kind === "agent");
+const apiTracks = featured.tracks.filter((t) => trackInfo(t.id).kind === "api");
+const span = daySpan(featured.from, featured.to);
+const newest = latest.id === featured.id ? null : latest;
 
 export const metadata = pageMetadata({
   path: "/",
   title: `${SITE_NAME}: web data APIs graded by finished tasks`,
-  description: `An open benchmark of web data APIs for AI agents. Same agent, same frozen tasks, a script checks every answer. Campaign ${latest.name}, ${span}: ${listText(agentTracks.map((t) => trackNameInline(t.id)))}, with 95% intervals where the run gives them, cost and raw JSON.`,
+  description: `An open benchmark of web data APIs for AI agents. Same agent, same frozen tasks, a script checks every answer. Campaign ${featured.name}, ${span}: ${listText(agentTracks.map((t) => trackNameInline(t.id)))}, with 95% intervals where the run gives them, cost and raw JSON.${newest ? ` Campaign ${newest.name} is the newest.` : ""}`,
 });
 
 /** The API tracks side by side: a row for each provider, a column for each track. */
@@ -28,7 +30,7 @@ function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
     <div className="scroller" tabIndex={0} role="region" aria-label="API tracks by provider">
       <table className="plain">
         <caption>
-          Campaign {latest.name}, {shortDay(tracks[0]?.date ?? latest.from)} to {shortDay(tracks.at(-1)?.date ?? latest.to)}. Providers in alphabetical order.
+          Campaign {featured.name}, {shortDay(tracks[0]?.date ?? featured.from)} to {shortDay(tracks.at(-1)?.date ?? featured.to)}. Providers in alphabetical order.
         </caption>
         <thead>
           <tr>
@@ -96,30 +98,72 @@ function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
   );
 }
 
+const capital = (text: string): string => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+
+/** The newest campaign, when another one leads the page: what it ran, which agent tracks take later runs, and any run under way. */
+function Newest({ campaign }: { campaign: Campaign }) {
+  const agent = campaign.tracks.filter((t) => trackInfo(t.id).kind === "agent");
+  const open = agent.filter((t) => !t.closed).map((t) => trackNameInline(t.id));
+  const shut = agent.filter((t) => t.closed).map((t) => trackNameInline(t.id));
+  return (
+    <Section id="newest" title={`Campaign ${campaign.name}, the newest`}>
+      <div className="prose">
+        <p>
+          {campaign.about[0]} It ran from {daySpan(campaign.from, campaign.to)}.
+        </p>
+        <p>
+          {open.length ? `Of its agent tracks, ${listText(open)} ${open.length === 1 ? "is" : "are"} open to later runs. ` : null}
+          {shut.length ? `${capital(listText(shut))} ${shut.length === 1 ? "was" : "were"} published as ${shut.length === 1 ? "a summary" : "summaries"} only, so no provider can be added to ${shut.length === 1 ? "it" : "them"}. ` : null}
+          Scores from two campaigns cannot be compared, because each used its own tasks.
+        </p>
+        {(campaign.upcoming ?? []).map((u) => (
+          <p key={`${u.provider} ${u.tracks.join(" ")}`}>
+            Run under way: {providerName(u.provider)} on {listText(u.tracks.map(trackNameInline))}, on the same tasks. {u.note}
+          </p>
+        ))}
+        <p>
+          <Link href={`/${campaign.id}`}>Every chart of campaign {campaign.name}</Link>
+        </p>
+      </div>
+    </Section>
+  );
+}
+
 export default function Home() {
   const [lead, ...rest] = agentTracks;
   const apart = separateText(apiTracks.flatMap((track) => separate(track).map((row) => ({ track, row }))));
-  const everywhereAbsent = latest.providers.filter((p) => latest.tracks.every((t) => absent(latest, t).some((a) => a.provider === p.id && !a.stopped))).sort((a, b) => a.name.localeCompare(b.name, "en"));
+  const everywhereAbsent = featured.providers.filter((p) => featured.tracks.every((t) => absent(featured, t).some((a) => a.provider === p.id && !a.stopped))).sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL }} />
-      <JsonLd data={datasetLd(latest, latest.tracks, "/")} />
+      <JsonLd data={datasetLd(featured, featured.tracks, "/")} />
       <div className="intro">
         <h1>Web data APIs, graded on whether the agent finished the task</h1>
         <p className="lede">
           Every provider is the only tool of the same agent, on the same frozen tasks. A script checks each answer against a key from an official source.
         </p>
         <AnswerSheet />
+        {featuredReason ? (
+          <p className="section-note">
+            {featuredReason}
+            {newest ? (
+              <>
+                {" "}
+                <a href="#newest">Campaign {newest.name} is the newest</a>.
+              </>
+            ) : null}
+          </p>
+        ) : null}
       </div>
 
       {lead ? (
         <section id={lead.id} aria-labelledby={`${lead.id}-title`} className="section lead-track">
           <h2 id={`${lead.id}-title`}>{trackName(lead.id)}</h2>
           <p className="section-note">
-            {trackInfo(lead.id).does} {latest.ranBy.name === SITE_NAME ? "" : `${latest.ranBy.name} ran campaign ${latest.name}. `}
+            {trackInfo(lead.id).does} {featured.ranBy.name === SITE_NAME ? "" : `${featured.ranBy.name} ran campaign ${featured.name}. `}
             <Link href={`/${lead.id}`}>Times, settings and earlier runs</Link>
           </p>
-          <RankedChart campaign={latest} track={lead} anchor={`${lead.id}-ranked`} />
+          <RankedChart campaign={featured} track={lead} anchor={`${lead.id}-ranked`} />
         </section>
       ) : null}
 
@@ -130,7 +174,7 @@ export default function Home() {
             <p className="section-note">
               {trackInfo(t.id).does} <Link href={`/${t.id}`}>More on {trackNameInline(t.id)}</Link>
             </p>
-            <RankedChart campaign={latest} track={t} anchor={`${t.id}-ranked`} />
+            <RankedChart campaign={featured} track={t} anchor={`${t.id}-ranked`} />
           </div>
         ))}
       </section>
@@ -148,6 +192,8 @@ export default function Home() {
         </Section>
       ) : null}
 
+      {newest ? <Newest campaign={newest} /> : null}
+
       <Section id="reading" title="Before you quote a number">
         <div className="prose">
           <p>
@@ -155,7 +201,7 @@ export default function Home() {
           </p>
           {everywhereAbsent.length ? (
             <p>
-              {listText(everywhereAbsent.map((p) => p.name))} {everywhereAbsent.length === 1 ? "was" : "were"} not run in this campaign. That says nothing about how they would score.
+              {listText(everywhereAbsent.map((p) => p.name))} {everywhereAbsent.length === 1 ? "was" : "were"} not run in campaign {featured.name}. That says nothing about how they would score.
             </p>
           ) : null}
           <p>
@@ -171,7 +217,7 @@ export default function Home() {
           </p>
         </div>
         <pre className="command" tabIndex={0}>
-          <code>curl {SITE_URL}{dataPath(latest.id)}</code>
+          <code>curl {SITE_URL}{dataPath(featured.id)}</code>
         </pre>
       </Section>
     </>

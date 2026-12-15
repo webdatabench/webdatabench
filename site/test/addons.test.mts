@@ -32,13 +32,19 @@ type Printed = {
 
 /** What the site says with only these add-ons beside the campaigns. */
 let runs = 0;
-function siteWith(addons: readonly [string, Addon][]): Printed {
+const settings = JSON.parse(readFileSync(join(site, "src/data/site.json"), "utf8")) as { featured: string; upcoming?: object };
+function printSite(addons: readonly [string, Addon][], siteJson: object) {
   const root = join(scratch, `site-${runs++}`);
   const campaigns = join(root, "src/data/campaigns");
   mkdirSync(campaigns, { recursive: true });
+  writeFileSync(join(root, "src/data/site.json"), JSON.stringify(siteJson));
   for (const f of readdirSync(join(site, "src/data/campaigns"))) if (/^v\d+\.json$/.test(f)) cpSync(join(site, "src/data/campaigns", f), join(campaigns, f));
   for (const [name, addon] of addons) writeFileSync(join(campaigns, `${name}.json`), JSON.stringify(addon));
-  const run = spawnSync(process.execPath, ["--import", join(site, "test/aliases.mjs"), join(site, "test/fixtures/print-site.mts")], { cwd: root, encoding: "utf8", maxBuffer: 64 << 20 });
+  return spawnSync(process.execPath, ["--import", join(site, "test/aliases.mjs"), join(site, "test/fixtures/print-site.mts")], { cwd: root, encoding: "utf8", maxBuffer: 64 << 20 });
+}
+/** These add-ons are made up, so the copy lists no run under way. */
+function siteWith(addons: readonly [string, Addon][]): Printed {
+  const run = printSite(addons, { ...settings, upcoming: {} });
   assert.equal(run.status, 0, run.stderr);
   return JSON.parse(run.stdout) as Printed;
 }
@@ -258,4 +264,18 @@ test("a v2 later run is refused unless the build left every posted row as it was
   refused((t) => { const p = t.providers.find((x) => x.provider === "firecrawl"); if (p) p.tier = "below"; }, /moves firecrawl to the below tier/);
   refused((t) => { t.gaps = [{ provider: "linkup", reference: "exa", difference: -0.1, ci: [-0.2, 0.1], resolved: false }, ...t.gaps.filter((g) => (g as { provider: string }).provider !== "exa")]; }, /exa now leads search/);
   refused((t) => { t.providers = t.providers.filter((p) => p.provider !== "exa"); }, /no search score for exa/);
+});
+
+test("the build stops when the featured campaign has no file, and when a run under way already has its row", () => {
+  const missing = printSite([], { ...settings, featured: "v99", upcoming: {} });
+  assert.notEqual(missing.status, 0);
+  assert.match(missing.stderr, /features campaign v99/);
+  const landed = printSite([["addon-v3-exa", v3AddonRun(fakeRun("exa"))]], { ...settings, upcoming: { v3: [{ provider: "exa", tracks: ["scrape"], note: "A made-up run." }] } });
+  assert.notEqual(landed.status, 0);
+  assert.match(landed.stderr, /exa has a row on v3 scrape\. Delete its entry/);
+  const waiting = printSite([], { ...settings, upcoming: { v3: [{ provider: "exa", tracks: ["scrape"], note: "A made-up run." }] } });
+  assert.equal(waiting.status, 0, waiting.stderr);
+  const printed = JSON.parse(waiting.stdout) as Printed;
+  assert.deepEqual((printed.campaign as { upcoming?: unknown }).upcoming, [{ provider: "exa", tracks: ["scrape"], note: "A made-up run." }]);
+  assert.match(printed.llms, /Run under way in campaign v3, on the same tasks, with no score yet: Exa on scrape\./);
 });
