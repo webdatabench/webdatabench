@@ -25,6 +25,7 @@ import { readRows, ROWS_FILE } from "./run.ts";
 import { rowSchema, SET_IDS, type QuickRow } from "./types.ts";
 import { knownMovedKeys, v2Core, type RefreshedKeys } from "./v2.ts";
 import { latestCampaign, QUICK_UA } from "./v3.ts";
+import { allowedCore } from "../v3/phases.ts";
 
 const REPO = new URL("../../", import.meta.url).pathname;
 const PROXY = { HTTPS_PROXY: "http://proxy.invalid:8080", NODE_USE_ENV_PROXY: "1" };
@@ -347,7 +348,8 @@ test("providers/quick-limits.json paces every provider, with the harness default
 const hnBody = (id: string, title: string) => JSON.stringify({ id: Number(id), title, by: "pg", url: "https://www.example.org/a/b", type: "story" });
 async function v3Core() {
   const campaign = await latestCampaign(REPO);
-  const core = frozenTasksSchema.parse(JSON.parse(await readFile(join(REPO, "results", "campaign-v3", campaign, "core-tasks.json"), "utf8")));
+  // The core the campaign scored after its controls, which is the set a quick check runs.
+  const core = frozenTasksSchema.parse((await allowedCore(join(REPO, "results", "campaign-v3", campaign))).core);
   return { campaign, core, hn: core.filter((t) => t.source === "hn").sort((a, b) => (a.task.id < b.task.id ? -1 : 1)) };
 }
 

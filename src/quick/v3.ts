@@ -31,13 +31,22 @@ export const quickTransport = (transport: OracleTransport): OracleTransport => (
 const isMatrixProvider = (id: string): id is MatrixProviderId => MATRIX_PROVIDERS.some((p) => p === id);
 const isV3Provider = (id: string): id is V3ProviderId => V3_PROVIDERS.some((p) => p === id);
 
-/** The newest frozen campaign that has not been superseded and whose controls let providers run. */
+/**
+ * The newest frozen campaign that has not been superseded, whose controls let providers run, and that
+ * was frozen on its own. A campaign derived from another one (`derivedFrom` in its freeze manifest), such as a later run of one provider or a
+ * rerun, can hold a smaller core after its own controls, so it is never the default task set.
+ */
 export async function latestCampaign(repo: string): Promise<string> {
   const dir = join(repo, CAMPAIGNS);
-  const found = (await readdir(dir, { withFileTypes: true }))
+  const candidates = (await readdir(dir, { withFileTypes: true }))
     .filter((d) => d.isDirectory() && existsSync(join(dir, d.name, "freeze-manifest.json")) && existsSync(join(dir, d.name, "controls-verdict.json")) && !existsSync(join(dir, d.name, "SUPERSEDED.md")))
-    .map((d) => d.name)
-    .sort();
+    .map((d) => d.name);
+  const found: string[] = [];
+  for (const name of candidates) {
+    const manifest = JSON.parse(await readFile(join(dir, name, "freeze-manifest.json"), "utf8")) as { derivedFrom?: unknown };
+    if (manifest.derivedFrom == null) found.push(name);
+  }
+  found.sort();
   const last = found.at(-1);
   if (!last) throw new Error(`${CAMPAIGNS} holds no frozen campaign with a controls verdict`);
   return last;
