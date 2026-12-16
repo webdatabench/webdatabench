@@ -199,7 +199,7 @@ export async function runControls({ deps, campaign }: { deps: Deps; campaign: st
  * The provider-eligible core the controls allowed, in its frozen order, and the whole core of the control round that
  * decided (`controlCore`), which includes the tasks dropped for lacking a valid result from both controls.
  */
-async function allowedCore(dir: string) {
+export async function allowedCore(dir: string) {
   const verdict = verdictFileSchema.parse(JSON.parse(await readFile(verdictFile(dir), "utf8")));
   if (verdict.final.kind !== "providers-may-run") throw new Error(`controls do not allow provider core calls: ${verdict.final.kind === "feasibility-only" ? verdict.final.reason : "repair pending"}`);
   const body = await readFile(join(dir, verdict.coreFile), "utf8");

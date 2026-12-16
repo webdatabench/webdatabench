@@ -38,6 +38,29 @@ npm test
 npm run v3 -- --help
 ```
 
+### Check your adapter in minutes
+
+A campaign takes hours and needs the agent model. To see how a provider does before that, run a quick check. It needs no model.
+
+```sh
+npm run quick -- --provider <id>
+npm run quick -- --provider <id> --sets v2-map,v3-scrape --out tmp/quick/after --compare tmp/quick/before
+```
+
+For each task it makes the first provider call a campaign would make, then a script checks whether the key is in the response. That is an upper bound on what an agent could score from the same call. The sets are `v2-scrape`, `v2-search`, `v2-map`, `v2-crawl`, `v3-scrape` and `probes`. v2 checks against the frozen keys and marks tasks whose key has moved since. v3 scrape fetches each key from its official source right before the call. The probes take their answers from the seed of each hosted test page.
+
+It prints a table per set and page family: pass and total, median and p95 call time, errors by kind, cost, and a short reason for each miss. `--compare` lists every task whose verdict changed since an earlier run. Rows, `summary.json` and `verdicts.tsv` go to `tmp/quick/<provider>-<time>/` unless you pass `--out`. Response bodies go to a `private/` folder inside it that git ignores, and each row keeps the body's SHA-256.
+
+A few rules keep it safe and honest:
+
+- It is a diagnostic. It refuses to write under `results/` or `site/`, and the site build and the site data scripts stop if they find its output.
+- Calls run at the pace in `providers/quick-limits.json`, each with a deadline. Spend stops at $2 unless you pass `--max-usd`.
+- Run it again with the same `--out` to resume. Tasks with a row are skipped, and calls lost to your own network are made again.
+- If more than 10 percent of calls fail on your own network, the run is void and exits non-zero.
+- `v3-scrape` and `--refresh-keys` read official sources, so they refuse to start without `HTTPS_PROXY` and `NODE_USE_ENV_PROXY=1`. Nothing fetches a target page from your machine.
+
+`npm run quick -- --help` lists every option.
+
 ### The agent model endpoint
 
 The posted v3 campaigns reached Claude Haiku 5.5 through an OpenAI-compatible proxy. `scripts/model-shim.mjs` is a second way to serve the same endpoint, from the Claude Code CLI on your own Claude login. It has no runtime dependencies.
@@ -75,6 +98,7 @@ Stored provider responses aren't in this repository. They hold full copies of th
 |---|---|
 | `src/` | The harness: tasks, provider adapters (`src/adapters/`), agent, runner and grader |
 | `src/v3/` | The v3 campaign runner, fixtures, oracle and grading |
+| `src/quick/` | The quick check: one provider call per task, checked by script |
 | `measure/` | Answer-in-response check, agent replay, page coverage and statistics |
 | `tasks/` | Frozen task sets |
 | `results/` | One folder per run: calls, results, manifest and summary |
