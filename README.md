@@ -56,7 +56,7 @@ A few rules keep it safe and honest:
 - It is a diagnostic. It refuses to write under `results/` or `site/`, and the site build and the site data scripts stop if they find its output.
 - Calls run at the pace in `providers/quick-limits.json`, each with a deadline. Spend stops at $2 unless you pass `--max-usd`.
 - Run it again with the same `--out` to resume. Tasks with a row are skipped, and calls lost to your own network are made again.
-- If more than 10 percent of calls fail on your own network, the run is void and exits non-zero.
+- If more than 10 percent of calls fail on your own network, the run is void and exits non-zero. A run in which no task ran exits non-zero too.
 - `v3-scrape` and `--refresh-keys` read official sources, so they refuse to start without `HTTPS_PROXY` and `NODE_USE_ENV_PROXY=1`. Nothing fetches a target page from your machine.
 
 `npm run quick -- --help` lists every option.

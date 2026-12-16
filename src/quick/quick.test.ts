@@ -434,8 +434,19 @@ test("v3 scrape on the recommended lane sends the provider's own documented requ
 
   const unknown: Adapter = { ...adapter, id: "exa" };
   const none = await runQuick(["--sets", "v3-scrape"], { adapter: unknown, env: PROXY, transport });
-  assert.equal(none.code, EXIT.ok);
+  assert.equal(none.code, EXIT.refused, "a check that checked nothing is not a pass");
   assert.match(none.stdout, /v3-scrape: not run\. the settings matrix .* has no row for exa/);
+  assert.match(none.stdout, /No task ran, so nothing was checked\./);
+  assert.doesNotMatch(none.stdout, /Every task passed/);
+});
+
+test("v3 scrape: a provider added by a later campaign runs the posted campaign's tasks with the row that campaign froze", async () => {
+  const { core } = await v3Core();
+  const transport: OracleTransport = async () => ({ status: 404, headers: {}, body: "{}" });
+  const adapter: Adapter = { id: "spider", displayName: "FAKE", cohort: "content-api", apiVersion: "fake-quick", scrape: async ({ url }) => ok({ track: "scrape", markdown: "none", finalUrl: url }) };
+  const run = await runQuick(["--sets", "v3-scrape"], { adapter, env: PROXY, transport });
+  assert.equal(run.rows.length, core.length);
+  assert.match(run.stdout, /spider's settings row was frozen later, by campaign 20261215-spider/);
 });
 
 // ---------- probes ----------

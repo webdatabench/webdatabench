@@ -52,6 +52,24 @@ export async function latestCampaign(repo: string): Promise<string> {
   return last;
 }
 
+/**
+ * The settings matrix that freezes `provider`'s row for `campaign`: the campaign's own, or, for a provider
+ * added later, the one of the newest campaign derived from it. The tasks stay the campaign's either way.
+ */
+async function matrixFor(repo: string, campaign: string, own: string, provider: MatrixProviderId): Promise<{ readonly path: string; readonly from: string | null } | null> {
+  const has = async (path: string) => Boolean((await loadSettingsMatrix(pathToFileURL(join(repo, path)))).rows[provider]);
+  if (await has(own)) return { path: own, from: null };
+  const dir = join(repo, CAMPAIGNS);
+  const names = (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory() && existsSync(join(dir, d.name, "freeze-manifest.json")) && !existsSync(join(dir, d.name, "SUPERSEDED.md"))).map((d) => d.name).sort().reverse();
+  for (const name of names) {
+    const manifest = JSON.parse(await readFile(join(dir, name, "freeze-manifest.json"), "utf8")) as { derivedFrom?: { campaign?: string } };
+    if (manifest.derivedFrom?.campaign !== campaign) continue;
+    const path = matrixOf((await loadFrozen({ repo, campaign: name, implementation: "may-differ" })).manifest);
+    if (await has(path)) return { path, from: name };
+  }
+  return null;
+}
+
 export type V3Env = {
   readonly repo: string;
   readonly campaign: string;
@@ -98,10 +116,12 @@ export async function v3Set({ repo, campaign, adapter, lane, privateRoot, transp
   const id = "v3-scrape";
   if (!adapter.scrape) return notRun(id, `the ${adapter.id} adapter has no scrape call`);
   const frozen = await loadFrozen({ repo, campaign, implementation: "may-differ" });
-  const matrix = await loadSettingsMatrix(pathToFileURL(join(repo, matrixOf(frozen.manifest))));
   const provider = adapter.id;
-  if (!isMatrixProvider(provider) || !matrix.rows[provider]) return notRun(id, `the settings matrix (${matrixOf(frozen.manifest)}) has no row for ${provider}; v3 sends only the settings a row freezes`);
-  const row = matrix.rows[provider];
+  const own = matrixOf(frozen.manifest);
+  const used = isMatrixProvider(provider) ? await matrixFor(repo, campaign, own, provider) : null;
+  const matrix = await loadSettingsMatrix(pathToFileURL(join(repo, used?.path ?? own)));
+  const row = isMatrixProvider(provider) ? matrix.rows[provider] : undefined;
+  if (!used || !row) return notRun(id, `the settings matrix (${own}) has no row for ${provider}, and no later campaign adds one; v3 sends only the settings a row freezes`);
   let terms: ReturnType<typeof callTerms> = { maxCallUsd: row.maxCallUsd.usd, settings: settingsFromRow(row) };
   if (lane === "recommended") {
     if (!isV3Provider(provider) || !existsSync(join(repo, recommendedPath(provider)))) return notRun(id, `no recommended lane for ${provider}: providers/v3-recommended/${provider}.json is missing`);
@@ -117,5 +137,5 @@ export async function v3Set({ repo, campaign, adapter, lane, privateRoot, transp
   const tasks = [...core]
     .sort((a, b) => (a.task.id < b.task.id ? -1 : 1))
     .map((f): QuickTask => ({ id: f.task.id, family: f.task.family, run: (ctx) => checkV3({ frozen: f, oracle, storage, adapter, lane, terms, stopped, ctx }) }));
-  return { id, status: "ready", tasks, serial: false, notes: [`Campaign ${campaign}'s frozen core; each key fetched from its official source right before the call. No reference render: a page that lags its API reads as a miss here.`] };
+  return { id, status: "ready", tasks, serial: false, notes: [`Campaign ${campaign}'s frozen core; each key fetched from its official source right before the call. No reference render: a page that lags its API reads as a miss here.`, ...(used.from ? [`${provider}'s settings row was frozen later, by campaign ${used.from}.`] : [])] };
 }

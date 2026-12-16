@@ -137,7 +137,8 @@ export function table(summary: Summary): string {
   if (summary.misses.length) {
     out.push("Not passed, with the script's reason:");
     out.push(...columns(summary.misses.map((m) => [`  ${m.set}`, m.taskId, m.verdict, `${m.reason ?? ""}${m.keyMoved ? " [key moved]" : ""}`])));
-  } else out.push("Every task passed.");
+  } else if (body.length === 1) out.push("No task ran, so nothing was checked.");
+  else out.push("Every task passed.");
   return `${out.join("\n")}\n`;
 }
 
