@@ -232,7 +232,9 @@ async function run(argv: readonly string[], deps: Deps): Promise<number> {
   const code = await finish({ deps, out: dir, rows, marker, sets: statuses, state, maxUsd, compareWith: values.compare });
   if (signal.aborted) return EXIT.interrupted;
   if (code !== EXIT.ok) return code;
-  return statuses.some((s) => s.status === "not-run" && s.reason?.startsWith("refused")) ? EXIT.refused : EXIT.ok;
+  // A check that checked nothing is not a pass.
+  const nothingRan = rows.length === 0 && statuses.every((s) => s.status === "not-run");
+  return nothingRan || statuses.some((s) => s.status === "not-run" && s.reason?.startsWith("refused")) ? EXIT.refused : EXIT.ok;
 }
 
 async function finish({ deps, out, rows, marker, sets, state, maxUsd, compareWith }: { deps: Deps; out: string; rows: readonly QuickRow[]; marker: Marker; sets: readonly SetStatus[]; state: RunState; maxUsd: number; compareWith: string | undefined }): Promise<number> {
