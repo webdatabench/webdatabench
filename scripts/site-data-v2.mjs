@@ -1,4 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { refuseQuickCheck } from '../src/quick/label.ts';
+// A quick check (`npm run quick`) is a diagnostic. Its summary is never read into site data.
+refuseQuickCheck(process.argv[2] ?? 'results/wb-v2-final/summary.json');
 const report=JSON.parse(await readFile(process.argv[2] ?? 'results/wb-v2-final/summary.json','utf8'));
 const corrected=report.runId==='wb-v2-corrected';
 const labels={contextdev:'Context.dev',firecrawl:'Firecrawl',tinyfish:'TinyFish',linkup:'Linkup',jina:corrected?'Jina Reader':'Jina',spider:'Spider',scrapfly:'Scrapfly',browserbase:'Browserbase',you:'You.com',none:'Model alone',oracle:'Correct page given'};

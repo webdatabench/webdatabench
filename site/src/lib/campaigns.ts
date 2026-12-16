@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { addonSchema, campaignSchema, siteSchema, type Addon, type Campaign, type CampaignTrack, type EarlierRun, type Row, type SeparateRun, type Upcoming } from "@/lib/campaign-schema";
 import { day, listText, pct, seconds } from "@/lib/format";
+import { refuseQuickJson } from "@/lib/quick-guard";
 import { trackInfo, TRACK_IDS } from "@/lib/tracks";
 
 /**
@@ -104,6 +105,8 @@ const site = siteSchema.parse(JSON.parse(readFileSync(join(process.cwd(), "src/d
 function load(): Campaign[] {
   const files = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
   const parsed = files.map((f): unknown => JSON.parse(readFileSync(join(DIR, f), "utf8")));
+  // A quick check is a diagnostic. One dropped here stops the build with its own message, not a schema error.
+  parsed.forEach((x, i) => refuseQuickJson(x, `src/data/campaigns/${files[i]}`));
   const isAddon = (x: unknown): boolean => typeof x === "object" && x !== null && "addsTo" in x;
   const addons = parsed.filter(isAddon).map((x) => addonSchema.parse(x)).sort((a, b) => a.date.localeCompare(b.date));
   const campaigns = parsed.filter((x) => !isAddon(x)).map((x) => campaignSchema.parse(x));

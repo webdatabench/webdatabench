@@ -21,6 +21,7 @@
     "v21:live": "node --experimental-strip-types src/expansion/live-cli.ts",
     "v3": "node --experimental-strip-types src/v3/cli.ts",
     "probes": "node --experimental-strip-types src/probes/cli.ts",
+    "quick": "node --experimental-strip-types src/quick/cli.ts",
     "leak-scan": "node scripts/leak-scan.mjs"
   },
   "engines": {

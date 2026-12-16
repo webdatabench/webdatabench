@@ -1,0 +1,17 @@
+{
+  "note": "Call pacing for `npm run quick`. A provider is listed only where its own docs state a rate limit; every other provider gets `default`, the harness's own pacing (src/run/config.ts, PROVIDER_DEFAULTS). --concurrency and --per-second override either for one run.",
+  "default": {
+    "concurrency": 2,
+    "perSecond": 1,
+    "burst": 1,
+    "source": "src/run/config.ts PROVIDER_DEFAULTS"
+  },
+  "providers": {
+    "jina": {
+      "concurrency": 1,
+      "perSecond": 0.33,
+      "burst": 1,
+      "source": "providers/jina.md: Reader without a key allows 20 requests a minute"
+    }
+  }
+}

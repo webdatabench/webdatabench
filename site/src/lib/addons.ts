@@ -4,6 +4,7 @@ import { z } from "zod";
 import { addonSchema, type Addon, type Row } from "@/lib/campaign-schema";
 import { day } from "@/lib/format";
 import { probeSchema, type Probe } from "@/lib/provider-tracks";
+import { refuseQuickFolder } from "@/lib/quick-guard";
 import { results } from "@/lib/results";
 import { addonRunSchema, rerunSchema, v3, type V3AddonRun, type V3Interval, type V3Rerun } from "@/lib/v3";
 import { trackSchema, type V3Track } from "@/lib/v3-tracks";
@@ -210,6 +211,7 @@ function checkRuns(addons: readonly [string, Addon][]): void {
  */
 export function readAddons(root: string): [string, Addon][] {
   if (!existsSync(root)) return [];
+  refuseQuickFolder(root, "site/src/data/addons");
   const foldersIn = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
   const read = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
   const aboutOf = (dir: string): unknown => (existsSync(join(dir, "addon.json")) ? read(join(dir, "addon.json")) : { providers: [] });

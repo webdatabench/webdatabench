@@ -33,6 +33,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { summarizeV3, v3RowsSchema } from '../measure/v3.ts';
+import { quickCheckReason, QUICK_NOTICE } from '../src/quick/label.ts';
 
 const args = process.argv.slice(2);
 const checkOnly = args[0] === '--check';
@@ -75,6 +76,12 @@ process.on('uncaughtException', (e) => {
 const REDACTED = 'results/campaign-v3/redacted-inputs.json';
 const redactions = await readJson(REDACTED).catch((e) => (e.code === 'ENOENT' ? [] : fail(`${REDACTED} is unreadable (${e.message})`)));
 const holdsPin = (path, text, pin) => sha256(text) === pin || redactions.some((r) => r.path === path && r.frozenSha256 === pin && r.publicSha256 === sha256(text));
+
+// A quick check (`npm run quick`) is a diagnostic. No folder of one is ever read into site data.
+for (const input of args) {
+  const why = quickCheckReason(input);
+  if (why) fail(`${why}. ${QUICK_NOTICE}`);
+}
 
 const manifestText = await readText(join(dir, 'manifest.json'));
 const manifest = JSON.parse(manifestText);
