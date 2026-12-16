@@ -181,7 +181,7 @@ test("an add-on run in v3.json ranks as a later run, with its recommended score 
   assert.equal(row?.laterRun?.date, "2099-01-02");
   assert.equal(row?.separateRun, null);
   assert.deepEqual(row?.recommended, { rate: 0.22, ci: [0.01, 0.99], settings: "fixtureSetting" });
-  assert.equal(row?.laterRun?.note, "Web Data Bench ran it on the same 59 frozen tasks, with the same grader. 2 of them were left out because the key or the page changed, or could not be read, during this run. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.");
+  assert.equal(row?.laterRun?.note, "Web Data Bench ran it on the same 59 frozen tasks, with the same grader. It is scored on 57 of them. The other 2 were left out because the key or the page changed, or could not be read, during this run. The posted providers were scored on all 59, with none left out. Counting the 2 as failures, it got 7 of 59 (12%). The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.");
   assert.equal(later.campaign.to, "2099-01-02");
   assert.match(later.llms, /Exa 11% \[1% to 99%\] \(later run 2099-01-02\)/);
   assert.throws(() => v3AddonRun(fakeRun("exa", { fidelity: null })), /no passing fidelity gate/);

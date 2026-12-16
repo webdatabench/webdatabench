@@ -1,0 +1,50 @@
+{
+ "format": 1,
+ "addsTo": "v3",
+ "campaign": "20261215-spider",
+ "date": "2026-12-15",
+ "note": "Web Data Bench ran it on the same 59 frozen tasks, with the same grader. It is scored on 45 of them. The other 14 were left out because the key or the page changed, or could not be read, during this run. The posted providers were scored on all 59, with none left out. Counting the 14 as failures, it got 23 of 59 (39%). The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+ "providers": [
+  {
+   "id": "spider",
+   "name": "Spider"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "scrape",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 0.5111111111111111,
+     "successes": 23,
+     "tasks": 45,
+     "ci": [
+      0.16666666666666666,
+      0.8064826302729523
+     ],
+     "tier": null,
+     "costUsd": 0.0007096056353586959,
+     "medianMs": 1116.3732080000918,
+     "p95Ms": 2563.215891800004,
+     "responseRate": 0.4888888888888889,
+     "settings": "default settings",
+     "recommended": {
+      "rate": 0.2222222222222222,
+      "ci": [
+       0,
+       0.48717948717948717
+      ],
+      "settings": "readability"
+     },
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "sources": [
+  "results/wb-v3-20261215-spider-core"
+ ]
+}

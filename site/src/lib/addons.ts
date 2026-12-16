@@ -83,7 +83,15 @@ export function v3AddonRun(run: V3AddonRun): Addon {
     date: run.lastWindowAt.slice(0, 10),
     note: [
       `Web Data Bench ran it on the same ${ran} frozen tasks, with the same grader.`,
-      ...(left > 0 ? [`${left} of them ${left === 1 ? "was" : "were"} left out because the key or the page changed, or could not be read, during this run.`] : []),
+      // A score on fewer tasks than the posted rows must say how many were dropped, that the posted rows dropped none,
+      // and what it comes to when the dropped tasks count as failures.
+      ...(left > 0
+        ? [
+            `It is scored on ${run.eligibleTasks} of them. The other ${left} ${left === 1 ? "was" : "were"} left out because the key or the page changed, or could not be read, during this run.`,
+            `The posted providers were scored on all ${ran}, with none left out.`,
+            `Counting the ${left} as failures, it got ${Number.isInteger(run.agent.successes) ? run.agent.successes : run.agent.successes.toFixed(1)} of ${ran} (${Math.round((100 * run.agent.successes) / ran)}%).`,
+          ]
+        : []),
       ...(run.modelBackend === POSTED_BACKEND ? [] : ["The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance."]),
     ].join(" "),
     providers: [{ id: run.provider, name: nameOf(run.provider, `${run.campaign} in v3.json`) }],
