@@ -1,13 +1,4 @@
 {
  "featured": "v2",
- "featuredReason": "Campaign v2 is shown first because its tasks, runner and grader are published for all four tracks, so any provider can be added to it and anyone can rerun it.",
- "upcoming": {
-  "v3": [
-   {
-    "provider": "spider",
-    "tracks": ["scrape"],
-    "note": "Web Data Bench is running it, and there is no score yet."
-   }
-  ]
- }
+ "featuredReason": "Campaign v2 is shown first because its tasks, runner and grader are published for all four tracks, so any provider can be added to it and anyone can rerun it."
 }

@@ -1,0 +1,842 @@
+{
+  "campaign": "20261215-spider",
+  "final": {
+    "kind": "providers-may-run",
+    "round": 0,
+    "core": [
+      "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "mastodon/mstdn.business/117586866871946367",
+      "mastodon/mastodonapp.uk/117586913187067572",
+      "mastodon/opalstack.social/117586459617245006",
+      "mastodon/rail.chat/117580685300573101",
+      "mastodon/nerdculture.de/117586711114078421",
+      "mastodon/silversword.online/117583278541173446",
+      "mastodon/theblower.au/117586603876468697",
+      "mastodon/nfld.me/117583711324117989",
+      "mastodon/mastodon.la/117586844244409252",
+      "appstore/1010311475",
+      "appstore/1375031369",
+      "appstore/6830004679",
+      "appstore/650684932",
+      "appstore/333903271",
+      "steam/5428760",
+      "steam/4492500",
+      "steam/5472780",
+      "steam/5496620",
+      "steam/4767740",
+      "github/team-spotube/spotube",
+      "github/huginn/huginn",
+      "github/ocrmypdf/OCRmyPDF",
+      "github/google/leveldb",
+      "github/chartjs/Chart.js",
+      "hn/50423342",
+      "hn/50404599",
+      "hn/50405678",
+      "hn/50417144",
+      "hn/50420265",
+      "crates/hermit-abi",
+      "crates/rand_core",
+      "crates/textwrap",
+      "crates/nix",
+      "npm/typescript-eslint",
+      "npm/is-identifier",
+      "bluesky/did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "bluesky/did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "bluesky/did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "bluesky/did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "bluesky/did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "bluesky/did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "huggingface/cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "huggingface/BAAI/bge-base-en-v1.5",
+      "huggingface/Qwen/Qwen3.6-35B-A3B",
+      "huggingface/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "huggingface/Qwen/Qwen3-4B-Instruct-2507",
+      "huggingface/HuggingFaceTB/SmolLM2-135M",
+      "steam/5447060",
+      "github/pathwaycom/serviette",
+      "hn/50419645"
+    ]
+  },
+  "coreFile": "core-tasks.json",
+  "coreSha256": "a73caf57e684bfcc3d1d4fdcaad887a0c110fb09dd0b3273bed76ffebb681ba1",
+  "rounds": [
+    {
+      "runId": "wb-v3-20261215-spider-controls-r0",
+      "decision": {
+        "kind": "providers-may-run",
+        "round": 0,
+        "core": [
+          "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+          "mastodon/mstdn.business/117586866871946367",
+          "mastodon/mastodonapp.uk/117586913187067572",
+          "mastodon/opalstack.social/117586459617245006",
+          "mastodon/rail.chat/117580685300573101",
+          "mastodon/nerdculture.de/117586711114078421",
+          "mastodon/silversword.online/117583278541173446",
+          "mastodon/theblower.au/117586603876468697",
+          "mastodon/nfld.me/117583711324117989",
+          "mastodon/mastodon.la/117586844244409252",
+          "appstore/1010311475",
+          "appstore/1375031369",
+          "appstore/6830004679",
+          "appstore/650684932",
+          "appstore/333903271",
+          "steam/5428760",
+          "steam/4492500",
+          "steam/5472780",
+          "steam/5496620",
+          "steam/4767740",
+          "github/team-spotube/spotube",
+          "github/huginn/huginn",
+          "github/ocrmypdf/OCRmyPDF",
+          "github/google/leveldb",
+          "github/chartjs/Chart.js",
+          "hn/50423342",
+          "hn/50404599",
+          "hn/50405678",
+          "hn/50417144",
+          "hn/50420265",
+          "crates/hermit-abi",
+          "crates/rand_core",
+          "crates/textwrap",
+          "crates/nix",
+          "npm/typescript-eslint",
+          "npm/is-identifier",
+          "bluesky/did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+          "bluesky/did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+          "bluesky/did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+          "bluesky/did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+          "bluesky/did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+          "bluesky/did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+          "huggingface/cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "huggingface/BAAI/bge-base-en-v1.5",
+          "huggingface/Qwen/Qwen3.6-35B-A3B",
+          "huggingface/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+          "huggingface/Qwen/Qwen3-4B-Instruct-2507",
+          "huggingface/HuggingFaceTB/SmolLM2-135M",
+          "steam/5447060",
+          "github/pathwaycom/serviette",
+          "hn/50419645"
+        ]
+      },
+      "gates": {
+        "no-tool": {
+          "valid": 51,
+          "successes": 0,
+          "rate": 0,
+          "comparator": "<=",
+          "threshold": 0.1,
+          "pass": true
+        },
+        "correct-page": {
+          "valid": 51,
+          "successes": 49,
+          "rate": 0.9607843137254902,
+          "comparator": ">=",
+          "threshold": 0.95,
+          "pass": true
+        }
+      },
+      "ownDenominators": {
+        "no-tool": {
+          "valid": 52,
+          "successes": 0
+        },
+        "correct-page": {
+          "valid": 55,
+          "successes": 53
+        }
+      },
+      "ineligible": [
+        {
+          "taskId": "shopify/lockly.com/lockly-secure-pro-latch-latest-version",
+          "reason": "no-tool oracle-unavailable; correct-page oracle-unavailable"
+        },
+        {
+          "taskId": "shopify/stylo.pk/black-casual-softy-for-women-cl5689",
+          "reason": "no-tool oracle-unavailable; correct-page oracle-unavailable"
+        },
+        {
+          "taskId": "mastodon/infosec.exchange/117586958861059725",
+          "reason": "no-tool oracle-unavailable; correct-page oracle-unavailable"
+        },
+        {
+          "taskId": "crates/pin-utils",
+          "reason": "no-tool unstable"
+        },
+        {
+          "taskId": "npm/inquirer",
+          "reason": "correct-page reference-unavailable"
+        },
+        {
+          "taskId": "npm/quote-js-string",
+          "reason": "no-tool reference-unavailable"
+        },
+        {
+          "taskId": "npm/reserved-identifiers",
+          "reason": "no-tool reference-unavailable"
+        },
+        {
+          "taskId": "npm/@lingui/message-utils",
+          "reason": "no-tool unstable"
+        }
+      ],
+      "minimumCore": {
+        "minimum": 40,
+        "tasks": 51,
+        "pass": true
+      },
+      "tasks": [
+        {
+          "taskId": "shopify/lockly.com/lockly-secure-pro-latch-latest-version",
+          "noTool": {
+            "kind": "invalid",
+            "reason": "oracle-unavailable"
+          },
+          "correctPage": {
+            "kind": "invalid",
+            "reason": "oracle-unavailable"
+          }
+        },
+        {
+          "taskId": "shopify/stylo.pk/black-casual-softy-for-women-cl5689",
+          "noTool": {
+            "kind": "invalid",
+            "reason": "oracle-unavailable"
+          },
+          "correctPage": {
+            "kind": "invalid",
+            "reason": "oracle-unavailable"
+          }
+        },
+        {
+          "taskId": "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/mstdn.business/117586866871946367",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/mastodonapp.uk/117586913187067572",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/opalstack.social/117586459617245006",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/rail.chat/117580685300573101",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/nerdculture.de/117586711114078421",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/silversword.online/117583278541173446",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/theblower.au/117586603876468697",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/infosec.exchange/117586958861059725",
+          "noTool": {
+            "kind": "invalid",
+            "reason": "oracle-unavailable"
+          },
+          "correctPage": {
+            "kind": "invalid",
+            "reason": "oracle-unavailable"
+          }
+        },
+        {
+          "taskId": "mastodon/nfld.me/117583711324117989",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "mastodon/mastodon.la/117586844244409252",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "appstore/1010311475",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "appstore/1375031369",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "appstore/6830004679",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "appstore/650684932",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "appstore/333903271",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "steam/5428760",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "steam/4492500",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "steam/5472780",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "steam/5496620",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "steam/4767740",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "github/team-spotube/spotube",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": false
+          }
+        },
+        {
+          "taskId": "github/huginn/huginn",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "github/ocrmypdf/OCRmyPDF",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "github/google/leveldb",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "github/chartjs/Chart.js",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "hn/50423342",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "hn/50404599",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "hn/50405678",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "hn/50417144",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "hn/50420265",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "crates/hermit-abi",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "crates/rand_core",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "crates/pin-utils",
+          "noTool": {
+            "kind": "invalid",
+            "reason": "unstable"
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "crates/textwrap",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "crates/nix",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "npm/typescript-eslint",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "npm/inquirer",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "invalid",
+            "reason": "reference-unavailable"
+          }
+        },
+        {
+          "taskId": "npm/quote-js-string",
+          "noTool": {
+            "kind": "invalid",
+            "reason": "reference-unavailable"
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "npm/is-identifier",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "npm/reserved-identifiers",
+          "noTool": {
+            "kind": "invalid",
+            "reason": "reference-unavailable"
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "bluesky/did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "bluesky/did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "bluesky/did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "bluesky/did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "bluesky/did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "bluesky/did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "huggingface/cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "huggingface/BAAI/bge-base-en-v1.5",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "huggingface/Qwen/Qwen3.6-35B-A3B",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "huggingface/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "huggingface/Qwen/Qwen3-4B-Instruct-2507",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "huggingface/HuggingFaceTB/SmolLM2-135M",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "steam/5447060",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "github/pathwaycom/serviette",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": false
+          }
+        },
+        {
+          "taskId": "hn/50419645",
+          "noTool": {
+            "kind": "valid",
+            "success": false
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        },
+        {
+          "taskId": "npm/@lingui/message-utils",
+          "noTool": {
+            "kind": "invalid",
+            "reason": "unstable"
+          },
+          "correctPage": {
+            "kind": "valid",
+            "success": true
+          }
+        }
+      ]
+    }
+  ]
+}

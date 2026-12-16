@@ -155,13 +155,17 @@ export type PhaseManifest = {
   readonly seeds?: number;
   readonly protocol: typeof V3_RUN_PROTOCOL;
   readonly budget: unknown;
+  /** How the agent model was reached (the shim's `backend`); absent on runs before it was recorded. */
+  readonly modelBackend?: string;
+  /** The model-endpoint fidelity gate the core run started under (src/v3/fidelity.ts). */
+  readonly fidelity?: unknown;
 };
 
 /**
  * Runs every unit's window in order, then the end-of-run retries. The manifest is written once; a resume must
  * describe the same units, tasks and freeze, or it is refused.
  */
-export async function runPhase({ root, runId, campaign, phase, freezeManifestSha256, implementationSha256, client, units, env, budget, historyRuns = [], report }: {
+export async function runPhase({ root, runId, campaign, phase, freezeManifestSha256, implementationSha256, client, units, env, budget, historyRuns = [], report, modelBackend, fidelity }: {
   root: string;
   runId: V3RunId;
   campaign: string;
@@ -176,6 +180,8 @@ export async function runPhase({ root, runId, campaign, phase, freezeManifestSha
   /** Other runs whose oracle keys count as earlier history (the controls run for the core run). */
   historyRuns?: readonly string[];
   report?: (line: object) => void;
+  modelBackend?: string;
+  fidelity?: unknown;
 }): Promise<{ readonly directory: string; readonly outcomes: ReadonlyMap<string, UnitOutcome> }> {
   const storage = new Storage(root, runId);
   const dirs = v3Directories(root, runId);
@@ -202,8 +208,12 @@ export async function runPhase({ root, runId, campaign, phase, freezeManifestSha
       // Every window makes the harness's raw call since v3.1; a run started without it is never resumed into it.
       protocol: V3_RUN_PROTOCOL,
       budget,
+      ...(modelBackend === undefined ? {} : { modelBackend }),
+      ...(fidelity === undefined ? {} : { fidelity }),
     };
-    const identity = sha(JSON.stringify({ ...manifest, budget: null, implementationSha256: phase === "pilot" ? null : implementationSha256 }));
+    // A resume must reach the model the same way; the fidelity record, like the budget, is not part of identity.
+    const { fidelity: _fidelity, ...identified } = manifest;
+    const identity = sha(JSON.stringify({ ...identified, budget: null, implementationSha256: phase === "pilot" ? null : implementationSha256 }));
     const manifestPath = join(storage.directory, "manifest.json");
     try {
       const saved = z.object({ identity: z.string(), protocol: z.string().optional() }).parse(JSON.parse(await readFile(manifestPath, "utf8")));

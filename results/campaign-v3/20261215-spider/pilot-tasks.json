@@ -1,0 +1,1123 @@
+[
+  {
+    "task": {
+      "id": "shopify/chiikawamarket.jp/4570189213189",
+      "family": "shopify",
+      "site": "chiikawamarket.jp",
+      "instruction": "Read this Shopify store product page and return one JSON object with exactly these fields. \"title\" (a JSON string): the product's title; \"vendor\" (a JSON string): the product's vendor or brand name; \"sku\" (a JSON string, exactly as written): the SKU of the product's first variant. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://chiikawamarket.jp/products/4570189213189",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text"
+        },
+        {
+          "name": "vendor",
+          "kind": "text"
+        },
+        {
+          "name": "sku",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "shopify",
+    "entityId": "chiikawamarket.jp/4570189213189",
+    "operator": "chiikawamarket.jp",
+    "stack": "shopify",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "title",
+      "vendor",
+      "sku"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "title",
+        "value": "ちいかわ ファーハット Fluffy Time（トリオ） ホワイト"
+      },
+      {
+        "kind": "text",
+        "name": "vendor",
+        "value": "トーキング"
+      },
+      {
+        "kind": "identifier",
+        "name": "sku",
+        "value": "4570189213189"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "shopify/limelight.pk/r194801-fre-091",
+      "family": "shopify",
+      "site": "limelight.pk",
+      "instruction": "Read this Shopify store product page and return one JSON object with exactly these fields. \"title\" (a JSON string): the product's title; \"options\" (a JSON array of strings): the names of the product's options (the option names, not their values); \"sku\" (a JSON string, exactly as written): the SKU of the product's first variant. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://limelight.pk/products/r194801-fre-091",
+      "redirectTargets": [
+        "https://www.limelight.pk/products/r194801-fre-091"
+      ],
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text"
+        },
+        {
+          "name": "options",
+          "kind": "text-set"
+        },
+        {
+          "name": "sku",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "shopify",
+    "entityId": "limelight.pk/r194801-fre-091",
+    "operator": "limelight.pk",
+    "stack": "shopify",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "title",
+      "options",
+      "sku"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "title",
+        "value": "Woolen Jacquard Sweater"
+      },
+      {
+        "kind": "text-set",
+        "name": "options",
+        "items": [
+          "SIZE"
+        ]
+      },
+      {
+        "kind": "identifier",
+        "name": "sku",
+        "value": "R194801-FRE-091"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "mastodon/skastodon.com/117583231739831030",
+      "family": "mastodon",
+      "site": "skastodon.com",
+      "instruction": "Read this Mastodon post page and return one JSON object with exactly these fields. \"display_name\" (a JSON string): the display name of the post's author; \"username\" (a JSON string, exactly as written): the author's username, without the leading \"@\" and without the server name; \"posted\" (a JSON string in the form YYYY-MM-DD): the date the post was published, as the page shows it. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://skastodon.com/@arcanasphere/117583231739831030",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text"
+        },
+        {
+          "name": "username",
+          "kind": "identifier"
+        },
+        {
+          "name": "posted",
+          "kind": "date"
+        }
+      ]
+    },
+    "source": "mastodon",
+    "entityId": "skastodon.com/117583231739831030",
+    "operator": "skastodon.com",
+    "stack": "mastodon",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "display-name",
+      "username",
+      "posted"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "display-name",
+        "value": "Arcanasphere (Andrew Glyph)"
+      },
+      {
+        "kind": "identifier",
+        "name": "username",
+        "value": "arcanasphere",
+        "forms": [
+          "@arcanasphere",
+          "@arcanasphere@skastodon.com"
+        ]
+      },
+      {
+        "kind": "date",
+        "name": "posted",
+        "value": "2026-11-08",
+        "forms": [
+          "Nov 08, 2026, 10:42 PM"
+        ]
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "family": "mastodon",
+      "site": "mastodon.hosnet.fr",
+      "instruction": "Read this Mastodon post page and return one JSON object with exactly these fields. \"display_name\" (a JSON string): the display name of the post's author; \"username\" (a JSON string, exactly as written): the author's username, without the leading \"@\" and without the server name; \"posted\" (a JSON string in the form YYYY-MM-DD): the date the post was published, as the page shows it. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://mastodon.hosnet.fr/@man_alive/116368160464870280",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text"
+        },
+        {
+          "name": "username",
+          "kind": "identifier"
+        },
+        {
+          "name": "posted",
+          "kind": "date"
+        }
+      ]
+    },
+    "source": "mastodon",
+    "entityId": "mastodon.hosnet.fr/116368160464870280",
+    "operator": "mastodon.hosnet.fr",
+    "stack": "mastodon",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "display-name",
+      "username",
+      "posted"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "display-name",
+        "value": "Chris"
+      },
+      {
+        "kind": "identifier",
+        "name": "username",
+        "value": "man_alive",
+        "forms": [
+          "@man_alive",
+          "@man_alive@mastodon.hosnet.fr"
+        ]
+      },
+      {
+        "kind": "date",
+        "name": "posted",
+        "value": "2026-04-08",
+        "forms": [
+          "Apr 08, 2026, 08:33 AM"
+        ]
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "appstore/288419283",
+      "family": "appstore",
+      "site": "apple",
+      "instruction": "Read this Apple App Store app page and return one JSON object with exactly these fields. \"version\" (a JSON string, exactly as written): the app's current version number, without the word \"Version\"; \"seller\" (a JSON string): the name of the app's seller; \"genre\" (a JSON string): the app's primary category. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://apps.apple.com/us/app/id288419283",
+      "redirectTargets": [
+        "https://apps.apple.com/us/app/radarscope/id288419283"
+      ],
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier"
+        },
+        {
+          "name": "seller",
+          "kind": "text"
+        },
+        {
+          "name": "genre",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "appstore",
+    "entityId": "288419283",
+    "operator": "apple",
+    "stack": "appstore",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "version",
+      "seller",
+      "genre"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "version",
+        "value": "5.7.3",
+        "forms": [
+          "Version 5.7.3"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "seller",
+        "value": "Base Velocity, LLC"
+      },
+      {
+        "kind": "text",
+        "name": "genre",
+        "value": "Weather"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "appstore/6756442328",
+      "family": "appstore",
+      "site": "apple",
+      "instruction": "Read this Apple App Store app page and return one JSON object with exactly these fields. \"version\" (a JSON string, exactly as written): the app's current version number, without the word \"Version\"; \"seller\" (a JSON string): the name of the app's seller; \"genre\" (a JSON string): the app's primary category. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://apps.apple.com/us/app/id6756442328",
+      "redirectTargets": [
+        "https://apps.apple.com/us/app/instants-an-instagram-app/id6756442328"
+      ],
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier"
+        },
+        {
+          "name": "seller",
+          "kind": "text"
+        },
+        {
+          "name": "genre",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "appstore",
+    "entityId": "6756442328",
+    "operator": "apple",
+    "stack": "appstore",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "version",
+      "seller",
+      "genre"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "version",
+        "value": "454.0",
+        "forms": [
+          "Version 454.0"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "seller",
+        "value": "Instagram, Inc."
+      },
+      {
+        "kind": "text",
+        "name": "genre",
+        "value": "Social Networking"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "steam/4863540",
+      "family": "steam",
+      "site": "valve",
+      "instruction": "Read this Steam store game page and return one JSON object with exactly these fields. \"developer\" (a JSON string): the game's developer; \"publisher\" (a JSON string): the game's publisher; \"released\" (a JSON string in the form YYYY-MM-DD): the game's release date. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://store.steampowered.com/app/4863540/",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text"
+        },
+        {
+          "name": "publisher",
+          "kind": "text"
+        },
+        {
+          "name": "released",
+          "kind": "date"
+        }
+      ]
+    },
+    "source": "steam",
+    "entityId": "4863540",
+    "operator": "valve",
+    "stack": "steam",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "developer",
+      "publisher",
+      "released"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "developer",
+        "value": "Team Waku Waku"
+      },
+      {
+        "kind": "text",
+        "name": "publisher",
+        "value": "Team Waku Waku"
+      },
+      {
+        "kind": "date",
+        "name": "released",
+        "value": "2026-11-09"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "steam/2869560",
+      "family": "steam",
+      "site": "valve",
+      "instruction": "Read this Steam store game page and return one JSON object with exactly these fields. \"developer\" (a JSON string): the game's developer; \"publisher\" (a JSON string): the game's publisher; \"released\" (a JSON string in the form YYYY-MM-DD): the game's release date. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://store.steampowered.com/app/2869560/",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text"
+        },
+        {
+          "name": "publisher",
+          "kind": "text"
+        },
+        {
+          "name": "released",
+          "kind": "date"
+        }
+      ]
+    },
+    "source": "steam",
+    "entityId": "2869560",
+    "operator": "valve",
+    "stack": "steam",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "developer",
+      "publisher",
+      "released"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "developer",
+        "value": "TomoToro"
+      },
+      {
+        "kind": "text",
+        "name": "publisher",
+        "value": "TomoToro"
+      },
+      {
+        "kind": "date",
+        "name": "released",
+        "value": "2026-11-09"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "github/sxyazi/yazi",
+      "family": "github",
+      "site": "github",
+      "instruction": "Read this GitHub repository page and return one JSON object with exactly these fields. \"release\" (a JSON string, exactly as written): the tag name of the repository's latest release (the tag itself, not the release title); \"license\" (a JSON string, exactly as written): the repository's license, as its SPDX license identifier without the word \"license\"; \"language\" (a JSON string): the repository's primary programming language. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://github.com/sxyazi/yazi",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier"
+        },
+        {
+          "name": "license",
+          "kind": "identifier"
+        },
+        {
+          "name": "language",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "github",
+    "entityId": "sxyazi/yazi",
+    "operator": "github",
+    "stack": "github",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "release",
+      "license",
+      "language"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "release",
+        "value": "v26.9.1",
+        "variants": [
+          "26.9.1"
+        ]
+      },
+      {
+        "kind": "identifier",
+        "name": "license",
+        "value": "MIT",
+        "forms": [
+          "MIT license"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "language",
+        "value": "Rust"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "github/animate-css/animate.css",
+      "family": "github",
+      "site": "github",
+      "instruction": "Read this GitHub repository page and return one JSON object with exactly these fields. \"release\" (a JSON string, exactly as written): the tag name of the repository's latest release (the tag itself, not the release title); \"language\" (a JSON string): the repository's primary programming language; \"description\" (a JSON string): the repository's description. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://github.com/animate-css/animate.css",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier"
+        },
+        {
+          "name": "language",
+          "kind": "text"
+        },
+        {
+          "name": "description",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "github",
+    "entityId": "animate-css/animate.css",
+    "operator": "github",
+    "stack": "github",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "release",
+      "language",
+      "description"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "release",
+        "value": "v4.1.1",
+        "variants": [
+          "4.1.1"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "language",
+        "value": "CSS"
+      },
+      {
+        "kind": "text",
+        "name": "description",
+        "value": "🍿 A cross-browser library of CSS animations. As easy to use as an easy thing."
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "hn/50416263",
+      "family": "hn",
+      "site": "ycombinator",
+      "instruction": "Read this Hacker News item page and return one JSON object with exactly these fields. \"title\" (a JSON string): the story's title; \"author\" (a JSON string, exactly as written): the username of the account that submitted the story; \"site\" (a JSON string): the domain of the linked site, bare: no scheme, no \"www.\" and no path. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://news.ycombinator.com/item?id=50416263",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text"
+        },
+        {
+          "name": "author",
+          "kind": "identifier"
+        },
+        {
+          "name": "site",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "hn",
+    "entityId": "50416263",
+    "operator": "ycombinator",
+    "stack": "hn",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "title",
+      "author",
+      "site"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "title",
+        "value": "Fishermen find Royal Caribbean cruise ship employee in water 20 miles off coast"
+      },
+      {
+        "kind": "identifier",
+        "name": "author",
+        "value": "tosh"
+      },
+      {
+        "kind": "text",
+        "name": "site",
+        "value": "cbsnews.com",
+        "forms": [
+          "cbsnews.com/losangeles"
+        ]
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "hn/50414215",
+      "family": "hn",
+      "site": "ycombinator",
+      "instruction": "Read this Hacker News item page and return one JSON object with exactly these fields. \"title\" (a JSON string): the story's title; \"author\" (a JSON string, exactly as written): the username of the account that submitted the story; \"site\" (a JSON string): the domain of the linked site, bare: no scheme, no \"www.\" and no path. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://news.ycombinator.com/item?id=50414215",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text"
+        },
+        {
+          "name": "author",
+          "kind": "identifier"
+        },
+        {
+          "name": "site",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "hn",
+    "entityId": "50414215",
+    "operator": "ycombinator",
+    "stack": "hn",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "title",
+      "author",
+      "site"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "title",
+        "value": "From Infocom to 80 Days: An oral history of text games and interactive fiction"
+      },
+      {
+        "kind": "identifier",
+        "name": "author",
+        "value": "fanf2"
+      },
+      {
+        "kind": "text",
+        "name": "site",
+        "value": "arstechnica.com",
+        "forms": [
+          "arstechnica.com/gaming"
+        ]
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "crates/portable-atomic",
+      "family": "crates",
+      "site": "rust-foundation",
+      "instruction": "Read this crates.io crate page and return one JSON object with exactly these fields. \"version\" (a JSON string, exactly as written): the crate's current version number, without a leading \"v\"; \"description\" (a JSON string): the crate's description; \"license\" (a JSON string, exactly as written): the crate's license, as an SPDX license expression. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://crates.io/crates/portable-atomic",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier"
+        },
+        {
+          "name": "description",
+          "kind": "text"
+        },
+        {
+          "name": "license",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "crates",
+    "entityId": "portable-atomic",
+    "operator": "rust-foundation",
+    "stack": "crates",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "version",
+      "description",
+      "license"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "version",
+        "value": "1.15.0",
+        "forms": [
+          "v1.15.0"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "description",
+        "value": "Portable atomic types including support for 128-bit atomics, atomic float, etc."
+      },
+      {
+        "kind": "identifier",
+        "name": "license",
+        "value": "Apache-2.0 OR MIT"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "crates/rustls-pki-types",
+      "family": "crates",
+      "site": "rust-foundation",
+      "instruction": "Read this crates.io crate page and return one JSON object with exactly these fields. \"version\" (a JSON string, exactly as written): the crate's current version number, without a leading \"v\"; \"description\" (a JSON string): the crate's description; \"license\" (a JSON string, exactly as written): the crate's license, as an SPDX license expression. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://crates.io/crates/rustls-pki-types",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier"
+        },
+        {
+          "name": "description",
+          "kind": "text"
+        },
+        {
+          "name": "license",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "crates",
+    "entityId": "rustls-pki-types",
+    "operator": "rust-foundation",
+    "stack": "crates",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "version",
+      "description",
+      "license"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "version",
+        "value": "1.15.1",
+        "forms": [
+          "v1.15.1"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "description",
+        "value": "Shared types for the rustls PKI ecosystem"
+      },
+      {
+        "kind": "identifier",
+        "name": "license",
+        "value": "MIT OR Apache-2.0"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "npm/@babel/parser",
+      "family": "npm",
+      "site": "npm",
+      "instruction": "Read this npm package page and return one JSON object with exactly these fields. \"version\" (a JSON string, exactly as written): the package's latest version number; \"description\" (a JSON string): the package's description; \"license\" (a JSON string, exactly as written): the package's license, as its SPDX license identifier. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://www.npmjs.com/package/@babel/parser",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier"
+        },
+        {
+          "name": "description",
+          "kind": "text"
+        },
+        {
+          "name": "license",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "npm",
+    "entityId": "@babel/parser",
+    "operator": "npm",
+    "stack": "npm",
+    "label": "protected",
+    "group": "dev",
+    "keyNames": [
+      "version",
+      "description",
+      "license"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "version",
+        "value": "8.1.0"
+      },
+      {
+        "kind": "text",
+        "name": "description",
+        "value": "A JavaScript parser"
+      },
+      {
+        "kind": "identifier",
+        "name": "license",
+        "value": "MIT"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "npm/@webassemblyjs/ast",
+      "family": "npm",
+      "site": "npm",
+      "instruction": "Read this npm package page and return one JSON object with exactly these fields. \"version\" (a JSON string, exactly as written): the package's latest version number; \"description\" (a JSON string): the package's description; \"license\" (a JSON string, exactly as written): the package's license, as its SPDX license identifier. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://www.npmjs.com/package/@webassemblyjs/ast",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier"
+        },
+        {
+          "name": "description",
+          "kind": "text"
+        },
+        {
+          "name": "license",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "npm",
+    "entityId": "@webassemblyjs/ast",
+    "operator": "npm",
+    "stack": "npm",
+    "label": "protected",
+    "group": "dev",
+    "keyNames": [
+      "version",
+      "description",
+      "license"
+    ],
+    "screeningKey": [
+      {
+        "kind": "identifier",
+        "name": "version",
+        "value": "1.14.1"
+      },
+      {
+        "kind": "text",
+        "name": "description",
+        "value": "AST utils for webassemblyjs"
+      },
+      {
+        "kind": "identifier",
+        "name": "license",
+        "value": "MIT"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "family": "bluesky",
+      "site": "bluesky",
+      "instruction": "Read this Bluesky post page and return one JSON object with exactly these fields. \"display_name\" (a JSON string): the display name of the post's author; \"handle\" (a JSON string, exactly as written): the author's handle, without the leading \"@\"; \"post\" (a JSON string): the full text of the post. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://bsky.app/profile/fiveminutenews.bsky.social/post/3mztslhuahc2o",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text"
+        },
+        {
+          "name": "handle",
+          "kind": "identifier"
+        },
+        {
+          "name": "post",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "bluesky",
+    "entityId": "did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+    "operator": "bluesky",
+    "stack": "bluesky",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "display-name",
+      "handle",
+      "post"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "display-name",
+        "value": "FIVE MINUTE NEWS"
+      },
+      {
+        "kind": "identifier",
+        "name": "handle",
+        "value": "fiveminutenews.bsky.social",
+        "forms": [
+          "@fiveminutenews.bsky.social"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "post",
+        "value": "NAACP President on the Mississippi Senate Race as Count Continues, with Democrat Colom just ahead.\nyoutu.be/tyNQCpY9duA"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "family": "bluesky",
+      "site": "bluesky",
+      "instruction": "Read this Bluesky post page and return one JSON object with exactly these fields. \"display_name\" (a JSON string): the display name of the post's author; \"handle\" (a JSON string, exactly as written): the author's handle, without the leading \"@\"; \"post\" (a JSON string): the full text of the post. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://bsky.app/profile/greerjacksonfood.bsky.social/post/3mzsrpaquk22r",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text"
+        },
+        {
+          "name": "handle",
+          "kind": "identifier"
+        },
+        {
+          "name": "post",
+          "kind": "text"
+        }
+      ]
+    },
+    "source": "bluesky",
+    "entityId": "did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+    "operator": "bluesky",
+    "stack": "bluesky",
+    "label": "js",
+    "group": "dev",
+    "keyNames": [
+      "display-name",
+      "handle",
+      "post"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "display-name",
+        "value": "Greer Jackson Food"
+      },
+      {
+        "kind": "identifier",
+        "name": "handle",
+        "value": "greerjacksonfood.bsky.social",
+        "forms": [
+          "@greerjacksonfood.bsky.social"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "post",
+        "value": "Somebody made me mad. So I decided to write about joy.\ngreerjacksonbooks.substack.com/p/joyfinding\n\n#joy #blackhomecraft #Sunday #presentmoment"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "huggingface/FacebookAI/xlm-roberta-base",
+      "family": "huggingface",
+      "site": "huggingface",
+      "instruction": "Read this Hugging Face model page and return one JSON object with exactly these fields. \"task\" (a JSON string): the model's task (its pipeline tag); \"library\" (a JSON string): the library the model is for; \"license\" (a JSON string, exactly as written): the model's license identifier. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text"
+        },
+        {
+          "name": "library",
+          "kind": "text"
+        },
+        {
+          "name": "license",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "huggingface",
+    "entityId": "FacebookAI/xlm-roberta-base",
+    "operator": "huggingface",
+    "stack": "huggingface",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "task",
+      "library",
+      "license"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "task",
+        "value": "fill mask",
+        "forms": [
+          "Fill-Mask"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "library",
+        "value": "transformers"
+      },
+      {
+        "kind": "identifier",
+        "name": "license",
+        "value": "mit"
+      }
+    ],
+    "replacedFields": []
+  },
+  {
+    "task": {
+      "id": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "family": "huggingface",
+      "site": "huggingface",
+      "instruction": "Read this Hugging Face model page and return one JSON object with exactly these fields. \"task\" (a JSON string): the model's task (its pipeline tag); \"library\" (a JSON string): the library the model is for; \"license\" (a JSON string, exactly as written): the model's license identifier. Give bare values, not the page's labels around them. Use null for a field the page does not show.",
+      "pageUrl": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "redirectTargets": [],
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text"
+        },
+        {
+          "name": "library",
+          "kind": "text"
+        },
+        {
+          "name": "license",
+          "kind": "identifier"
+        }
+      ]
+    },
+    "source": "huggingface",
+    "entityId": "cross-encoder/ms-marco-MiniLM-L4-v2",
+    "operator": "huggingface",
+    "stack": "huggingface",
+    "label": "static",
+    "group": "dev",
+    "keyNames": [
+      "task",
+      "library",
+      "license"
+    ],
+    "screeningKey": [
+      {
+        "kind": "text",
+        "name": "task",
+        "value": "text ranking",
+        "forms": [
+          "Text Ranking"
+        ]
+      },
+      {
+        "kind": "text",
+        "name": "library",
+        "value": "sentence-transformers"
+      },
+      {
+        "kind": "identifier",
+        "name": "license",
+        "value": "apache-2.0"
+      }
+    ],
+    "replacedFields": []
+  }
+]

@@ -1,0 +1,551 @@
+{
+  "identity": "73103d0377b411305224d2f9f56fdcb96d08a96a621fd4b93d86ae3822751b91",
+  "profile": "v3",
+  "runId": "wb-v3-20261215-spider-core",
+  "campaign": "20261215-spider",
+  "phase": "core",
+  "freezeManifestSha256": "24835c41b56c334d83d774e026477c90e42a1cc959afe936ac8ae9538656448f",
+  "implementationSha256": "e6aab204fed04227107c5068411ee6ca63c0d65be69dc170641dd59e5da45b1d",
+  "seed": "v3-draw-20261109",
+  "client": "wdb-1",
+  "limits": {
+    "providerCalls": 2,
+    "physicalCallsPerTask": 2,
+    "taskDeadlineMs": 120000,
+    "readMorePageBytes": 32000,
+    "readingBudgetBytes": 256000,
+    "readMoreCalls": 8,
+    "modelTurns": 11,
+    "maxTokens": 4096,
+    "modelRetries": 2,
+    "maxPagesPerResult": 999,
+    "maxAssistantMessageBytes": 16384
+  },
+  "modelAllowanceUsd": 14.12,
+  "systemPromptSha256": "5205b1462b1e8e0e82634afdd67587981436c91b8b8366f2ebf273414ffba4df",
+  "toolsSha256": "d0ed45e839252da8e64ebed781b27718731ed285a4c17eb2ee3538b7b8cf9296",
+  "units": [
+    {
+      "taskId": "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/mstdn.business/117586866871946367",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/mastodonapp.uk/117586913187067572",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/opalstack.social/117586459617245006",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/rail.chat/117580685300573101",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/nerdculture.de/117586711114078421",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/silversword.online/117583278541173446",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/theblower.au/117586603876468697",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/nfld.me/117583711324117989",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/mastodon.la/117586844244409252",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/1010311475",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/1375031369",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/6830004679",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/650684932",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/333903271",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5428760",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/4492500",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5472780",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5496620",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/4767740",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "github/team-spotube/spotube",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "github/huginn/huginn",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "github/ocrmypdf/OCRmyPDF",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "github/google/leveldb",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "github/chartjs/Chart.js",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50423342",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50404599",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50405678",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50417144",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50420265",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/hermit-abi",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/rand_core",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/textwrap",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/nix",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/typescript-eslint",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/is-identifier",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/BAAI/bge-base-en-v1.5",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3.6-35B-A3B",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3-4B-Instruct-2507",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/HuggingFaceTB/SmolLM2-135M",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5447060",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "github/pathwaycom/serviette",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50419645",
+      "subject": "providers",
+      "providers": [
+        "spider",
+        "spider@recommended"
+      ]
+    }
+  ],
+  "seeds": 3,
+  "protocol": "v3.1-raw",
+  "budget": [
+    {
+      "kind": "run",
+      "provider": "spider",
+      "runId": "wb-v3-20261215-spider-core",
+      "lanes": [
+        {
+          "lane": "default",
+          "maxCallUsd": 0.02,
+          "recommended": null
+        },
+        {
+          "lane": "recommended",
+          "maxCallUsd": 0.02,
+          "recommended": {
+            "provider": "spider",
+            "lane": "recommended",
+            "readAt": "2026-12-15",
+            "request": {
+              "readability": true
+            },
+            "maxCallUsd": {
+              "usd": 0.02,
+              "note": "Same 200-credit bound as the default lane. The docs list no surcharge for readability; Spider bills by compute and bandwidth, and costs.total_cost reports the real amount."
+            },
+            "why": "Spider's scrape docs give one setting for LLM input beyond the default lane: readability, which the API reference says 'may drastically improve the content for LLM usage' (off by default). The quickstart body, url plus return_format markdown, is the default lane, and request already defaults to smart (HTTP first, a browser only when the page needs it). Chosen from the docs on 2026-12-15, before any Spider v3 call.",
+            "conditional": [
+              "stealth: true only after consistent 403s or challenge pages, and it adds credit cost",
+              "request: browser only for pages that need JavaScript; smart already escalates",
+              "metadata: true adds title and description fields the harness's adapter does not read",
+              "wait_for only applies to browser and smart requests; its default waits for an idle network"
+            ],
+            "sources": [
+              "https://spider.cloud/docs/api",
+              "https://spider.cloud/llms.txt",
+              "https://spider.cloud/llms-full.txt"
+            ],
+            "sha256": "864d6dcdfab68bdb5d2820d955c718b4b9f340d02b5a23afbabe2075709c3dd6"
+          }
+        }
+      ],
+      "maxCallUsd": 0.02,
+      "needUsd": 4.08,
+      "runCapUsd": 4.08,
+      "usableUsd": 10,
+      "spentUsd": 0.026814528077533338,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 204,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "credits",
+        "usable": 100000,
+        "perCall": 200
+      },
+      "since": "2026-12-15T17:40:00Z"
+    }
+  ],
+  "modelBackend": "claude-cli",
+  "fidelity": {
+    "pass": true,
+    "modelBackend": "claude-cli",
+    "against": {
+      "campaign": "20261125c",
+      "runId": "wb-v3-20261125c-controls-r0"
+    },
+    "ours": {
+      "campaign": "20261215-spider",
+      "runId": "wb-v3-20261215-spider-controls-r0",
+      "gatesPass": true
+    },
+    "rule": "For each control, the paired difference (this campaign minus the posted campaign, on tasks both graded) has a 95% operator-clustered bootstrap interval containing 0, and this campaign's control gates pass.",
+    "controls": [
+      {
+        "control": "no-tool",
+        "ours": {
+          "valid": 52,
+          "successes": 0
+        },
+        "posted": {
+          "valid": 59,
+          "successes": 0
+        },
+        "pairedTasks": 52,
+        "difference": 0,
+        "ci": [
+          0,
+          0
+        ],
+        "withinInterval": true
+      },
+      {
+        "control": "correct-page",
+        "ours": {
+          "valid": 55,
+          "successes": 53
+        },
+        "posted": {
+          "valid": 59,
+          "successes": 58
+        },
+        "pairedTasks": 55,
+        "difference": -0.01818181818181818,
+        "ci": [
+          -0.05660377358490566,
+          0
+        ],
+        "withinInterval": true
+      }
+    ]
+  }
+}

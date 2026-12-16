@@ -1,0 +1,709 @@
+{
+  "campaign": "20261215-spider",
+  "phase": "core",
+  "frozenCore": 51,
+  "eligible": {
+    "tasks": 45,
+    "operatorClusters": 14,
+    "platformClusters": 8
+  },
+  "gate85": {
+    "eligibleShare": 0.8823529411764706,
+    "pass": true
+  },
+  "providers": {
+    "complete": [
+      "spider"
+    ],
+    "incomplete": []
+  },
+  "headline": [
+    {
+      "provider": "spider",
+      "allFields": {
+        "successes": 23,
+        "tasks": 45,
+        "rate": 0.5111111111111111,
+        "operatorCi": [
+          0.16666666666666666,
+          0.8064826302729523
+        ],
+        "platformCi": [
+          0.17391304347826086,
+          0.8636363636363636
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 30.222222222222218,
+        "tasks": 45,
+        "rate": 0.6716049382716048,
+        "operatorCi": [
+          0.4227642276422765,
+          0.8867521367521368
+        ],
+        "platformCi": [
+          0.4312169312169311,
+          0.9090909090909091
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 149,
+          "tasks": 222,
+          "rate": 0.6711711711711712
+        },
+        "identifier": {
+          "successes": 105,
+          "tasks": 147,
+          "rate": 0.7142857142857143
+        },
+        "date": {
+          "successes": 18,
+          "tasks": 36,
+          "rate": 0.5
+        },
+        "text-set": {
+          "successes": 0,
+          "tasks": 0,
+          "rate": null
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 22,
+          "tasks": 45,
+          "rate": 0.4888888888888889
+        },
+        "fields": {
+          "successes": 94,
+          "tasks": 135,
+          "rate": 0.6962962962962963
+        }
+      },
+      "tier": "top"
+    }
+  ],
+  "leader": "spider",
+  "gaps": [],
+  "labels": [
+    {
+      "label": "static",
+      "view": {
+        "tasks": 25,
+        "operators": 5,
+        "stacks": [
+          "appstore",
+          "bluesky",
+          "hn",
+          "huggingface",
+          "steam"
+        ],
+        "largestOperator": {
+          "operator": "huggingface:huggingface",
+          "tasks": 6,
+          "share": 0.24
+        },
+        "passes": false
+      },
+      "platforms": 5,
+      "labelDriftLeftOut": 0,
+      "inference": "counts-only",
+      "providers": [
+        {
+          "provider": "spider",
+          "successes": 22,
+          "tasks": 25,
+          "rate": 0.88,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        }
+      ],
+      "gaps": [],
+      "spread": {
+        "value": null,
+        "operatorCi": [
+          null,
+          null
+        ],
+        "platformCi": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "label": "js",
+      "view": {
+        "tasks": 20,
+        "operators": 10,
+        "stacks": [
+          "bluesky",
+          "crates",
+          "github",
+          "mastodon"
+        ],
+        "largestOperator": {
+          "operator": "github:github",
+          "tasks": 6,
+          "share": 0.3
+        },
+        "passes": true
+      },
+      "platforms": 4,
+      "labelDriftLeftOut": 0,
+      "inference": "intervals",
+      "providers": [
+        {
+          "provider": "spider",
+          "successes": 1,
+          "tasks": 20,
+          "rate": 0.05,
+          "operatorCi": [
+            0,
+            0.2
+          ],
+          "platformCi": [
+            0,
+            0.12
+          ]
+        }
+      ],
+      "gaps": [],
+      "spread": {
+        "value": null,
+        "operatorCi": [
+          null,
+          null
+        ],
+        "platformCi": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "label": "protected",
+      "view": {
+        "tasks": 0,
+        "operators": 0,
+        "stacks": [],
+        "largestOperator": null,
+        "passes": false
+      },
+      "platforms": 0,
+      "labelDriftLeftOut": 0,
+      "inference": "counts-only",
+      "providers": [
+        {
+          "provider": "spider",
+          "successes": 0,
+          "tasks": 0,
+          "rate": null,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        }
+      ],
+      "gaps": [],
+      "spread": {
+        "value": null,
+        "operatorCi": [
+          null,
+          null
+        ],
+        "platformCi": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "exclusions": {
+    "windows": [
+      {
+        "category": "unstable",
+        "total": 2,
+        "bySource": {
+          "hn": 1,
+          "npm": 1
+        },
+        "byLabel": {
+          "protected": 1,
+          "static": 1
+        }
+      },
+      {
+        "category": "page-lag",
+        "total": 1,
+        "bySource": {
+          "mastodon": 1
+        },
+        "byLabel": {
+          "js": 1
+        }
+      },
+      {
+        "category": "reference-unavailable",
+        "total": 1,
+        "bySource": {
+          "npm": 1
+        },
+        "byLabel": {
+          "protected": 1
+        }
+      },
+      {
+        "category": "oracle-unavailable",
+        "total": 2,
+        "bySource": {
+          "mastodon": 1,
+          "shopify": 1
+        },
+        "byLabel": {
+          "js": 2
+        }
+      },
+      {
+        "category": "window-interrupted",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      }
+    ],
+    "labelDrift": {
+      "total": 0,
+      "bySource": {},
+      "byLabel": {}
+    },
+    "staleContent": {
+      "total": 0,
+      "bySource": {},
+      "byLabel": {},
+      "byProvider": {}
+    }
+  },
+  "controls": [
+    {
+      "control": "no-tool",
+      "admitted": 59,
+      "valid": 52,
+      "excluded": {
+        "oracle-unavailable": 3,
+        "reference-unavailable": 2,
+        "unstable": 2
+      },
+      "missing": 0,
+      "score": {
+        "successes": 0,
+        "tasks": 52,
+        "rate": 0
+      },
+      "bothValid": {
+        "successes": 0,
+        "tasks": 51,
+        "rate": 0
+      },
+      "gate": {
+        "comparator": "<=",
+        "threshold": 0.1,
+        "meets": true,
+        "everyTaskValid": false
+      },
+      "onEligible": {
+        "successes": 0,
+        "tasks": 45,
+        "rate": 0
+      }
+    },
+    {
+      "control": "correct-page",
+      "admitted": 59,
+      "valid": 55,
+      "excluded": {
+        "oracle-unavailable": 3,
+        "reference-unavailable": 1
+      },
+      "missing": 0,
+      "score": {
+        "successes": 53,
+        "tasks": 55,
+        "rate": 0.9636363636363636
+      },
+      "bothValid": {
+        "successes": 49,
+        "tasks": 51,
+        "rate": 0.9607843137254902
+      },
+      "gate": {
+        "comparator": ">=",
+        "threshold": 0.95,
+        "meets": true,
+        "everyTaskValid": false
+      },
+      "onEligible": {
+        "successes": 43,
+        "tasks": 45,
+        "rate": 0.9555555555555556
+      }
+    }
+  ],
+  "freeze": {
+    "replacements": [],
+    "replacedFields": []
+  },
+  "notRanked": [],
+  "held": [],
+  "notRun": [],
+  "fairness": {
+    "eligibleTasks": 45,
+    "rawTasks": 45,
+    "agentRuns": 3,
+    "rawMode": "harness-call",
+    "entries": [
+      {
+        "provider": "spider",
+        "lane": "default",
+        "status": {
+          "kind": "complete"
+        },
+        "agentStatus": {
+          "kind": "complete"
+        },
+        "covered": 45,
+        "agentCovered": 45,
+        "raw": {
+          "successes": 22,
+          "tasks": 45,
+          "rate": 0.4888888888888889,
+          "notApplicable": 0
+        },
+        "agent": {
+          "mean": 0.5111111111111111,
+          "runs": [
+            {
+              "seed": 1,
+              "score": {
+                "successes": 23,
+                "tasks": 45,
+                "rate": 0.5111111111111111
+              }
+            },
+            {
+              "seed": 2,
+              "score": {
+                "successes": 23,
+                "tasks": 45,
+                "rate": 0.5111111111111111
+              }
+            },
+            {
+              "seed": 3,
+              "score": {
+                "successes": 23,
+                "tasks": 45,
+                "rate": 0.5111111111111111
+              }
+            }
+          ],
+          "min": 0.5111111111111111,
+          "max": 0.5111111111111111,
+          "sd": 0
+        },
+        "latency": {
+          "calls": 45,
+          "p50Ms": 1116.3732080000918,
+          "p95Ms": 2563.215891800004
+        },
+        "errors": {
+          "calls": 45,
+          "failed": 0,
+          "rate": 0,
+          "byClass": {}
+        },
+        "cost": {
+          "rawUsd": 0.01632092961325,
+          "totalUsd": 0.016320929613250004,
+          "physicalCalls": 45,
+          "interruptedCalls": 0,
+          "perSolvedRaw": 0.0007418604369659091,
+          "perSolvedAgent": 0.0007096056353586959
+        }
+      },
+      {
+        "provider": "spider",
+        "lane": "recommended",
+        "status": {
+          "kind": "complete"
+        },
+        "agentStatus": {
+          "kind": "complete"
+        },
+        "covered": 45,
+        "agentCovered": 45,
+        "raw": {
+          "successes": 9,
+          "tasks": 45,
+          "rate": 0.2,
+          "notApplicable": 0
+        },
+        "agent": {
+          "mean": 0.2222222222222222,
+          "runs": [
+            {
+              "seed": 1,
+              "score": {
+                "successes": 10,
+                "tasks": 45,
+                "rate": 0.2222222222222222
+              }
+            },
+            {
+              "seed": 2,
+              "score": {
+                "successes": 10,
+                "tasks": 45,
+                "rate": 0.2222222222222222
+              }
+            },
+            {
+              "seed": 3,
+              "score": {
+                "successes": 10,
+                "tasks": 45,
+                "rate": 0.2222222222222222
+              }
+            }
+          ],
+          "min": 0.2222222222222222,
+          "max": 0.2222222222222222,
+          "sd": 0
+        },
+        "latency": {
+          "calls": 45,
+          "p50Ms": 1172.4975000000559,
+          "p95Ms": 2059.45227500014
+        },
+        "errors": {
+          "calls": 45,
+          "failed": 0,
+          "rate": 0,
+          "byClass": {}
+        },
+        "cost": {
+          "rawUsd": 0.016281147250000003,
+          "totalUsd": 0.018742864050000002,
+          "physicalCalls": 47,
+          "interruptedCalls": 0,
+          "perSolvedRaw": 0.0018090163611111114,
+          "perSolvedAgent": 0.0018742864050000003
+        }
+      }
+    ],
+    "lanes": [
+      {
+        "lane": "default",
+        "raw": [
+          {
+            "provider": "spider",
+            "successes": 22,
+            "tasks": 45,
+            "rate": 0.4888888888888889,
+            "operatorCi": [
+              0.13953488372093023,
+              0.7894736842105263
+            ],
+            "platformCi": [
+              0.1276595744680851,
+              0.8511286974571864
+            ],
+            "tier": "top",
+            "gap": null
+          }
+        ],
+        "agent": [
+          {
+            "provider": "spider",
+            "successes": 23,
+            "tasks": 45,
+            "rate": 0.5111111111111111,
+            "operatorCi": [
+              0.16666666666666666,
+              0.8064826302729523
+            ],
+            "platformCi": [
+              0.17391304347826086,
+              0.8636363636363636
+            ],
+            "tier": "top",
+            "gap": null
+          }
+        ]
+      },
+      {
+        "lane": "recommended",
+        "raw": [
+          {
+            "provider": "spider",
+            "successes": 9,
+            "tasks": 45,
+            "rate": 0.2,
+            "operatorCi": [
+              0,
+              0.4594594594594595
+            ],
+            "platformCi": [
+              0,
+              0.4782608695652174
+            ],
+            "tier": "top",
+            "gap": null
+          }
+        ],
+        "agent": [
+          {
+            "provider": "spider",
+            "successes": 10,
+            "tasks": 45,
+            "rate": 0.2222222222222222,
+            "operatorCi": [
+              0,
+              0.48717948717948717
+            ],
+            "platformCi": [
+              0,
+              0.4888888888888889
+            ],
+            "tier": "top",
+            "gap": null
+          }
+        ]
+      }
+    ],
+    "incomplete": [],
+    "priorCores": [
+      {
+        "campaign": "20261109e",
+        "sharedTasks": 48
+      },
+      {
+        "campaign": "20261125",
+        "sharedTasks": 51
+      },
+      {
+        "campaign": "20261125c",
+        "sharedTasks": 51
+      }
+    ],
+    "settingsNotes": [],
+    "keyDrift": {
+      "fields": 13,
+      "tasks": 11,
+      "compared": 49,
+      "items": [
+        {
+          "taskId": "appstore/1375031369",
+          "field": "version",
+          "frozen": "5.56.0",
+          "live": "5.58.2",
+          "at": "2026-12-15T21:43:17.842Z"
+        },
+        {
+          "taskId": "appstore/6830004679",
+          "field": "version",
+          "frozen": "26.45.1",
+          "live": "26.49.0",
+          "at": "2026-12-15T21:44:33.750Z"
+        },
+        {
+          "taskId": "appstore/6830004679",
+          "field": "seller",
+          "frozen": "seokyong kim",
+          "live": "Trappist",
+          "at": "2026-12-15T21:44:33.750Z"
+        },
+        {
+          "taskId": "appstore/650684932",
+          "field": "version",
+          "frozen": "7.4.0",
+          "live": "7.6.0",
+          "at": "2026-12-15T21:45:52.057Z"
+        },
+        {
+          "taskId": "appstore/333903271",
+          "field": "version",
+          "frozen": "12.42",
+          "live": "12.52",
+          "at": "2026-12-15T21:46:54.142Z"
+        },
+        {
+          "taskId": "steam/5472780",
+          "field": "developer",
+          "frozen": "Vaelmino Games",
+          "live": "Ladle Lantern",
+          "at": "2026-12-15T21:51:48.636Z"
+        },
+        {
+          "taskId": "steam/5472780",
+          "field": "publisher",
+          "frozen": "Vaelmino Games",
+          "live": "Ladle Lantern",
+          "at": "2026-12-15T21:51:48.636Z"
+        },
+        {
+          "taskId": "github/team-spotube/spotube",
+          "field": "release",
+          "frozen": "v6.0.0-beta.0",
+          "live": "v6.2.0",
+          "at": "2026-12-15T21:55:41.490Z"
+        },
+        {
+          "taskId": "github/huginn/huginn",
+          "field": "release",
+          "frozen": "v2026.11.09",
+          "live": "v2026.11.30",
+          "at": "2026-12-15T21:57:01.228Z"
+        },
+        {
+          "taskId": "github/ocrmypdf/OCRmyPDF",
+          "field": "release",
+          "frozen": "v17.14.0",
+          "live": "v17.15.1",
+          "at": "2026-12-15T21:58:23.295Z"
+        },
+        {
+          "taskId": "github/chartjs/Chart.js",
+          "field": "release",
+          "frozen": "v4.6.1",
+          "live": "v4.6.3",
+          "at": "2026-12-15T22:00:48.114Z"
+        },
+        {
+          "taskId": "crates/nix",
+          "field": "version",
+          "frozen": "0.31.3",
+          "live": "0.32.0",
+          "at": "2026-12-15T22:23:15.238Z"
+        },
+        {
+          "taskId": "npm/typescript-eslint",
+          "field": "version",
+          "frozen": "8.72.1",
+          "live": "8.76.0",
+          "at": "2026-12-15T22:24:45.345Z"
+        }
+      ]
+    }
+  }
+}

@@ -229,10 +229,13 @@ test("accepts a redacted frozen input only when redacted-inputs.json names that 
   const pins = z.object({ inputs: z.record(z.string(), z.string()) }).passthrough().parse(readJson(`results/campaign-v3/${rerun.campaign}/freeze-manifest.json`));
   const frozenSha256 = pins.inputs[MATRIX_V32];
   assert.ok(frozenSha256, "the rerun froze the v3.2 matrix");
+  // An add-on campaign that froze the same matrix pins its own bytes, so the redaction names each pin.
+  const addonPins = v3.addons.map((a) => z.object({ inputs: z.record(z.string(), z.string()) }).passthrough().parse(readJson(`results/campaign-v3/${a.campaign}/freeze-manifest.json`)).inputs[MATRIX_V32]);
+  const frozen = [...new Set([frozenSha256, ...addonPins.filter((p): p is string => typeof p === "string")])];
   const redact = (root: string, publicSha: (text: string) => string): void => {
     const text = changedMatrix(root, (rows) => rows.filter((r) => r.provider !== "jina"));
     writeFileSync(join(root, MATRIX_V32), text);
-    writeFileSync(join(root, "results/campaign-v3/redacted-inputs.json"), JSON.stringify([{ path: MATRIX_V32, frozenSha256, publicSha256: publicSha(text), note: "test" }]));
+    writeFileSync(join(root, "results/campaign-v3/redacted-inputs.json"), JSON.stringify(frozen.map((sha) => ({ path: MATRIX_V32, frozenSha256: sha, publicSha256: publicSha(text), note: "test" }))));
   };
   const ok = generate((root) => redact(root, digest));
   assert.equal(ok.status, 0, ok.stderr);

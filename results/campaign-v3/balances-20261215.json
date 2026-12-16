@@ -1,0 +1,15 @@
+{
+  "measuredAt": "2026-12-15T17:40:00Z",
+  "note": "Spider add-on (worksheet v3.3). A standard account on list pricing, funded by the maintainers. The wallet ledger enforces the cap; no Spider call is made until the balance covers the cap plus its 5% floor.",
+  "providers": {
+    "spider": {
+      "endpoint": "GET https://api.spider.cloud/data/credits",
+      "balanceCredits": 40000,
+      "capCredits": 100000,
+      "floorCredits": 5000,
+      "requiredBeforeFirstCall": 105000,
+      "creditUsd": 0.0001,
+      "capUsd": 10
+    }
+  }
+}

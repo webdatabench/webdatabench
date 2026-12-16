@@ -18,7 +18,7 @@ export const REPAIR_TASKS = 10;
 /** The minimum viable core the pilot must leave funded (plan: Budget). */
 export const MIN_CORE_TASKS = 40;
 
-const DISPLAY: Readonly<Record<V3ProviderId, string>> = { firecrawl: "Firecrawl", contextdev: "Context.dev", linkup: "Linkup", tinyfish: "TinyFish", browserbase: "Browserbase", string: "String" };
+const DISPLAY: Readonly<Record<V3ProviderId, string>> = { firecrawl: "Firecrawl", contextdev: "Context.dev", linkup: "Linkup", tinyfish: "TinyFish", browserbase: "Browserbase", string: "String", spider: "Spider" };
 
 /** What a wallet counts, and how a call is charged against it. */
 export type Wallet =

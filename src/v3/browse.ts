@@ -5,6 +5,7 @@ import { parseRobots } from "../tasks/io.ts";
 import { detectChallenge } from "./match.ts";
 import { API_UA, BROWSER_UA, politeFetch, raiseHostGap, waitTurn } from "./sources.ts";
 import { collectVisibleTexts } from "./visible.ts";
+import { startAuthRelay, type Egress } from "./proxy.ts";
 
 export type Render =
   | {
@@ -49,8 +50,20 @@ export async function robotsAllows(url: string): Promise<boolean> {
  * Chromium with site isolation off, so cross-site iframes stay in the page's renderer and its single DevTools Fetch
  * interceptor sees their document requests too. Out-of-process iframes would otherwise be separate targets.
  */
-export function launchBrowser(extraArgs: readonly string[] = []): Promise<Browser> {
-  return chromium.launch({ headless: true, args: ["--disable-site-isolation-trials", "--disable-features=IsolateOrigins,site-per-process", ...extraArgs] });
+export async function launchBrowser(extraArgs: readonly string[] = [], egress: Egress = { kind: "direct" }): Promise<Browser> {
+  const args = ["--disable-site-isolation-trials", "--disable-features=IsolateOrigins,site-per-process", ...extraArgs];
+  if (egress.kind === "direct") return chromium.launch({ headless: true, args });
+  // A proxy with credentials goes through the loopback relay, which sends them on every request (src/v3/proxy.ts).
+  if (egress.browser.username === undefined) return chromium.launch({ headless: true, args, proxy: egress.browser });
+  const relay = await startAuthRelay(egress.browser);
+  try {
+    const browser = await chromium.launch({ headless: true, args, proxy: { server: relay.server, ...(egress.browser.bypass ? { bypass: egress.browser.bypass } : {}) } });
+    browser.on("disconnected", () => void relay.close());
+    return browser;
+  } catch (e) {
+    await relay.close();
+    throw e;
+  }
 }
 
 /**
