@@ -56,10 +56,12 @@ const observations = (campaign: Campaign, track: CampaignTrack) =>
     description: `${scoreText(track, r)}${shortfall(track, r) ? `, ${shortfall(track, r)}` : ""}${r.ci ? `, 95% interval ${pct(r.ci[0])} to ${pct(r.ci[1])}` : ""}${r.separateRun ? `. ${separateText([{ track, row: { ...r, separateRun: r.separateRun } }]).shared}` : ""}`,
   }));
 
+/** The dataset and its rows, side by side in one graph. Google takes only a URL or a Dataset in `hasPart`, so each row points at the dataset instead. */
 export function datasetLd(campaign: Campaign, tracks: readonly CampaignTrack[], path: string): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
+  const id = `${absoluteUrl(path)}#dataset`;
+  const dataset = {
     "@type": "Dataset",
+    "@id": id,
     name: tracks.length === 1 && tracks[0] ? `${SITE_NAME} ${campaign.name}, ${trackName(tracks[0].id)}` : `${SITE_NAME} ${campaign.name}`,
     description: campaign.about.join(" "),
     url: absoluteUrl(path),
@@ -71,8 +73,9 @@ export function datasetLd(campaign: Campaign, tracks: readonly CampaignTrack[], 
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absoluteUrl(dataPath(campaign.id)) }],
     variableMeasured: tracks.map((t) => `${trackName(t.id)}: ${t.scoreLabel}`),
-    hasPart: tracks.flatMap((t) => observations(campaign, t)),
   };
+  const rows = tracks.flatMap((t) => observations(campaign, t)).map((o) => ({ ...o, subjectOf: { "@id": id } }));
+  return { "@context": "https://schema.org", "@graph": [dataset, ...rows] };
 }
 
 /** "v3, Nov 25, 2026" */
