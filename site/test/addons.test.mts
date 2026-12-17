@@ -24,7 +24,7 @@ type Printed = {
   campaign: Campaign;
   tracks: { id: string; ranked: string[]; separate: string[]; notes: { earlier: boolean; text: string }[]; absent: string[]; closed: string | null }[];
   llms: string;
-  dataset: { hasPart: { name: string; description: string; observationDate: string }[]; dateModified: string };
+  dataset: { "@graph": [{ "@type": string; "@id": string; dateModified: string }, ...{ "@type": string; name: string; description: string; observationDate: string; subjectOf: { "@id": string } }[]] };
   updates: { date: string; title: string; text: string }[];
   faqs: { id: string; q: string; a: string }[];
   footer: string;
@@ -136,15 +136,27 @@ test("a file without separateRun, or named after another track, stops the build"
 test("llms.txt, JSON-LD, the changelog and the sitemap tell the two kinds of row apart", () => {
   assert.match(apart.llms, /- Speed \(.*\. Run separately, not ranked, newest first: Exa 7\.8 s \(2099-01-01, 77 of 99 right\), Exa 10\.0 s \(2098-12-31, 11 of 99 right\)\n/);
   assert.match(apart.llms, /Do not rank such a row against the others/);
-  const observed = apart.dataset.hasPart.find((o) => o.name === "Exa on Speed, v3, run separately on 2099-01-01 and not ranked");
-  assert.ok(apart.dataset.hasPart.some((o) => o.name === "Exa on Speed, v3, run separately on 2098-12-31 and not ranked"));
+  const [dataset, ...rows] = apart.dataset["@graph"];
+  const observed = rows.find((o) => o.name === "Exa on Speed, v3, run separately on 2099-01-01 and not ranked");
+  assert.ok(rows.some((o) => o.name === "Exa on Speed, v3, run separately on 2098-12-31 and not ranked"));
   assert.equal(observed?.observationDate, "2099-01-01");
   assert.match(observed?.description ?? "", /^7\.8 s, 77 of 99 right\. Web Data Bench ran Exa separately/);
-  assert.equal(apart.dataset.dateModified, "2099-01-01");
+  assert.equal(dataset.dateModified, "2099-01-01");
   assert.deepEqual(apart.updates.slice(0, 3).map((u) => `${u.date} ${u.title}`), ["2099-01-01 Fixture Co run separately on 1 track, beside campaign v3", "2099-01-01 Exa run separately again on 2 tracks, beside campaign v3", "2098-12-31 Exa run separately on 1 track, beside campaign v3"]);
   assert.match(apart.updates[1]?.text ?? "", /^Tracks: speed and JavaScript rendering\. .* The fixture product changed between the two runs\.$/);
   assert.match(apart.footer, /^Every ranked provider runs/);
   assert.equal(apart.pages.find((p) => p.path === "/v3")?.date, "2099-01-01");
+});
+
+test("the JSON-LD rows point at the dataset, and none sits in hasPart, where Google takes only datasets", () => {
+  const [dataset, ...rows] = apart.dataset["@graph"];
+  assert.equal(dataset["@type"], "Dataset");
+  assert.ok(!("hasPart" in dataset));
+  assert.equal(rows.length, apart.tracks.reduce((n, t) => n + t.ranked.length + t.separate.length, 0));
+  for (const row of rows) {
+    assert.equal(row["@type"], "Observation");
+    assert.equal(row.subjectOf["@id"], dataset["@id"]);
+  }
 });
 
 /** The committed rerun in the shape `--addon` writes, with every score replaced by a fake one. */
