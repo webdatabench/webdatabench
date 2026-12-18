@@ -1,0 +1,87 @@
+{
+ "format": 1,
+ "addsTo": "v2",
+ "campaign": "measure-v2-spider-search-20261218b",
+ "date": "2026-12-18",
+ "note": "Web Data Bench ran Spider on December 18, 2026, on the same 30 tasks with the same harness and grader. It is graded on each task's key as resolved at the start and the end of the run, the way every posted row was graded on the keys of its own day; 11 of 30 keys had changed since October 19, 2026. On the keys frozen on October 19, 2026 it scores 18 of 30. Earlier Spider runs stay under it. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+ "providers": [
+  {
+   "id": "spider",
+   "name": "Spider"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "search",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 0.8666666666666667,
+     "successes": 26,
+     "tasks": 30,
+     "ci": [
+      0.75,
+      0.9666666666666667
+     ],
+     "tier": "top",
+     "costUsd": 0.01457242307692308,
+     "medianMs": 7144.96956299997,
+     "p95Ms": null,
+     "responseRate": 0.8518518518518519,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": [],
+   "standing": {
+    "tiers": {
+     "firecrawl": "top",
+     "contextdev": "top",
+     "tinyfish": "top",
+     "linkup": "top",
+     "browserbase": "below",
+     "you": "below",
+     "string": "below",
+     "spider": "top"
+    },
+    "gaps": [
+     {
+      "provider": "string",
+      "reference": "linkup",
+      "difference": -0.16666666666666666,
+      "ci": [
+       -0.3125,
+       -0.03571428571428571
+      ]
+     },
+     {
+      "provider": "you",
+      "reference": "linkup",
+      "difference": -0.23333333333333334,
+      "ci": [
+       -0.4583333333333333,
+       -0.058823529411764705
+      ]
+     },
+     {
+      "provider": "browserbase",
+      "reference": "linkup",
+      "difference": -0.23333333333333334,
+      "ci": [
+       -0.42857142857142855,
+       -0.05555555555555555
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "sources": [
+  "site/src/data/addons/v2-spider-search-20261218b",
+  "results/measure-v2-spider-search-20261218b",
+  "results/wb-v2-core-search-spider-20261218b",
+  "results/20261218b"
+ ]
+}

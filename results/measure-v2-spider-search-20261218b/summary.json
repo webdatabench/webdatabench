@@ -1,0 +1,2118 @@
+{
+  "version": 3,
+  "source": "measure-v2-spider-scrape with a later Spider search run added, graded on the keys of its own window, measured under docs/MEASURE-v2.md",
+  "model": "claude-haiku-5-5",
+  "gates": [
+    {
+      "name": "Posted build: Correct-page control at least 97% on core scrape",
+      "pass": true,
+      "detail": "38/38 (2 pages without usable reference text)"
+    },
+    {
+      "name": "Posted build: Every core scrape key is in its own correct-page text",
+      "pass": true,
+      "detail": "38 checked"
+    },
+    {
+      "name": "Posted build: No provider or other non-proxy network attempt",
+      "pass": true,
+      "detail": "0 blocked, 73 model-proxy calls"
+    },
+    {
+      "name": "Model endpoint: model-alone controls match the posted controls",
+      "pass": true,
+      "detail": "search 6/30 against 5/30; map 0/15 against 0/15; crawl 0/12 against 0/12"
+    },
+    {
+      "name": "The posted rows alone reproduce the posted search, map and crawl tables",
+      "pass": true,
+      "detail": "2655 posted rows"
+    },
+    {
+      "name": "No other provider's score, interval, cost or time changed",
+      "pass": true,
+      "detail": "1 tier or leader changes"
+    },
+    {
+      "name": "No provider or other non-model network attempt",
+      "pass": true,
+      "detail": "0 blocked, 0 model calls"
+    },
+    {
+      "name": "Scrape, later run: model-alone and correct-page controls match the posted controls",
+      "pass": true,
+      "detail": "model alone 0/40 against 0/40; correct page given 34/36 against 38/38"
+    },
+    {
+      "name": "Scrape, later run: the posted rows alone reproduce the posted scrape table",
+      "pass": true,
+      "detail": "1174 posted scrape rows"
+    },
+    {
+      "name": "Scrape, later run: no posted row's score, interval, cost or time changed, Spider's posted row included",
+      "pass": true,
+      "detail": "0 tier or leader changes"
+    },
+    {
+      "name": "Scrape, later run: no provider or other non-model network attempt",
+      "pass": true,
+      "detail": "0 blocked, 0 model calls"
+    },
+    {
+      "name": "search, spider-20261218: controls match the posted controls",
+      "pass": true,
+      "detail": "model alone 6/30 against 5/30"
+    },
+    {
+      "name": "search, spider-20261218: the key window encloses the run and the opening set is the one recorded before it",
+      "pass": true,
+      "detail": "2026-12-18T18:08:08.739Z to 2026-12-18T18:17:01.807Z"
+    },
+    {
+      "name": "search, spider-20261218: the base rows alone reproduce the base search table",
+      "pass": true,
+      "detail": "1312 rows from measure-v2-spider-scrape"
+    },
+    {
+      "name": "search, spider-20261218: no earlier row's score, interval, cost or time changed",
+      "pass": true,
+      "detail": "0 tier or leader changes"
+    },
+    {
+      "name": "search, spider-20261218: no provider or other non-model network attempt",
+      "pass": true,
+      "detail": "0 blocked, 84 model calls"
+    }
+  ],
+  "referencePages": {
+    "usable": 294,
+    "changed": 4,
+    "unavailable": 0,
+    "withProbes": 260
+  },
+  "sourceHashes": {
+    "measure-v2-spider-scrape/summary.json": "83c3f35a8d59be3f908e9006fe468c9ffa5be5767774f0df5ea77c8ddae44342",
+    "measure-v2-spider-scrape/rows.jsonl": "c88cd95caaaaba1ae3587265f27cb145fa2cea0a421012dd149d479f24f083d1",
+    "wb-v2-corrected/tasks/search.json": "b6a894acdd40fc5d2b7f72a6829af47dbb842ed79357a7a9295908de1a7e4ef3",
+    "campaign-v2/core-search.json": "7b18c002a4084c5590fc6c3f4ac6be6908a63d58ed8e5f70925e09da65dab023",
+    "wb-v2-controls-search-none-v1/results.jsonl": "be332cd8ddf5fda3c6f5e172f7d378b900118ee93a29ed57a189a0c093c7a1c4",
+    "20261218b/keys-open.json": "0e7efae2e6e0b72e7e784cbf097115d88b5da9fde7ed519249e56060fa2292b8",
+    "20261218b/keys-close.json": "adbbc782eeee64d00d12a70cec5be7cad408178d22d115e4d802c26bacc88846",
+    "wb-v2-controls-search-none-cli-20261218b/results.jsonl": "428895e40cf2ed71ef2d440b019712d6d28229ef67afeff8edc900bbf28a53ea",
+    "wb-v2-core-search-spider-20261218b/calls.jsonl": "787536b2889f2a8cc1caf09dc5cb551a9980f5df59e8f11773646eb73785a05c"
+  },
+  "addon": {
+    "provider": "spider",
+    "runs": {
+      "search": "wb-v2-core-search-spider-v1",
+      "map": "wb-v2-core-map-spider-v1",
+      "crawl": "wb-v2-core-crawl-spider-v1"
+    },
+    "ranOn": [
+      "2026-12-15"
+    ],
+    "keysFrozen": "2026-10-19",
+    "postedBuild": "results/measure-v2-string",
+    "modelBackend": "claude-cli",
+    "fidelity": {
+      "pass": true,
+      "rule": "For each track, the paired difference in the model-alone control (this run minus the posted one, on the same core tasks) has a 95% site-clustered bootstrap interval containing 0."
+    },
+    "costBasis": {
+      "search": {
+        "reportedCalls": 0,
+        "requestLogCalls": 48,
+        "reservedCalls": 0,
+        "reservedUsd": 0.9600000000000005,
+        "requestLogUsd": 0.04500000000000003
+      },
+      "map": {
+        "reportedCalls": 16,
+        "requestLogCalls": 0,
+        "reservedCalls": 0,
+        "reservedUsd": 0,
+        "requestLogUsd": 0
+      },
+      "crawl": {
+        "reportedCalls": 12,
+        "requestLogCalls": 0,
+        "reservedCalls": 0,
+        "reservedUsd": 0,
+        "requestLogUsd": 0
+      }
+    },
+    "changes": [
+      {
+        "track": "map",
+        "provider": "spider",
+        "what": "leader",
+        "before": "string",
+        "now": "spider"
+      }
+    ],
+    "scrape": {
+      "provider": "spider",
+      "row": "spider-20261215",
+      "run": "wb-v2-core-scrape-spider-v1",
+      "ranOn": [
+        "2026-12-15"
+      ],
+      "postedRow": "spider",
+      "postedRun": "wb-v2-full-scrape-spider-v1",
+      "postedDay": "2026-10-19",
+      "keysFrozen": "2026-10-19",
+      "postedBuild": "results/measure-v2-spider",
+      "modelBackend": "claude-cli",
+      "fidelity": {
+        "pass": true,
+        "rule": "For each control, the paired difference (this run minus the posted one, on the same core tasks) has a 95% site-clustered bootstrap interval containing 0."
+      },
+      "referencePagesToday": {
+        "usable": 289,
+        "coreUsable": 38
+      },
+      "costBasis": {
+        "reportedCalls": 41,
+        "reservedCalls": 0
+      },
+      "changes": []
+    },
+    "search-20261218b": {
+      "provider": "spider",
+      "row": "spider-20261218",
+      "run": "wb-v2-core-search-spider-20261218b",
+      "ranOn": [
+        "2026-12-18"
+      ],
+      "base": "measure-v2-spider-scrape",
+      "keysFrozen": "2026-10-19",
+      "keys": {
+        "campaign": "20261218b",
+        "open": "2026-12-18T18:08:08.739Z",
+        "close": "2026-12-18T18:17:01.807Z",
+        "openSha256": "0e7efae2e6e0b72e7e784cbf097115d88b5da9fde7ed519249e56060fa2292b8",
+        "live": 27,
+        "moved": 11,
+        "keptFrozen": [
+          {
+            "taskId": "search-revenue-0001341439",
+            "reason": "not resolved: fetch failed"
+          },
+          {
+            "taskId": "search-revenue-0000078003",
+            "reason": "not resolved: fetch failed"
+          },
+          {
+            "taskId": "search-revenue-0000051143",
+            "reason": "not resolved: fetch failed"
+          }
+        ],
+        "movedInWindow": []
+      },
+      "onFrozenKeys": {
+        "agent": {
+          "successes": 18,
+          "tasks": 30,
+          "rate": 0.6,
+          "ci": [
+            0.39285714285714285,
+            0.8076923076923077
+          ]
+        },
+        "retrieval": {
+          "successes": 16,
+          "tasks": 27,
+          "rate": 0.5925925925925926,
+          "ci": [
+            0.37037037037037035,
+            0.8421052631578947
+          ]
+        }
+      },
+      "modelBackend": "claude-cli",
+      "fidelity": {
+        "pass": true,
+        "rule": "For each control, the paired difference (this run minus the posted one, on the same core tasks) has a 95% site-clustered bootstrap interval containing 0."
+      },
+      "changes": []
+    }
+  },
+  "tracks": [
+    {
+      "track": "scrape",
+      "coreTasks": 40,
+      "coreSites": 37,
+      "fullTasks": 298,
+      "leader": "contextdev",
+      "providers": [
+        {
+          "provider": "firecrawl",
+          "agent": {
+            "successes": 32,
+            "tasks": 40,
+            "rate": 0.8,
+            "ci": [
+              0.6578947368421053,
+              0.9230769230769231
+            ]
+          },
+          "retrieval": {
+            "successes": 36,
+            "tasks": 40,
+            "rate": 0.9,
+            "ci": [
+              0.7777777777777778,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.016719156250000002,
+          "medianMs": 4767.971307000011,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.9779411764705882,
+            "ci": [
+              0.9522058823529411,
+              0.9963235294117647
+            ]
+          },
+          "medianNoise": 1.5416731543354434,
+          "medianBytes": 9325,
+          "answerFound": 36,
+          "answerPast12k": 0,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 2,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 41,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 291573,
+            "output": 8688,
+            "modelUsd": 0.3350129999999999
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "contextdev",
+          "agent": {
+            "successes": 38,
+            "tasks": 40,
+            "rate": 0.95,
+            "ci": [
+              0.85,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 38,
+            "tasks": 40,
+            "rate": 0.95,
+            "ci": [
+              0.85,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.013628736842105254,
+          "medianMs": 4589.786993000032,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.9852941176470589,
+            "ci": [
+              0.9595588235294118,
+              1
+            ]
+          },
+          "medianNoise": 2.6402183827269017,
+          "medianBytes": 14788,
+          "answerFound": 38,
+          "answerPast12k": 2,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 2,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 41,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 391482,
+            "output": 7682,
+            "modelUsd": 0.42989199999999994
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "tinyfish",
+          "agent": {
+            "successes": 31,
+            "tasks": 40,
+            "rate": 0.775,
+            "ci": [
+              0.6097560975609756,
+              0.9210526315789473
+            ]
+          },
+          "retrieval": {
+            "successes": 31,
+            "tasks": 40,
+            "rate": 0.775,
+            "ci": [
+              0.6097560975609756,
+              0.9210526315789473
+            ]
+          },
+          "costPerSuccessUsd": 0.007050290322580644,
+          "medianMs": 4555.958526000002,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.9227941176470589,
+            "ci": [
+              0.8345588235294118,
+              0.9889705882352942
+            ]
+          },
+          "medianNoise": 1.0714315215815233,
+          "medianBytes": 5773.5,
+          "answerFound": 33,
+          "answerPast12k": 0,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 1,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 40,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 181764,
+            "output": 7359,
+            "modelUsd": 0.21855899999999998
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "spider",
+          "agent": {
+            "successes": 37,
+            "tasks": 40,
+            "rate": 0.925,
+            "ci": [
+              0.8095238095238095,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 38,
+            "tasks": 40,
+            "rate": 0.95,
+            "ci": [
+              0.85,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.008771942472972973,
+          "medianMs": 5691.646605000007,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.9926470588235294,
+            "ci": [
+              0.9816176470588235,
+              1
+            ]
+          },
+          "medianNoise": 1.3856327938980588,
+          "medianBytes": 6780,
+          "answerFound": 38,
+          "answerPast12k": 0,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 42,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 272773,
+            "output": 8462,
+            "modelUsd": 0.31508299999999995
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "linkup",
+          "agent": {
+            "successes": 34,
+            "tasks": 40,
+            "rate": 0.85,
+            "ci": [
+              0.7142857142857143,
+              0.9565217391304348
+            ]
+          },
+          "retrieval": {
+            "successes": 37,
+            "tasks": 40,
+            "rate": 0.925,
+            "ci": [
+              0.8095238095238095,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.012295764705882353,
+          "medianMs": 4037.11042850008,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.9963235294117647,
+            "ci": [
+              0.9889705882352942,
+              1
+            ]
+          },
+          "medianNoise": 2.138617589201566,
+          "medianBytes": 11517,
+          "answerFound": 37,
+          "answerPast12k": 2,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 40,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 332551,
+            "output": 9101,
+            "modelUsd": 0.37805599999999995
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "scrapfly",
+          "agent": {
+            "successes": 36,
+            "tasks": 40,
+            "rate": 0.9,
+            "ci": [
+              0.7857142857142857,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 36,
+            "tasks": 40,
+            "rate": 0.9,
+            "ci": [
+              0.7857142857142857,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.011658833333333328,
+          "medianMs": 5959.125729500015,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.9338235294117647,
+            "ci": [
+              0.8455882352941176,
+              0.9963235294117647
+            ]
+          },
+          "medianNoise": 2.5925915387878113,
+          "medianBytes": 14354,
+          "answerFound": 36,
+          "answerPast12k": 0,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 1,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 42,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 371908,
+            "output": 8392,
+            "modelUsd": 0.413868
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "browserbase",
+          "agent": {
+            "successes": 30,
+            "tasks": 40,
+            "rate": 0.75,
+            "ci": [
+              0.5952380952380952,
+              0.8918918918918919
+            ]
+          },
+          "retrieval": {
+            "successes": 30,
+            "tasks": 40,
+            "rate": 0.75,
+            "ci": [
+              0.5952380952380952,
+              0.8918918918918919
+            ]
+          },
+          "costPerSuccessUsd": 0.019349233333333334,
+          "medianMs": 3633.9626214999953,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.8198529411764706,
+            "ci": [
+              0.6764705882352942,
+              0.9375
+            ]
+          },
+          "medianNoise": 2.4701489123211235,
+          "medianBytes": 13536.5,
+          "answerFound": 30,
+          "answerPast12k": 2,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 1,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 47,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 343582,
+            "output": 9779,
+            "modelUsd": 0.3924769999999999
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "you",
+          "agent": {
+            "successes": 29,
+            "tasks": 40,
+            "rate": 0.725,
+            "ci": [
+              0.5609756097560976,
+              0.8918918918918919
+            ]
+          },
+          "retrieval": {
+            "successes": 31,
+            "tasks": 40,
+            "rate": 0.775,
+            "ci": [
+              0.6097560975609756,
+              0.9459459459459459
+            ]
+          },
+          "costPerSuccessUsd": 0.010043275862068969,
+          "medianMs": 3638.0127809998385,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.8492647058823529,
+            "ci": [
+              0.7536764705882353,
+              0.9301470588235294
+            ]
+          },
+          "medianNoise": 1.1355347006884418,
+          "medianBytes": 6598,
+          "answerFound": 33,
+          "answerPast12k": 0,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 41,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 212215,
+            "output": 7808,
+            "modelUsd": 0.251255
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "jina",
+          "agent": {
+            "successes": 6,
+            "tasks": 40,
+            "rate": 0.15,
+            "ci": [
+              0.05128205128205128,
+              0.2564102564102564
+            ]
+          },
+          "retrieval": {
+            "successes": 18,
+            "tasks": 40,
+            "rate": 0.45,
+            "ci": [
+              0.3076923076923077,
+              0.6052631578947368
+            ]
+          },
+          "costPerSuccessUsd": 0.04256553333333333,
+          "medianMs": 5414.674339000059,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.7279411764705882,
+            "ci": [
+              0.5808823529411765,
+              0.8639705882352942
+            ]
+          },
+          "medianNoise": 1.2357008281979824,
+          "medianBytes": 5133.5,
+          "answerFound": 20,
+          "answerPast12k": 0,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 7,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 49,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 185444,
+            "output": 12472,
+            "modelUsd": 0.24780400000000008
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "string",
+          "agent": {
+            "successes": 35,
+            "tasks": 40,
+            "rate": 0.875,
+            "ci": [
+              0.7560975609756098,
+              0.9743589743589743
+            ]
+          },
+          "retrieval": {
+            "successes": 38,
+            "tasks": 40,
+            "rate": 0.95,
+            "ci": [
+              0.85,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.013287000000000009,
+          "medianMs": 3869.694328000005,
+          "coverage": {
+            "pages": 34,
+            "mean": 0.9816176470588235,
+            "ci": [
+              0.9485294117647058,
+              1
+            ]
+          },
+          "medianNoise": 2.4193949232489382,
+          "medianBytes": 14314.5,
+          "answerFound": 38,
+          "answerPast12k": 1,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 43,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 390785,
+            "output": 12452,
+            "modelUsd": 0.453045
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "spider-20261215",
+          "agent": {
+            "successes": 35,
+            "tasks": 40,
+            "rate": 0.875,
+            "ci": [
+              0.7209302325581395,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 40,
+            "tasks": 40,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.009732112892448574,
+          "medianMs": 6727.279083999991,
+          "coverage": {
+            "pages": 34,
+            "mean": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "medianNoise": 1.3209774646980654,
+          "medianBytes": 6638,
+          "answerFound": 40,
+          "answerPast12k": 3,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 1,
+            "pagesRead": 40,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 288846,
+            "output": 8721,
+            "modelUsd": 0.332451
+          },
+          "tier": "top"
+        }
+      ],
+      "gaps": [
+        {
+          "provider": "spider",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.025,
+          "ci": [
+            -0.07900071123755328,
+            0
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "scrapfly",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.05,
+          "ci": [
+            -0.11904761904761904,
+            0
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "spider-20261215",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.075,
+          "ci": [
+            -0.2558139534883721,
+            0.1
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "string",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.075,
+          "ci": [
+            -0.15789473684210525,
+            0
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "linkup",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.1,
+          "ci": [
+            -0.20512820512820512,
+            -0.023255813953488372
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "firecrawl",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.15,
+          "ci": [
+            -0.2702702702702703,
+            -0.04878048780487805
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "tinyfish",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.175,
+          "ci": [
+            -0.3333333333333333,
+            -0.047619047619047616
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "browserbase",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.2,
+          "ci": [
+            -0.34146341463414637,
+            -0.07894736842105263
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "you",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.225,
+          "ci": [
+            -0.3829787234042553,
+            -0.07894736842105263
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "jina",
+          "reference": "contextdev",
+          "pairedTasks": 40,
+          "difference": -0.8,
+          "ci": [
+            -0.9230769230769231,
+            -0.6666666666666666
+          ],
+          "resolved": true
+        }
+      ],
+      "controls": {
+        "none": {
+          "successes": 0,
+          "tasks": 40,
+          "rate": 0,
+          "ci": [
+            0,
+            0
+          ]
+        },
+        "correctPage": {
+          "successes": 38,
+          "tasks": 38,
+          "rate": 1,
+          "ci": [
+            1,
+            1
+          ]
+        }
+      },
+      "full": [
+        {
+          "provider": "contextdev",
+          "tasks": 298,
+          "retrieval": {
+            "successes": 294,
+            "tasks": 298,
+            "rate": 0.9865771812080537,
+            "ci": [
+              0.9560439560439561,
+              1
+            ]
+          },
+          "coverage": {
+            "pages": 260,
+            "mean": 0.9913461538461539,
+            "ci": [
+              0.9841895720738888,
+              0.9971804511278195
+            ]
+          }
+        },
+        {
+          "provider": "linkup",
+          "tasks": 298,
+          "retrieval": {
+            "successes": 284,
+            "tasks": 298,
+            "rate": 0.9530201342281879,
+            "ci": [
+              0.907893614154841,
+              0.9875786012345441
+            ]
+          },
+          "coverage": {
+            "pages": 260,
+            "mean": 0.9884615384615385,
+            "ci": [
+              0.976292890486575,
+              0.9980314960629921
+            ]
+          }
+        },
+        {
+          "provider": "you",
+          "tasks": 298,
+          "retrieval": {
+            "successes": 258,
+            "tasks": 298,
+            "rate": 0.8657718120805369,
+            "ci": [
+              0.7624097058050959,
+              0.9509443211246763
+            ]
+          },
+          "coverage": {
+            "pages": 260,
+            "mean": 0.9019826007326007,
+            "ci": [
+              0.8624034837982064,
+              0.9361415087352561
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "track": "search",
+      "coreTasks": 30,
+      "coreSites": 18,
+      "fullTasks": 298,
+      "leader": "linkup",
+      "providers": [
+        {
+          "provider": "firecrawl",
+          "agent": {
+            "successes": 26,
+            "tasks": 30,
+            "rate": 0.8666666666666667,
+            "ci": [
+              0.7142857142857143,
+              0.9705882352941176
+            ]
+          },
+          "retrieval": {
+            "successes": 22,
+            "tasks": 27,
+            "rate": 0.8148148148148148,
+            "ci": [
+              0.6486486486486487,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.029136153846153853,
+          "medianMs": 6886.984511999995,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 3376,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 26,
+            "pagesRead": 46,
+            "agentPassRetrievalFail": [
+              "search-fresh-neovim-neovim",
+              "search-revenue-0000078003",
+              "search-revenue-0000051143",
+              "search-crates-rusqlite"
+            ]
+          },
+          "tokens": {
+            "input": 273400,
+            "output": 12828,
+            "modelUsd": 0.33753999999999995
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "contextdev",
+          "agent": {
+            "successes": 25,
+            "tasks": 30,
+            "rate": 0.8333333333333334,
+            "ci": [
+              0.625,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 23,
+            "tasks": 27,
+            "rate": 0.8518518518518519,
+            "ci": [
+              0.6774193548387096,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.013889519999999997,
+          "medianMs": 8388.86558400016,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 2363.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 2,
+            "readLimitHits": 0,
+            "argMismatches": 26,
+            "pagesRead": 48,
+            "agentPassRetrievalFail": [
+              "search-crates-rusqlite"
+            ]
+          },
+          "tokens": {
+            "input": 160248,
+            "output": 17598,
+            "modelUsd": 0.24823800000000004
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "tinyfish",
+          "agent": {
+            "successes": 26,
+            "tasks": 30,
+            "rate": 0.8666666666666667,
+            "ci": [
+              0.7,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 25,
+            "tasks": 27,
+            "rate": 0.9259259259259259,
+            "ci": [
+              0.8387096774193549,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.00965830769230769,
+          "medianMs": 8236.798344999828,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 2347.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 1,
+            "readLimitHits": 0,
+            "argMismatches": 30,
+            "pagesRead": 51,
+            "agentPassRetrievalFail": [
+              "search-crates-rusqlite"
+            ]
+          },
+          "tokens": {
+            "input": 166926,
+            "output": 16838,
+            "modelUsd": 0.25111599999999995
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "linkup",
+          "agent": {
+            "successes": 28,
+            "tasks": 30,
+            "rate": 0.9333333333333333,
+            "ci": [
+              0.8529411764705882,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 23,
+            "tasks": 27,
+            "rate": 0.8518518518518519,
+            "ci": [
+              0.6774193548387096,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.021929035714285717,
+          "medianMs": 6217.209079000022,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 14479,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 21,
+            "pagesRead": 38,
+            "agentPassRetrievalFail": [
+              "search-fresh-oven-sh-bun",
+              "search-crates-rayon",
+              "search-crates-rusqlite"
+            ]
+          },
+          "tokens": {
+            "input": 356478,
+            "output": 14507,
+            "modelUsd": 0.429013
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "browserbase",
+          "agent": {
+            "successes": 21,
+            "tasks": 30,
+            "rate": 0.7,
+            "ci": [
+              0.5,
+              0.8666666666666667
+            ]
+          },
+          "retrieval": {
+            "successes": 11,
+            "tasks": 27,
+            "rate": 0.4074074074074074,
+            "ci": [
+              0.22857142857142856,
+              0.6666666666666666
+            ]
+          },
+          "costPerSuccessUsd": 0.027852380952380955,
+          "medianMs": 15384.751073999942,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 826.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 4,
+            "readLimitHits": 0,
+            "argMismatches": 44,
+            "pagesRead": 64,
+            "agentPassRetrievalFail": [
+              "search-founding-Q9396",
+              "search-pypi-pydantic",
+              "search-crates-bytes",
+              "search-pypi-typer",
+              "search-fresh-oven-sh-bun",
+              "search-go-go-uber-org-zap",
+              "search-crates-rayon",
+              "search-pypi-attrs",
+              "search-crates-rusqlite"
+            ]
+          },
+          "tokens": {
+            "input": 161280,
+            "output": 24724,
+            "modelUsd": 0.28489999999999993
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "you",
+          "agent": {
+            "successes": 21,
+            "tasks": 30,
+            "rate": 0.7,
+            "ci": [
+              0.5,
+              0.8666666666666667
+            ]
+          },
+          "retrieval": {
+            "successes": 16,
+            "tasks": 27,
+            "rate": 0.5925925925925926,
+            "ci": [
+              0.36363636363636365,
+              0.8421052631578947
+            ]
+          },
+          "costPerSuccessUsd": 0.026413523809523814,
+          "medianMs": 4838.107566000108,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 8755,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 1,
+            "readLimitHits": 0,
+            "argMismatches": 28,
+            "pagesRead": 42,
+            "agentPassRetrievalFail": [
+              "search-revenue-0001341439",
+              "search-fresh-neovim-neovim",
+              "search-revenue-0000078003",
+              "search-pypi-typer",
+              "search-crates-rayon",
+              "search-crates-rusqlite"
+            ]
+          },
+          "tokens": {
+            "input": 264379,
+            "output": 16061,
+            "modelUsd": 0.344684
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "string",
+          "agent": {
+            "successes": 23,
+            "tasks": 30,
+            "rate": 0.7666666666666667,
+            "ci": [
+              0.5588235294117647,
+              0.9615384615384616
+            ]
+          },
+          "retrieval": {
+            "successes": 19,
+            "tasks": 27,
+            "rate": 0.7037037037037037,
+            "ci": [
+              0.5142857142857142,
+              0.92
+            ]
+          },
+          "costPerSuccessUsd": 0.01318930434782609,
+          "medianMs": 6844.130190999978,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 2064,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 2,
+            "readLimitHits": 0,
+            "argMismatches": 23,
+            "pagesRead": 45,
+            "agentPassRetrievalFail": [
+              "search-crates-bytes",
+              "search-revenue-0000078003"
+            ]
+          },
+          "tokens": {
+            "input": 148019,
+            "output": 17867,
+            "modelUsd": 0.23735399999999998
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "spider",
+          "agent": {
+            "successes": 16,
+            "tasks": 30,
+            "rate": 0.5333333333333333,
+            "ci": [
+              0.3125,
+              0.7727272727272727
+            ]
+          },
+          "retrieval": {
+            "successes": 14,
+            "tasks": 27,
+            "rate": 0.5185185185185185,
+            "ci": [
+              0.30303030303030304,
+              0.7742831541218624
+            ]
+          },
+          "costPerSuccessUsd": 0.07230381250000004,
+          "medianMs": 16688.435458500004,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 2904,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 24,
+            "pagesRead": 46,
+            "agentPassRetrievalFail": [
+              "search-pypi-attrs"
+            ]
+          },
+          "tokens": {
+            "input": 194416,
+            "output": 8489,
+            "modelUsd": 0.23686100000000002
+          },
+          "tier": "below"
+        },
+        {
+          "provider": "spider-20261218",
+          "agent": {
+            "successes": 26,
+            "tasks": 30,
+            "rate": 0.8666666666666667,
+            "ci": [
+              0.75,
+              0.9666666666666667
+            ]
+          },
+          "retrieval": {
+            "successes": 23,
+            "tasks": 27,
+            "rate": 0.8518518518518519,
+            "ci": [
+              0.7407407407407407,
+              0.96
+            ]
+          },
+          "costPerSuccessUsd": 0.01457242307692308,
+          "medianMs": 7144.96956299997,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 2878.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 2,
+            "readLimitHits": 0,
+            "argMismatches": 28,
+            "pagesRead": 48,
+            "agentPassRetrievalFail": [
+              "search-crates-bytes",
+              "search-pypi-attrs"
+            ]
+          },
+          "tokens": {
+            "input": 212568,
+            "output": 8463,
+            "modelUsd": 0.254883
+          },
+          "tier": "top"
+        }
+      ],
+      "gaps": [
+        {
+          "provider": "tinyfish",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.06666666666666667,
+          "ci": [
+            -0.20833333333333334,
+            0.058823529411764705
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "spider-20261218",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.06666666666666667,
+          "ci": [
+            -0.20833333333333334,
+            0.058823529411764705
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "firecrawl",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.06666666666666667,
+          "ci": [
+            -0.22727272727272727,
+            0.05555555555555555
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "contextdev",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.1,
+          "ci": [
+            -0.2692307692307692,
+            0.041666666666666664
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "string",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.16666666666666666,
+          "ci": [
+            -0.3125,
+            -0.03571428571428571
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "you",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.23333333333333334,
+          "ci": [
+            -0.4583333333333333,
+            -0.058823529411764705
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "browserbase",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.23333333333333334,
+          "ci": [
+            -0.42857142857142855,
+            -0.05555555555555555
+          ],
+          "resolved": true
+        },
+        {
+          "provider": "spider",
+          "reference": "linkup",
+          "pairedTasks": 30,
+          "difference": -0.4,
+          "ci": [
+            -0.6001315789473682,
+            -0.19230769230769232
+          ],
+          "resolved": true
+        }
+      ],
+      "controls": {
+        "none": {
+          "successes": 5,
+          "tasks": 30,
+          "rate": 0.16666666666666666,
+          "ci": [
+            0,
+            0.375
+          ]
+        },
+        "correctPage": null
+      },
+      "full": [
+        {
+          "provider": "contextdev",
+          "tasks": 298,
+          "retrieval": {
+            "successes": 235,
+            "tasks": 277,
+            "rate": 0.8483754512635379,
+            "ci": [
+              0.7822870789191763,
+              0.912906732117812
+            ]
+          },
+          "coverage": null
+        },
+        {
+          "provider": "tinyfish",
+          "tasks": 298,
+          "retrieval": {
+            "successes": 225,
+            "tasks": 277,
+            "rate": 0.8122743682310469,
+            "ci": [
+              0.7521729840208101,
+              0.875
+            ]
+          },
+          "coverage": null
+        },
+        {
+          "provider": "linkup",
+          "tasks": 298,
+          "retrieval": {
+            "successes": 248,
+            "tasks": 277,
+            "rate": 0.8953068592057761,
+            "ci": [
+              0.8278382213812677,
+              0.9511278195488722
+            ]
+          },
+          "coverage": null
+        },
+        {
+          "provider": "you",
+          "tasks": 298,
+          "retrieval": {
+            "successes": 216,
+            "tasks": 277,
+            "rate": 0.779783393501805,
+            "ci": [
+              0.6975794006371964,
+              0.8578204860143109
+            ]
+          },
+          "coverage": null
+        }
+      ]
+    },
+    {
+      "track": "map",
+      "coreTasks": 15,
+      "coreSites": 15,
+      "fullTasks": 60,
+      "leader": "spider",
+      "providers": [
+        {
+          "provider": "firecrawl",
+          "agent": {
+            "successes": 13,
+            "tasks": 15,
+            "rate": 0.8666666666666667,
+            "ci": [
+              0.6666666666666666,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 13,
+            "tasks": 15,
+            "rate": 0.8666666666666667,
+            "ci": [
+              0.6666666666666666,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.013207769230769235,
+          "medianMs": 11285.130854000032,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 375,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 0,
+            "pagesRead": 19,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 43951,
+            "output": 10550,
+            "modelUsd": 0.09670100000000001
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "contextdev",
+          "agent": {
+            "successes": 12,
+            "tasks": 15,
+            "rate": 0.8,
+            "ci": [
+              0.6,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 12,
+            "tasks": 15,
+            "rate": 0.8,
+            "ci": [
+              0.6,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.00979383333333333,
+          "medianMs": 6364.941557000013,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 206,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 0,
+            "pagesRead": 20,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 36506,
+            "output": 8284,
+            "modelUsd": 0.07792600000000001
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "string",
+          "agent": {
+            "successes": 14,
+            "tasks": 15,
+            "rate": 0.9333333333333333,
+            "ci": [
+              0.8,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 14,
+            "tasks": 15,
+            "rate": 0.9333333333333333,
+            "ci": [
+              0.8,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.009836499999999998,
+          "medianMs": 8371.415198499986,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 463,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 1,
+            "readLimitHits": 0,
+            "argMismatches": 0,
+            "pagesRead": 18,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 36256,
+            "output": 11051,
+            "modelUsd": 0.09151100000000001
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "spider",
+          "agent": {
+            "successes": 15,
+            "tasks": 15,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 15,
+            "tasks": 15,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.011481380623333334,
+          "medianMs": 10117.717707999982,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 7705,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": null,
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 0,
+            "pagesRead": 15,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 104768,
+            "output": 9186,
+            "modelUsd": 0.15069799999999997
+          },
+          "tier": "top"
+        }
+      ],
+      "gaps": [
+        {
+          "provider": "string",
+          "reference": "spider",
+          "pairedTasks": 15,
+          "difference": -0.06666666666666667,
+          "ci": [
+            -0.2,
+            0
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "firecrawl",
+          "reference": "spider",
+          "pairedTasks": 15,
+          "difference": -0.13333333333333333,
+          "ci": [
+            -0.3333333333333333,
+            0
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "contextdev",
+          "reference": "spider",
+          "pairedTasks": 15,
+          "difference": -0.2,
+          "ci": [
+            -0.4,
+            0
+          ],
+          "resolved": false
+        }
+      ],
+      "controls": {
+        "none": {
+          "successes": 0,
+          "tasks": 15,
+          "rate": 0,
+          "ci": [
+            0,
+            0
+          ]
+        },
+        "correctPage": null
+      },
+      "full": [
+        {
+          "provider": "contextdev",
+          "tasks": 60,
+          "retrieval": {
+            "successes": 43,
+            "tasks": 60,
+            "rate": 0.7166666666666667,
+            "ci": [
+              0.4603174603174603,
+              0.9491525423728814
+            ]
+          },
+          "coverage": null
+        },
+        {
+          "provider": "string",
+          "tasks": 60,
+          "retrieval": {
+            "successes": 54,
+            "tasks": 60,
+            "rate": 0.9,
+            "ci": [
+              0.7301587301587301,
+              1
+            ]
+          },
+          "coverage": null
+        }
+      ]
+    },
+    {
+      "track": "crawl",
+      "coreTasks": 12,
+      "coreSites": 12,
+      "fullTasks": 40,
+      "leader": "scrapfly",
+      "providers": [
+        {
+          "provider": "firecrawl",
+          "agent": {
+            "successes": 12,
+            "tasks": 12,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 12,
+            "tasks": 12,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.08293708333333334,
+          "medianMs": 27101.208119999923,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 93839.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": {
+            "expected": 91,
+            "returnedWithTitle": 91,
+            "returnedNoTitle": 0,
+            "exact": 91,
+            "loose": 91
+          },
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 1,
+            "readLimitHits": 0,
+            "argMismatches": 0,
+            "pagesRead": 16,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 326730,
+            "output": 16703,
+            "modelUsd": 0.410245
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "contextdev",
+          "agent": {
+            "successes": 11,
+            "tasks": 12,
+            "rate": 0.9166666666666666,
+            "ci": [
+              0.75,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 11,
+            "tasks": 12,
+            "rate": 0.9166666666666666,
+            "ci": [
+              0.75,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.05857054545454545,
+          "medianMs": 22589.535693000013,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 215015.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": {
+            "expected": 91,
+            "returnedWithTitle": 90,
+            "returnedNoTitle": 0,
+            "exact": 42,
+            "loose": 90
+          },
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 2,
+            "readLimitHits": 0,
+            "argMismatches": 0,
+            "pagesRead": 15,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 291851,
+            "output": 19445,
+            "modelUsd": 0.389076
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "scrapfly",
+          "agent": {
+            "successes": 12,
+            "tasks": 12,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 12,
+            "tasks": 12,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.03494608333333333,
+          "medianMs": 15188.308131999982,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 81333.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": {
+            "expected": 91,
+            "returnedWithTitle": 91,
+            "returnedNoTitle": 0,
+            "exact": 91,
+            "loose": 91
+          },
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 0,
+            "argMismatches": 0,
+            "pagesRead": 18,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 325413,
+            "output": 15188,
+            "modelUsd": 0.40135300000000007
+          },
+          "tier": "top"
+        },
+        {
+          "provider": "spider",
+          "agent": {
+            "successes": 12,
+            "tasks": 12,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "retrieval": {
+            "successes": 12,
+            "tasks": 12,
+            "rate": 1,
+            "ci": [
+              1,
+              1
+            ]
+          },
+          "costPerSuccessUsd": 0.0811652146666667,
+          "medianMs": 25147.922145500008,
+          "coverage": null,
+          "medianNoise": null,
+          "medianBytes": 75437.5,
+          "answerFound": null,
+          "answerPast12k": null,
+          "titles": {
+            "expected": 91,
+            "returnedWithTitle": 0,
+            "returnedNoTitle": 91,
+            "exact": 0,
+            "loose": 0
+          },
+          "diagnostics": {
+            "parseFailures": 0,
+            "strictParseFailures": 0,
+            "readLimitHits": 1,
+            "argMismatches": 0,
+            "pagesRead": 36,
+            "agentPassRetrievalFail": []
+          },
+          "tokens": {
+            "input": 850373,
+            "output": 20055,
+            "modelUsd": 0.9506480000000002
+          },
+          "tier": "top"
+        }
+      ],
+      "gaps": [
+        {
+          "provider": "spider",
+          "reference": "scrapfly",
+          "pairedTasks": 12,
+          "difference": 0,
+          "ci": [
+            0,
+            0
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "firecrawl",
+          "reference": "scrapfly",
+          "pairedTasks": 12,
+          "difference": 0,
+          "ci": [
+            0,
+            0
+          ],
+          "resolved": false
+        },
+        {
+          "provider": "contextdev",
+          "reference": "scrapfly",
+          "pairedTasks": 12,
+          "difference": -0.08333333333333333,
+          "ci": [
+            -0.25,
+            0
+          ],
+          "resolved": false
+        }
+      ],
+      "controls": {
+        "none": {
+          "successes": 0,
+          "tasks": 12,
+          "rate": 0,
+          "ci": [
+            0,
+            0
+          ]
+        },
+        "correctPage": null
+      },
+      "full": [
+        {
+          "provider": "contextdev",
+          "tasks": 40,
+          "retrieval": {
+            "successes": 36,
+            "tasks": 40,
+            "rate": 0.9,
+            "ci": [
+              0.7,
+              1
+            ]
+          },
+          "coverage": null
+        }
+      ]
+    }
+  ]
+}

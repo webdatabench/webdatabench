@@ -1,0 +1,18 @@
+[
+  {
+    "at": "2026-12-18T18:08:09.486Z",
+    "phase": "before",
+    "modelBackend": "claude-cli",
+    "credits": 350917.975954,
+    "keys": {
+      "campaign": "20261218b",
+      "openAt": "2026-12-18T18:08:08.739Z",
+      "openSha256": "0e7efae2e6e0b72e7e784cbf097115d88b5da9fde7ed519249e56060fa2292b8"
+    }
+  },
+  {
+    "at": "2026-12-18T18:13:25.668Z",
+    "phase": "after",
+    "credits": 350396.983511
+  }
+]
