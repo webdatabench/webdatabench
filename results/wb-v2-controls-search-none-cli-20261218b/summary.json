@@ -1,0 +1,73 @@
+{
+  "methodology": {
+    "bootstrap": "paired site-clustered percentile bootstrap; resample sites with replacement, retaining all tasks per site",
+    "samples": 2000,
+    "seed": 19019,
+    "multiplicity": "Exploratory unadjusted 95% intervals. Multiple comparisons and selecting the best on these same data increase false-positive risk; unresolved is not a tie.",
+    "cost": "Total API and estimated model spend, including failures, divided by successful tasks. n/a excluded from success denominator.",
+    "pricing": "Model list-price estimates; verify frozen prices before publishing."
+  },
+  "groups": [
+    {
+      "track": "search",
+      "provider": "none",
+      "lane": "default",
+      "mode": "agent",
+      "cohort": "control",
+      "tasks": 30,
+      "na": 0,
+      "successes": 6,
+      "successRate": 0.2,
+      "ci95": [
+        0,
+        0.4411764705882353
+      ],
+      "successfulMedianMs": 2691.5416665000002,
+      "successfulP90Ms": 3627.000833000002,
+      "totalUsd": 0.080147,
+      "costPerSuccessUsd": 0.013357833333333333,
+      "errors": {},
+      "families": {
+        "fresh": {
+          "tasks": 3,
+          "successRate": 0
+        },
+        "latest-version": {
+          "tasks": 6,
+          "successRate": 0
+        },
+        "registry-version": {
+          "tasks": 6,
+          "successRate": 0
+        },
+        "not-found": {
+          "tasks": 3,
+          "successRate": 1
+        },
+        "company-financials": {
+          "tasks": 3,
+          "successRate": 0
+        },
+        "docs-heading": {
+          "tasks": 6,
+          "successRate": 0
+        },
+        "entity-facts": {
+          "tasks": 3,
+          "successRate": 1
+        }
+      }
+    }
+  ],
+  "comparisons": [],
+  "providerSpend": {
+    "none": {
+      "usd": 0.08014700000000002,
+      "apiUsd": 0,
+      "modelUsd": 0.08014700000000002,
+      "maxUsd": 30,
+      "reached": false
+    }
+  },
+  "callErrors": {}
+}

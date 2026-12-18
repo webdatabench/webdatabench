@@ -110,7 +110,7 @@ function load(): Campaign[] {
   // A quick check is a diagnostic. One dropped here stops the build with its own message, not a schema error.
   parsed.forEach((x, i) => refuseQuickJson(x, `src/data/campaigns/${files[i]}`));
   const isAddon = (x: unknown): boolean => typeof x === "object" && x !== null && "addsTo" in x;
-  const addons = parsed.filter(isAddon).map((x) => addonSchema.parse(x)).sort((a, b) => a.date.localeCompare(b.date));
+  const addons = parsed.filter(isAddon).map((x) => addonSchema.parse(x)).sort((a, b) => a.date.localeCompare(b.date) || a.campaign.localeCompare(b.campaign));
   const campaigns = parsed.filter((x) => !isAddon(x)).map((x) => campaignSchema.parse(x));
   for (const a of addons) if (!campaigns.some((c) => c.id === a.addsTo)) throw new Error(`Add-on ${a.campaign} names campaign ${a.addsTo}, which has no file.`);
   for (const id of Object.keys(site.upcoming)) if (!campaigns.some((c) => c.id === id)) throw new Error(`src/data/site.json lists runs under way in campaign ${id}, which has no file.`);
