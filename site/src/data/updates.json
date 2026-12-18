@@ -1,5 +1,11 @@
 [
  {
+  "date": "2026-12-18",
+  "title": "Later runs on v2 are graded on the keys of their own day",
+  "text": "Keys are read again from the same sources right before and right after a later run, for any provider. The row's note also gives its score on the keys frozen on October 19. We made this change after Spider's run of December 15 lost points to package versions that had moved. That run stays as published, and so does every posted row.",
+  "href": "/methodology#freeze"
+ },
+ {
   "date": "2026-12-15",
   "title": "Campaign v2 is shown first",
   "text": "The home and track pages now start with campaign v2, because its tasks, runner and grader are published for all four tracks. Campaign v3 is still the newest, and its charts follow under their own heading.",

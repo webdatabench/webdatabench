@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "addsTo": "v2",
+ "campaign": "measure-v2-spider-scrape-20261218a",
+ "date": "2026-12-18",
+ "note": "Web Data Bench ran Spider on December 18, 2026, on the same 40 tasks with the same harness and grader. It is graded on each task's key as resolved at the start and the end of the run, the way every posted row was graded on the keys of its own day; 4 of 40 keys had changed since October 19, 2026. On the keys frozen on October 19, 2026 it scores 35 of 40. Earlier Spider runs stay under it. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+ "providers": [
+  {
+   "id": "spider",
+   "name": "Spider"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "scrape",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 0.95,
+     "successes": 38,
+     "tasks": 40,
+     "ci": [
+      0.8809523809523809,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.009023396665193858,
+     "medianMs": 3817.5486045000216,
+     "p95Ms": null,
+     "responseRate": 1,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": [],
+   "standing": {
+    "tiers": {
+     "firecrawl": "below",
+     "contextdev": "top",
+     "tinyfish": "below",
+     "linkup": "top",
+     "scrapfly": "top",
+     "browserbase": "below",
+     "you": "below",
+     "jina": "below",
+     "string": "top",
+     "spider": "top"
+    },
+    "gaps": [
+     {
+      "provider": "firecrawl",
+      "reference": "spider",
+      "difference": -0.15,
+      "ci": [
+       -0.3023255813953488,
+       -0.022727272727272728
+      ]
+     },
+     {
+      "provider": "tinyfish",
+      "reference": "spider",
+      "difference": -0.175,
+      "ci": [
+       -0.30952380952380953,
+       -0.05263157894736842
+      ]
+     },
+     {
+      "provider": "browserbase",
+      "reference": "spider",
+      "difference": -0.2,
+      "ci": [
+       -0.375,
+       -0.02702702702702703
+      ]
+     },
+     {
+      "provider": "you",
+      "reference": "spider",
+      "difference": -0.225,
+      "ci": [
+       -0.36585365853658536,
+       -0.08108108108108109
+      ]
+     },
+     {
+      "provider": "jina",
+      "reference": "spider",
+      "difference": -0.8,
+      "ci": [
+       -0.9459459459459459,
+       -0.6486486486486487
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "sources": [
+  "site/src/data/addons/v2-spider-scrape-20261218a",
+  "results/measure-v2-spider-scrape-20261218a",
+  "results/wb-v2-core-scrape-spider-20261218a",
+  "results/20261218a"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "none": {
+    "usd": 0.083842,
+    "apiUsd": 0,
+    "modelUsd": 0.083842,
+    "maxUsd": 30,
+    "reached": false
+  }
+}

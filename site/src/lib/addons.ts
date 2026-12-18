@@ -120,7 +120,8 @@ const isMeasured = (file: unknown): boolean => typeof file === "object" && file 
 /**
  * A later run on a v2 track: the rows of the add-on's own providers, from a build that measured them beside the posted
  * rows. The build must be the posted one with those providers added and nothing else moved, so every other row in the
- * file has to be the row the site already shows: same tasks, same score, same tier.
+ * file has to be the row the site already shows: same tasks, same score. Its tier is the same too, unless the add-on is
+ * a rerun (it has rowIds) that now leads. Then the tiers and gaps of the whole track move together, as `standing`.
  */
 function measuredRows(id: string, file: unknown, added: readonly string[], where: string, rowIds: Readonly<Record<string, string>> = {}): AddonTrack {
   const t = measuredTrackSchema.parse(file);
@@ -131,26 +132,36 @@ function measuredRows(id: string, file: unknown, added: readonly string[], where
   const posted = results.tracks.find((x) => x.id === id);
   if (!posted) throw new Error(`${where}: the v2 campaign has no ${id} track.`);
   if (posted.tasks !== t.coreTasks) throw new Error(`${where} scores ${t.coreTasks} tasks and the posted ${id} track has ${posted.tasks}, so it is not the same frozen set.`);
+  const leader = t.providers.find((p) => !t.gaps.some((g) => g.provider === p.provider))?.provider;
+  const leads = leader !== undefined && added.some((p) => idIn(p) === leader);
+  const rerun = added.length > 0 && added.every((p) => rowIds[p] !== undefined && rowIds[p] !== p);
   for (const p of posted.providers) {
     if (!p.agent || (added.includes(p.id) && idIn(p.id) === p.id)) continue;
     const now = t.providers.find((x) => x.provider === p.id);
     if (!now || now.agent.successes !== p.agent.successes || now.agent.tasks !== p.agent.tasks) throw new Error(`${where}: ${p.id}'s ${id} score differs from the posted one. A later run must leave every other row as it was.`);
     const tier = posted.detected.some((d) => d.provider === p.label) ? "below" : "top";
-    if (now.tier !== tier) throw new Error(`${where}: adding ${added.join(", ")} moves ${p.id} to the ${now.tier} tier on ${id}. Rebuild src/data/results.json from this build so the whole track changes together.`);
+    if (now.tier !== tier && !(rerun && leads)) throw new Error(`${where}: adding ${added.join(", ")} moves ${p.id} to the ${now.tier} tier on ${id}. Rebuild src/data/results.json from this build so the whole track changes together.`);
   }
   // The posted gaps are measured against the posted leader. If an added provider now leads, they no longer hold.
-  const leader = t.providers.find((p) => !t.gaps.some((g) => g.provider === p.provider))?.provider;
-  if (leader && added.some((p) => idIn(p) === leader) && posted.detected.length) throw new Error(`${where}: ${leader} now leads ${id}, and the posted gaps are measured against another provider. Rebuild src/data/results.json from this build so the whole track changes together.`);
+  // A rerun carries the track's new gaps with it. Any other add-on needs the posted file rebuilt.
+  if (leads && !rerun && posted.detected.length) throw new Error(`${where}: ${leader} now leads ${id}, and the posted gaps are measured against another provider. Rebuild src/data/results.json from this build so the whole track changes together.`);
   const rows = added.map((provider) => {
     const p = t.providers.find((x) => x.provider === idIn(provider));
     if (!p || p.agent.rate === null) throw new Error(`${where} has no ${id} score for ${idIn(provider)}.`);
     return unmarked({ ...blank, provider, rate: p.agent.rate, successes: p.agent.successes, tasks: p.agent.tasks, ci: pair(p.agent.ci), tier: p.tier, costUsd: p.costPerSuccessUsd, medianMs: p.medianMs, responseRate: p.retrieval.rate });
   });
-  const gaps = t.gaps.flatMap((g) => {
-    const ci = pair(g.ci);
-    return added.some((p) => idIn(p) === g.provider) && g.resolved && g.difference !== null && ci ? [{ provider: providerOf(g.provider), reference: providerOf(g.reference), difference: g.difference, ci }] : [];
-  });
-  return { id, rows, ...(gaps.length ? { gaps } : {}) };
+  // The rows the site ranks: one a provider, its newest. A provider's superseded rows are in the file and left out here.
+  const ranked = new Set([...posted.providers.flatMap((p) => (p.agent && !added.includes(p.id) ? [p.id] : [])), ...added.map(idIn)]);
+  const resolved = (of: (row: string) => boolean) =>
+    t.gaps.flatMap((g) => {
+      const ci = pair(g.ci);
+      return of(g.provider) && g.resolved && g.difference !== null && ci ? [{ provider: providerOf(g.provider), reference: providerOf(g.reference), difference: g.difference, ci }] : [];
+    });
+  const gaps = resolved((row) => added.some((p) => idIn(p) === row));
+  if (!rerun) return { id, rows, ...(gaps.length ? { gaps } : {}) };
+  if (leader && !ranked.has(leader)) throw new Error(`${where}: the gaps are measured against ${leader}, an earlier run the site no longer ranks.`);
+  const tiers = Object.fromEntries(t.providers.filter((p) => ranked.has(p.provider)).map((p) => [providerOf(p.provider), p.tier]));
+  return { id, rows, ...(gaps.length ? { gaps } : {}), standing: { tiers, gaps: resolved((row) => ranked.has(row)) } };
 }
 
 const isProbe = (file: unknown): boolean => typeof file === "object" && file !== null && "probe" in file;

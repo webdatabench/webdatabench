@@ -1,0 +1,40 @@
+{
+  "pass": true,
+  "modelBackend": "claude-cli",
+  "postedBackend": "openai-compatible-proxy",
+  "rule": "For each control, the paired difference (this run minus the posted one, on the same core tasks) has a 95% site-clustered bootstrap interval containing 0.",
+  "controls": [
+    {
+      "control": "model alone",
+      "oursRun": "wb-v2-controls-search-none-cli-20261218a",
+      "postedRun": "wb-v2-controls-search-none-v1",
+      "ours": {
+        "tasks": 30,
+        "successes": 7
+      },
+      "posted": {
+        "tasks": 30,
+        "successes": 5
+      },
+      "pairedTasks": 30,
+      "difference": 0.06666666666666667,
+      "ci": [
+        0,
+        0.16666666666666666
+      ],
+      "withinInterval": true,
+      "disagreements": [
+        {
+          "taskId": "search-none-puppeteer",
+          "ours": true,
+          "posted": false
+        },
+        {
+          "taskId": "search-page-https-fastapi-tiangolo-com-tutorial-header-param-models",
+          "ours": true,
+          "posted": false
+        }
+      ]
+    }
+  ]
+}

@@ -151,7 +151,7 @@ So a later run, by any provider, is graded the way the posted rows were:
 4. The build (`scripts/v2-later-measure.mjs`) checks that the opening set came before the first call, that the closing set came after the last, and that the opening set is the one the run recorded. It stops otherwise.
 5. A task passes when the answer matches its opening key or its closing key. A release that lands mid-run counts against no one.
 
-Only the key changes. A task whose fresh resolution asks a different question, such as a new fiscal year, keeps its frozen key. So does a task whose recipe can't be resolved. The report lists each one with the reason.
+Only the key changes. A task whose fresh resolution asks a different question, such as a new fiscal year, keeps its frozen key. When one of the two sets can't resolve a task, the other set's key decides. When neither can, the task keeps its frozen key. The report lists each one with the reason.
 
 The later row ranks on its window. The same answers graded on the October keys appear beside it in the report and in the site's note, and that number never ranks. Posted rows keep their October keys and their numbers, and the build stops if any of them moves. Controls stay on the frozen keys, because they compare the model endpoint with the posted controls on the same tasks.
 

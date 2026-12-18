@@ -1,0 +1,23 @@
+{
+  "addsTo": "v2",
+  "campaign": "measure-v2-spider-scrape-20261218a",
+  "date": "2026-12-18",
+  "note": "Web Data Bench ran Spider on December 18, 2026, on the same 40 tasks with the same harness and grader. It is graded on each task's key as resolved at the start and the end of the run, the way every posted row was graded on the keys of its own day; 4 of 40 keys had changed since October 19, 2026. On the keys frozen on October 19, 2026 it scores 35 of 40. Earlier Spider runs stay under it. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+  "providers": [
+    {
+      "id": "spider",
+      "name": "Spider"
+    }
+  ],
+  "rowIds": {
+    "spider": "spider-20261218"
+  },
+  "tracks": {
+    "scrape": "scrape.json"
+  },
+  "sources": [
+    "results/measure-v2-spider-scrape-20261218a",
+    "results/wb-v2-core-scrape-spider-20261218a",
+    "results/20261218a"
+  ]
+}

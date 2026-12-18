@@ -48,6 +48,9 @@ export default function Methodology() {
           <p>
             Keys come from official sources: a package registry, a project&apos;s own API, a sitemap checked by an independent crawl, or the page itself. If a source gives different answers while a task is running, that task is left out for every provider. Keys that drift after the freeze are listed in the report.
           </p>
+          <p>
+            A provider that runs weeks after the rest meets keys that have since moved, such as a package version. From December 18, 2026, a later run on v2 is graded on keys read again from the same sources right before and right after it, for any provider. The row&apos;s note also gives its score on the original keys. We added this rule after Spider&apos;s own run of December 15 lost points to moved keys. <a href={repoFile("docs/MEASURE-v2.md")}>The full rule</a> is in the repository.
+          </p>
         </div>
       </Section>
 

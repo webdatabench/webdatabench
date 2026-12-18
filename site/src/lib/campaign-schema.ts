@@ -133,6 +133,11 @@ export const addonSchema = z.object({
       notes: z.array(z.string()).default([]),
       /** Gaps from these rows to the best provider that rule out chance, when the run's report tests them. */
       gaps: z.array(gapSchema).optional(),
+      /**
+       * Set by a provider's rerun of a v2 track: every ranked provider's tier, and every gap that rules out chance, as
+       * the run's build computed them. A rerun can take the lead, and then every gap is measured against it.
+       */
+      standing: z.object({ tiers: z.record(z.string(), z.enum(["top", "below"])), gaps: z.array(gapSchema) }).optional(),
     }),
   ),
   /** Its files, as paths in the repository. Listed with the campaign's own. */

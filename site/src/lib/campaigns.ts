@@ -46,7 +46,7 @@ export function withAddon(campaign: Campaign, addon: Addon): Campaign {
     providers: [...names].map(([id, name]) => ({ id, name })),
     sources: [...campaign.sources, ...addon.sources],
     tracks: campaign.tracks.map((track) => {
-      const { rows = [], notes = [], gaps = [] } = addon.tracks.find((t) => t.id === track.id) ?? {};
+      const { rows = [], notes = [], gaps = [], standing } = addon.tracks.find((t) => t.id === track.id) ?? {};
       if (!rows.length) return track;
       const before = (provider: string): EarlierRun[] =>
         track.rows.flatMap((old) => {
@@ -61,15 +61,17 @@ export function withAddon(campaign: Campaign, addon: Addon): Campaign {
       });
       const replaced = (provider: string, run: string | null): boolean => rows.some((r) => r.provider === provider && (r.separateRun?.campaign ?? null) === run);
       const all = { ...track, rows: [...track.rows.filter((r) => !replaced(r.provider, r.separateRun?.campaign ?? null)), ...added] };
+      // The newest rerun's build saw every posted row beside the new one, so its tiers and gaps hold for the whole track.
+      const tiered = (r: Row): Row => (standing?.tiers[r.provider] && !r.separateRun ? { ...r, tier: standing.tiers[r.provider] ?? r.tier } : r);
       return {
         ...track,
         // "Every provider returned all 30 pages right" is about the ranked rows only.
         scoreNote: rows.some((r) => r.separateRun) ? track.scoreNote.replace(/^Every provider /, "Every ranked provider ") : track.scoreNote,
-        rows: [...all.rows.filter((r) => !r.separateRun), ...separate(all)],
+        rows: [...all.rows.filter((r) => !r.separateRun).map(tiered), ...separate(all)],
         unranked: track.unranked.filter((x) => !replaced(x.provider, null)),
         notRun: track.notRun.filter((x) => !rows.some((r) => r.provider === x.provider)),
         notes: [...track.notes, ...notes],
-        gaps: [...track.gaps.filter((g) => !replaced(g.provider, null)), ...gaps],
+        gaps: standing ? standing.gaps : [...track.gaps.filter((g) => !replaced(g.provider, null)), ...gaps],
       };
     }),
   };
