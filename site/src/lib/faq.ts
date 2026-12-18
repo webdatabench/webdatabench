@@ -78,7 +78,7 @@ export const faqs: readonly Faq[] = [
   {
     id: "wrong-key",
     q: "An answer key looks wrong. Can it change?",
-    a: "Open an issue with the task id, the key and the official source that disagrees. If the source changed after the keys were frozen, the frozen key stays in the score and the drift is reported beside it.",
+    a: "Open an issue with the task id, the key and the official source that disagrees. If the source changed after the keys were frozen, rows from the campaign's own dates keep the frozen key. A later run on v2 is graded on keys read again around that run, and its note gives the score on the original keys too.",
   },
   {
     id: "other-models",

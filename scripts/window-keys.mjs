@@ -46,7 +46,19 @@ const { resolve } = await import('../src/tasks/resolve.ts');
 const { getJson } = await import('../src/tasks/io.ts');
 // The resolver's own User-Agent names the upstream maintainer. A run by someone else must not use it.
 const send = globalThis.fetch;
-globalThis.fetch = (input, init = {}) => send(input, { ...init, headers: { ...init.headers, 'User-Agent': 'web-bench key window' } });
+// A key source that drops a connection or rate-limits gets three more tries. The retry sits here because the resolver
+// remembers a failed read for the life of the process. The last answer, good or bad, goes back to the resolver.
+globalThis.fetch = async (input, init = {}) => {
+  for (const wait of [5, 15, 40, null]) {
+    const attempt = { ...init, signal: AbortSignal.timeout(120_000), headers: { ...init.headers, 'User-Agent': 'web-bench key window' } };
+    try {
+      const response = await send(input, attempt);
+      if (wait === null || (response.status !== 429 && response.status < 500)) return response;
+      await response.body?.cancel();
+    } catch (error) { if (wait === null) throw error; }
+    await new Promise(done => setTimeout(done, wait * 1000));
+  }
+};
 
 /**
  * The release recipe refuses a release older than 14 days, a rule for picking fresh tasks when a campaign is made.

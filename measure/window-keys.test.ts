@@ -52,6 +52,18 @@ test("the window must enclose the run, for the same campaign and every task", as
   assert.match(checkWindow({ open: window.close, close: window.open }, run).join(), /not an opening and a closing set/);
 });
 
+test("a set that failed to resolve a task never lets the frozen key back in", async () => {
+  const failing = async (): Promise<Task> => { throw new Error("fetch failed"); };
+  const live = await set("open", "2026-12-20T10:00:00Z");
+  const dead = await resolveKeySet({ tasks: frozen, resolver: failing, phase: "close", campaign: "c1", keysFrozen: "2026-10-19" });
+  const click = frozen[0]!;
+  for (const window of [{ open: live, close: dead }, { open: dead, close: live }]) {
+    assert.equal(gradeOnWindow(click, { version: "8.5.1" }, true, window).success, true);
+    assert.equal(gradeOnWindow(click, { version: "8.5.0" }, true, window).success, false);
+  }
+  assert.equal(gradeOnWindow(click, { version: "8.5.0" }, true, { open: dead, close: dead }).success, true, "with no live key the frozen one decides");
+});
+
 test("an answer passes on the opening or the closing key, and the frozen grade stays available", async () => {
   const open = await set("open", "2026-12-20T10:00:00Z");
   live.click = "8.5.2"; // a release lands mid-run

@@ -279,6 +279,31 @@ test("a v2 later run is refused unless the build left every posted row as it was
   refused((t) => { t.providers = t.providers.filter((p) => p.provider !== "exa"); }, /no search score for exa/);
 });
 
+test("a rerun that takes the lead moves the whole track's tiers and gaps with it, and no posted score", () => {
+  const id = "firecrawl-20990203";
+  const lead = (t: Measured): void => {
+    const row = t.providers.find((p) => p.provider === "exa");
+    if (row) Object.assign(row, { provider: id, tier: "top" });
+    for (const p of t.providers) if (p.provider === "you") p.tier = "below"; else if (p.provider !== id) p.tier = "top";
+    t.gaps = t.providers.filter((p) => p.provider !== id).map((p) => ({ provider: p.provider, reference: id, difference: -0.3, ci: p.provider === "you" ? [-0.5, -0.1] : [-0.5, 0.1], resolved: p.provider === "you" }));
+  };
+  const about = { providers: [{ id: "firecrawl", name: "Firecrawl" }], rowIds: { firecrawl: id } };
+  const [[, addon]] = readAddons(v2Folder(measuredSearch(lead), about)) as [[string, Addon]];
+  const before = v2.tracks.find((t) => t.id === "search");
+  const after = withAddon(v2, addon).tracks.find((t) => t.id === "search");
+  assert.ok(before && after);
+  assert.deepEqual(after.gaps, [{ provider: "you", reference: "firecrawl", difference: -0.3, ci: [-0.5, -0.1] }], "every gap is against the new leader");
+  assert.deepEqual(after.rows.filter((r) => r.tier === "below").map((r) => r.provider), ["you"]);
+  const scores = (rows: typeof after.rows) => rows.filter((r) => r.provider !== "firecrawl").map(({ tier: _, ...r }) => r);
+  assert.deepEqual(scores(after.rows), scores(before.rows), "only tiers move");
+  // The next rerun's build decides again, so a lost lead gives the posted tiers and gaps back.
+  const lost = (t: Measured): void => { for (const x of [...t.providers, ...t.gaps] as { provider: string }[]) if (x.provider === "exa") x.provider = id; };
+  const [[, next]] = readAddons(v2Folder(measuredSearch(lost), { ...about, campaign: "fixture-v2-next", date: "2099-03-04" })) as [[string, Addon]];
+  const back = withAddon(withAddon(v2, addon), next).tracks.find((t) => t.id === "search");
+  assert.deepEqual(new Map(back?.rows.filter((r) => r.provider !== "firecrawl").map((r) => [r.provider, r.tier])), new Map(before.rows.filter((r) => r.provider !== "firecrawl").map((r) => [r.provider, r.tier])));
+  assert.deepEqual(back?.gaps.map((g) => g.reference), ["linkup"], "measured against the posted leader again");
+});
+
 test("the build stops when the featured campaign has no file, and when a run under way already has its row", () => {
   const missing = printSite([], { ...settings, featured: "v99", upcoming: {} });
   assert.notEqual(missing.status, 0);
