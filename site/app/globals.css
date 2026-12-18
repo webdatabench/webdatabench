@@ -506,36 +506,6 @@
     padding: 18px 12px 6px 0;
   }
 
-  /* A run that a newer one follows: the same columns, smaller and quieter. */
-  .ranked .earlier-run > *,
-  .plain .earlier-run > * {
-    color: var(--soft);
-    font-size: 0.82rem;
-    font-weight: 400;
-    height: auto;
-  }
-
-  .ranked .earlier-run .whisker line {
-    stroke: var(--soft);
-    stroke-width: 1;
-  }
-
-  .ranked .earlier-run .missed {
-    margin-top: 0;
-    padding-bottom: 4px;
-  }
-
-  .dated {
-    color: var(--soft);
-    font-weight: 400;
-  }
-
-  .separate-score + .separate-score {
-    display: block;
-    font-size: 0.82rem;
-    margin-top: 6px;
-  }
-
   .ranked tbody th {
     white-space: nowrap;
     width: 1%;
@@ -586,6 +556,22 @@
     font-family: var(--font-data), monospace;
     font-size: 1rem;
     font-weight: 700;
+  }
+
+  /* Two stacked lines a cell: the limit, and the plan it comes with. */
+  .limits td.num {
+    padding-block: 6px;
+  }
+
+  .limit {
+    font-family: var(--font-data), monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration-color: transparent;
+  }
+
+  .run-history {
+    margin-top: 40px;
   }
 
   .unit {
@@ -657,18 +643,10 @@
     fill: var(--paper);
   }
 
-  .plot .oval-earlier {
-    stroke: var(--soft);
-  }
-
   .key {
     display: inline-block;
     margin-inline: 1px 2px;
     vertical-align: -4px;
-  }
-
-  .dagger {
-    margin-left: 2px;
   }
 
   tr:target,

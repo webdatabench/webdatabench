@@ -120,11 +120,17 @@ function load(): Campaign[] {
   const campaigns = parsed.filter((x) => !isAddon(x)).map((x) => campaignSchema.parse(x));
   for (const a of addons) if (!campaigns.some((c) => c.id === a.addsTo)) throw new Error(`Add-on ${a.campaign} names campaign ${a.addsTo}, which has no file.`);
   for (const id of Object.keys(site.upcoming)) if (!campaigns.some((c) => c.id === id)) throw new Error(`src/data/site.json lists runs under way in campaign ${id}, which has no file.`);
+  for (const c of campaigns) for (const t of c.tracks) reportNotes.set(`${c.id} ${t.id}`, t.notes);
   return campaigns
     .map((c) => addons.filter((a) => a.addsTo === c.id).reduce(withAddon, c))
     .map((c) => withUpcoming(c, site.upcoming[c.id] ?? []))
     .sort((a, b) => b.from.localeCompare(a.from));
 }
+
+/** The notes each campaign file holds for its own tracks, by "campaign track". */
+const reportNotes = new Map<string, readonly string[]>();
+/** A track's notes from its campaign's own report, without the ones that later and separate runs added. */
+export const ownNotes = (campaign: Campaign, track: CampaignTrack): readonly string[] => reportNotes.get(`${campaign.id} ${track.id}`) ?? [];
 
 /** Newest first. */
 export const campaigns: readonly Campaign[] = load();
@@ -247,15 +253,22 @@ export function separateText(rows: readonly Separate[]): { shared: string; own: 
       `Web Data Bench ran ${listText(distinct(newest.map((x) => providerName(x.row.provider))))} separately on ${daysOf(newest)}. That is not the same measurement as the ranked rows, so it has no rank.`,
       ...parts.filter((p) => p.same).map((p) => sentence(first[p.key])),
       ...(newest.some((x) => x.track.rankBy === "medianMs") ? ["The calls came from a different machine and place, so small differences in time mean nothing."] : []),
-      ...(earlier.length ? [`The scores from ${daysOf(earlier)} are shown too.`, ...distinct(newest.flatMap((x) => (x.row.separateRun.changed ? [sentence(x.row.separateRun.changed)] : [])))] : []),
+      ...(earlier.length ? [`Earlier runs, from ${daysOf(earlier)}, are listed on the track page.`, ...distinct(newest.flatMap((x) => (x.row.separateRun.changed ? [sentence(x.row.separateRun.changed)] : [])))] : []),
     ].join(" "),
     own: parts.every((p) => p.same) ? [] : newest.map(({ track, row }) => ({ track, text: parts.filter((p) => !p.same).map((p) => sentence(row.separateRun[p.key])).join(" ") })),
   };
 }
 
-/** One line for each earlier run of a ranked provider: when it ran and what it scored. The chart draws them smaller. */
-export const earlierNotes = (track: CampaignTrack): string[] =>
-  ranked(track).flatMap((r) => (r.earlier ?? []).map((e) => `${providerName(r.provider)}'s earlier run, on ${day(e.date)}, campaign ${e.campaign}: ${scoreText(track, { ...e, earlier: undefined })}${e.successes !== null && Number.isInteger(e.successes) ? `, ${e.successes} of ${e.tasks}` : ""}. The row above it is the newest run on the same tasks.`));
+export type Run = { row: Row; date: string; run: string; shown: boolean };
+/**
+ * Every run of each provider measured after the rest of the track, newest first, with the one the chart shows marked.
+ * A provider measured only with the rest of the track is not in it.
+ */
+export const history = (track: CampaignTrack): Run[] => [
+  ...ranked(track).flatMap((r): Run[] => (r.laterRun ? [{ row: r, date: r.laterRun.date, run: r.laterRun.campaign, shown: true }, ...(r.earlier ?? []).map((e) => ({ row: { ...e, laterRun: null }, date: e.date, run: e.campaign, shown: false }))] : [])),
+  ...separateByProvider(track).flatMap(({ newest, earlier }) => [newest, ...earlier].map((r): Run => ({ row: r, date: r.separateRun.date, run: r.separateRun.campaign, shown: r === newest }))),
+];
+export const hasHistory = (track: CampaignTrack): boolean => history(track).length > 0;
 
 const rightOf = (r: Row): string => `${r.successes ?? Math.round(r.rate * r.tasks)} of ${r.tasks}`;
 

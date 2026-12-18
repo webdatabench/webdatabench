@@ -1,6 +1,12 @@
 [
  {
   "date": "2026-12-18",
+  "title": "Rate limits added, and one row a provider in every chart",
+  "text": "The home page now lists the rate limits each provider publishes, read from their own pages on December 18, 2026. Charts show each provider once, with its newest run. Run dates and earlier runs moved to a list under each chart on the track pages, and no score changed. Spider, which maintains this site, is the provider with the most runs on that list.",
+  "href": "/"
+ },
+ {
+  "date": "2026-12-18",
   "title": "Tied providers are listed by cost",
   "text": "Providers with the same score were listed by name. They are now listed by the lower cost, which is the order the v2 reports already use. They are still marked as tied, and no score changed. Spider maintains this site, so here is what it moves: on v2 scrape Spider is listed above Context.dev, on v2 search TinyFish is listed above Spider, and on v2 crawl Scrapfly is listed first. Tied rows in v1 and v3 move too.",
   "href": "/methodology#cost"

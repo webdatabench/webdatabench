@@ -1,9 +1,10 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
-import { campaigns, closedNote, latest, ordered, providerBySlug, providers, rankedIn, ranIn, scoreText, separate, separateText, shortfall, standing, trackName, trackNameInline, underWay, upcomingFor, type Provider, type SeparateRow, type Standing } from "@/lib/campaigns";
-import { ciText, cents, day, daySpan, dollars, listText, seconds, shortDay } from "@/lib/format";
+import { campaigns, closedNote, history, latest, ordered, providerBySlug, providers, rankedIn, ranIn, scoreText, separate, separateByProvider, separateText, shortfall, standing, trackName, trackNameInline, underWay, upcomingFor, type Provider, type SeparateRow, type Standing } from "@/lib/campaigns";
+import { ciText, cents, daySpan, dollars, listText, seconds } from "@/lib/format";
 import { providerFiles } from "@/lib/providers";
 import { absoluteUrl, pageMetadata, repoFile } from "@/lib/site";
 import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
@@ -28,12 +29,12 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-/** Where a provider stands on a track, with its rows from separate runs, newest first, when it has any. */
-type Line = { track: CampaignTrack; at: Standing | { kind: "separate"; row: SeparateRow; earlier: boolean; dated: boolean } };
+/** Where a provider stands on a track, with the newest of its separate runs when it has any. */
+type Line = { track: CampaignTrack; at: Standing | { kind: "separate"; row: SeparateRow } };
 function linesOf(campaign: Campaign, provider: Provider): Line[] {
   return campaign.tracks.flatMap((track): Line[] => {
     const at = standing(track, provider.id);
-    const apart = separate(track).filter((r) => r.provider === provider.id).map((row, i, all): Line => ({ track, at: { kind: "separate", row, earlier: i > 0, dated: all.length > 1 } }));
+    const apart = separateByProvider(track).filter((x) => x.newest.provider === provider.id).map(({ newest: row }): Line => ({ track, at: { kind: "separate", row } }));
     return apart.length && at.kind === "not-run" ? apart : [{ track, at }, ...apart];
   });
 }
@@ -41,7 +42,7 @@ function linesOf(campaign: Campaign, provider: Provider): Line[] {
 function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Provider }) {
   const rows = linesOf(campaign, provider);
   const apart = separateText(campaign.tracks.flatMap((track) => separate(track).filter((r) => r.provider === provider.id).map((row) => ({ track, row }))));
-  const later = rows.flatMap(({ track, at }) => (at.kind === "ranked" && at.row.laterRun ? [{ track, run: at.row.laterRun }] : []));
+  const again = campaign.tracks.filter((t) => history(t).some((r) => r.row.provider === provider.id));
   return (
     <>
       <div className="scroller" tabIndex={0} role="region" aria-label={`${provider.name} in campaign ${campaign.name}`}>
@@ -61,11 +62,9 @@ function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Pr
           </thead>
           <tbody>
             {rows.map(({ track, at }) => (
-              <tr key={`${track.id}${at.kind === "separate" ? at.row.separateRun.campaign : ""}`} id={`${campaign.id}-${track.id}${at.kind === "separate" ? `-separate${at.earlier ? `-${at.row.separateRun.campaign}` : ""}` : ""}`} className={at.kind === "separate" && at.earlier ? "earlier-run" : undefined}>
+              <tr key={`${track.id} ${at.kind}`} id={`${campaign.id}-${track.id}${at.kind === "separate" ? "-separate" : ""}`}>
                 <th scope="row">
                   <Link href={`/${campaign.id}#${track.id}`}>{trackName(track.id)}</Link>
-                  {at.kind === "ranked" && at.row.laterRun ? "†" : ""}
-                  {at.kind === "separate" && at.dated ? <span className="unit dated">{shortDay(at.row.separateRun.date)}</span> : null}
                 </th>
                 {at.kind === "ranked" || at.kind === "separate" ? (
                   <>
@@ -100,11 +99,18 @@ function CampaignRows({ campaign, provider }: { campaign: Campaign; provider: Pr
           </tbody>
         </table>
       </div>
-      {later.map(({ track, run }) => (
-        <p key={track.id} className="section-note">
-          † {trackName(track.id)}, later run on {day(run.date)}, campaign {run.campaign}. {run.note}
+      {again.length ? (
+        <p className="section-note">
+          These are {provider.name}&apos;s newest runs. When each one ran, what differed and any runs before it:{" "}
+          {again.map((t, i) => (
+            <Fragment key={t.id}>
+              {i ? ", " : ""}
+              <Link href={`/${t.id}#runs-${campaign.id}`}>{trackNameInline(t.id)}</Link>
+            </Fragment>
+          ))}
+          .
         </p>
-      ))}
+      ) : null}
       {apart.shared ? <p className="section-note">{apart.shared}</p> : null}
       {apart.own.length ? (
         <ul className="breakdown">

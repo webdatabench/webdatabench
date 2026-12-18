@@ -7,8 +7,7 @@ import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { readAddons, v3AddonRun } from "@/lib/addons";
 import { campaignSchema, type Addon, type Campaign } from "@/lib/campaign-schema";
-import { earlierNotes, withAddon } from "@/lib/campaigns";
-import { day } from "@/lib/format";
+import { history, withAddon } from "@/lib/campaigns";
 import { results } from "@/lib/results";
 import { addonRunSchema, v3, type V3AddonRun } from "@/lib/v3";
 
@@ -347,7 +346,7 @@ test("a later run of a provider with a posted row ranks as its row, and the post
   assert.deepEqual(now?.earlier, [{ ...was, date: before.date, campaign: before.campaign }], "the posted row is kept whole, with its own date");
   assert.deepEqual(search.rows.filter((r) => r.provider !== "firecrawl"), before.rows.filter((r) => r.provider !== "firecrawl"));
   assert.doesNotThrow(() => campaignSchema.parse(merged));
-  assert.deepEqual(earlierNotes(search), [`Firecrawl's earlier run, on ${day(before.date)}, campaign ${before.campaign}: ${Math.round(was.rate * 100)}%, ${was.successes} of ${was.tasks}. The row above it is the newest run on the same tasks.`]);
+  assert.deepEqual(history(search).filter((h) => h.row.provider === "firecrawl").map((h) => [h.row.provider, h.date, h.run, h.row.successes, h.shown]), [["firecrawl", "2099-02-03", addon.campaign, 3, true], ["firecrawl", before.date, before.campaign, was.successes, false]], "the run list keeps both runs and marks the one the chart shows");
   // A second later run keeps both earlier ones, newest first.
   const again = withAddon(merged, { ...addon, campaign: "fixture-v2-third", date: "2099-03-04" });
   assert.deepEqual(again.tracks.find((t) => t.id === "search")?.rows.find((r) => r.provider === "firecrawl")?.earlier?.map((e) => e.date), ["2099-02-03", before.date]);

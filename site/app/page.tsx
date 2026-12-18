@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { RankedChart, SeparateLabel, SeparateScore } from "@/components/ds/chart";
+import { RateLimits } from "@/components/ds/limits";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import { AnswerSheet } from "@/components/ds/sheet";
 import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
 import { absent, featured, featuredReason, latest, providerName, ranked, scoreText, separate, separateByProvider, separateText, trackName, trackNameInline } from "@/lib/campaigns";
-import { daySpan, listText, shortDay } from "@/lib/format";
+import { daySpan, listText } from "@/lib/format";
 import { dataPath, datasetLd, pageMetadata, REPO, SITE_NAME, SITE_URL } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
 
@@ -30,7 +31,7 @@ function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
     <div className="scroller" tabIndex={0} role="region" aria-label="API tracks by provider">
       <table className="plain">
         <caption>
-          Campaign {featured.name}, {shortDay(tracks[0]?.date ?? featured.from)} to {shortDay(tracks.at(-1)?.date ?? featured.to)}. Providers in alphabetical order.
+          Campaign {featured.name}. Providers in alphabetical order.
         </caption>
         <thead>
           <tr>
@@ -63,8 +64,7 @@ function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
             <SeparateLabel columns={tracks.length + 1} />
             {apart.map((id) => {
               const runs = tracks.map((track) => ({ track, all: separateByProvider(track).find((p) => p.newest.provider === id) }));
-              const before = Math.max(...runs.map((r) => r.all?.earlier.length ?? 0));
-              return [
+              return (
                 <tr key={id}>
                   <th scope="row">{providerName(id)}</th>
                   {runs.map(({ track, all }) => (
@@ -72,24 +72,8 @@ function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
                       {all ? <SeparateScore track={track} row={all.newest} /> : <span className="quiet">{ranked(track).some((r) => r.provider === id) ? "see above" : "not run"}</span>}
                     </td>
                   ))}
-                </tr>,
-                ...Array.from({ length: before }, (_, i) => (
-                  <tr key={`${id} ${i}`} className="earlier-run">
-                    <th scope="row">
-                      <span className="sr-only">{providerName(id)}, earlier run, </span>
-                      {listText([...new Set(runs.flatMap((r) => (r.all?.earlier[i] ? [r.all.earlier[i].separateRun.date] : [])))].sort().map(shortDay))}
-                    </th>
-                    {runs.map(({ track, all }) => {
-                      const row = all?.earlier[i];
-                      return (
-                        <td key={track.id} className="num">
-                          {row ? <SeparateScore track={track} row={row} /> : null}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                )),
-              ];
+                </tr>
+              );
             })}
           </tbody>
         ) : null}
@@ -108,6 +92,7 @@ function Newest({ campaign }: { campaign: Campaign }) {
   return (
     <Section id="newest" title={`Campaign ${campaign.name}, the newest`}>
       <div className="prose">
+        {featuredReason ? <p>{featuredReason}</p> : null}
         <p>
           {campaign.about[0]} It ran from {daySpan(campaign.from, campaign.to)}.
         </p>
@@ -143,17 +128,6 @@ export default function Home() {
           Every provider is the only tool of the same agent, on the same frozen tasks. A script checks each answer against a key from an official source.
         </p>
         <AnswerSheet />
-        {featuredReason ? (
-          <p className="section-note">
-            {featuredReason}
-            {newest ? (
-              <>
-                {" "}
-                <a href="#newest">Campaign {newest.name} is the newest</a>.
-              </>
-            ) : null}
-          </p>
-        ) : null}
       </div>
 
       {lead ? (
@@ -161,9 +135,9 @@ export default function Home() {
           <h2 id={`${lead.id}-title`}>{trackName(lead.id)}</h2>
           <p className="section-note">
             {trackInfo(lead.id).does} {featured.ranBy.name === SITE_NAME ? "" : `${featured.ranBy.name} ran campaign ${featured.name}. `}
-            <Link href={`/${lead.id}`}>Times, settings and earlier runs</Link>
+            <Link href={`/${lead.id}`}>Times and settings</Link>
           </p>
-          <RankedChart campaign={featured} track={lead} anchor={`${lead.id}-ranked`} />
+          <RankedChart campaign={featured} track={lead} anchor={`${lead.id}-ranked`} brief />
         </section>
       ) : null}
 
@@ -174,10 +148,12 @@ export default function Home() {
             <p className="section-note">
               {trackInfo(t.id).does} <Link href={`/${t.id}`}>More on {trackNameInline(t.id)}</Link>
             </p>
-            <RankedChart campaign={featured} track={t} anchor={`${t.id}-ranked`} />
+            <RankedChart campaign={featured} track={t} anchor={`${t.id}-ranked`} brief />
           </div>
         ))}
       </section>
+
+      <RateLimits />
 
       {apiTracks.length ? (
         <Section id="api-tracks" title="The API by itself">

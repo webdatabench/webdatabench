@@ -23,7 +23,7 @@ export default function Providers() {
       <div className="scroller" tabIndex={0} role="region" aria-label="Providers">
         <table className="plain">
           <caption>
-            Campaign {featured.name}, {daySpan(featured.from, featured.to)}. A dagger marks a row measured later than the rest of its track.
+            Campaign {featured.name}, {daySpan(featured.from, featured.to)}. Each score is the provider's newest run.
           </caption>
           <thead>
             <tr>

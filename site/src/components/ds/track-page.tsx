@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DetailTable, RankedChart } from "@/components/ds/chart";
+import { DetailTable, RankedChart, RunHistory } from "@/components/ds/chart";
 import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import { Boxes } from "@/components/ds/sheet";
@@ -96,6 +96,7 @@ export function TrackPage({ id }: { id: string }) {
         <p className="section-note">
           <a href={dataPath(campaign.id)}>Download campaign {campaign.name} as JSON</a>
         </p>
+        <RunHistory campaign={campaign} track={track} />
       </section>
 
       {others.length ? (
@@ -107,6 +108,7 @@ export function TrackPage({ id }: { id: string }) {
                 <Link href={`/${e.campaign.id}`}>Campaign {e.campaign.name}</Link>, {day(e.track.date)}
               </h3>
               <RankedChart campaign={e.campaign} track={e.track} anchor={`ranked-${e.campaign.id}`} />
+              <RunHistory campaign={e.campaign} track={e.track} />
             </div>
           ))}
         </Section>
