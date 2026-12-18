@@ -1,19 +1,17 @@
 import Link from "next/link";
 import type { Campaign, CampaignTrack, Row } from "@/lib/campaign-schema";
-import { absent, closedNote, earlierNotes, providerName, providerSlug, ranked, scoreText, separate, separateByProvider, separateNotes, shortfall, standing, trackName, underWay } from "@/lib/campaigns";
+import { absent, closedNote, hasHistory, history, ownNotes, providerName, providerSlug, ranked, scoreText, separate, separateByProvider, separateNotes, shortfall, standing, trackName, underWay } from "@/lib/campaigns";
 import { cents, ciText, day, dollars, listText, seconds, shortDay } from "@/lib/format";
 
 /**
  * One track of one campaign, ranked. A table whose second column is drawn: each provider's score as a pencilled oval on
  * a ruled scale, with its 95% interval as a line through it. Every provider is drawn the same way. Rows from a separate
- * run sit below the ranked ones under their own label, marked with a box in place of the oval. When a provider has run
- * separately more than once, its newest run is the row, and each run before it is a smaller, dated line underneath.
- * A ranked provider measured again on the same tasks is drawn the same way: the newest run ranks, the earlier one sits
- * under it. A provider whose run is under way has no row. The notes name it on a line of its own, apart from the ones not run.
+ * run sit below the ranked ones under their own label, marked with a box in place of the oval. The chart holds one row a
+ * provider, its newest run, and no dates. When each row was measured, and the runs before it, are in RunHistory on the
+ * track page, which the chart links to. A provider whose run is under way has no row. The notes name it on its own line.
  */
 
 const ROW = 40;
-const EARLIER_ROW = 28;
 
 /** Scale for tracks ranked by time: whole steps that hold the slowest 95th percentile. */
 function timeScale(track: CampaignTrack): { max: number; step: number } {
@@ -46,17 +44,16 @@ export const SeparateLabel = ({ columns }: { columns: number }) => (
   </tr>
 );
 
-function Plot({ track, row, scale, earlier }: { track: CampaignTrack; row: Row; scale: Scale; earlier: boolean }) {
+function Plot({ track, row, scale }: { track: CampaignTrack; row: Row; scale: Scale }) {
   const timed = track.rankBy === "medianMs";
   const value = timed ? (row.medianMs ?? 0) : row.rate;
   const range: readonly [number, number] | null = timed ? (row.p95Ms === null ? null : [value, row.p95Ms]) : row.ci;
-  const height = earlier ? EARLIER_ROW : ROW;
-  const mid = height / 2;
-  const box = earlier ? 8 : 12;
+  const mid = ROW / 2;
+  const box = 12;
   return (
-    <svg width="100%" height={height} aria-hidden="true" className="plot">
+    <svg width="100%" height={ROW} aria-hidden="true" className="plot">
       {scale.ticks.map((t) => (
-        <line key={t.x} x1={t.x} x2={t.x} y1={0} y2={height} className="rule" />
+        <line key={t.x} x1={t.x} x2={t.x} y1={0} y2={ROW} className="rule" />
       ))}
       {range && range[1] > range[0] ? (
         <g className="whisker">
@@ -67,10 +64,10 @@ function Plot({ track, row, scale, earlier }: { track: CampaignTrack; row: Row; 
       ) : null}
       {row.separateRun ? (
         <svg x={scale.at(value)} y={mid} overflow="visible">
-          <rect x={-box / 2} y={-box / 2} width={box} height={box} className={earlier ? "oval oval-apart oval-earlier" : "oval oval-apart"} />
+          <rect x={-box / 2} y={-box / 2} width={box} height={box} className="oval oval-apart" />
         </svg>
       ) : (
-        <ellipse cx={scale.at(value)} cy={mid} rx={earlier ? 4 : 6} ry={earlier ? 5.5 : 8.5} className={earlier ? `${ovalClass(track, row)} oval-earlier` : ovalClass(track, row)} />
+        <ellipse cx={scale.at(value)} cy={mid} rx={6} ry={8.5} className={ovalClass(track, row)} />
       )}
     </svg>
   );
@@ -81,14 +78,12 @@ const costText = (track: CampaignTrack, row: Row): string => (row.costUsd === nu
 /** One provider's score on one track, for the tables that set many tracks side by side. */
 export function ScoreCell({ campaign, track, provider }: { campaign: Campaign; track: CampaignTrack; provider: string }) {
   const at = standing(track, provider);
-  const apart = separate(track).filter((r) => r.provider === provider);
+  const apart = separateByProvider(track).find((p) => p.newest.provider === provider)?.newest;
   const coming = at.kind === "not-run" && underWay(campaign, track, provider) !== null;
   return (
     <td className="num">
-      {at.kind === "ranked" ? `${scoreText(track, at.row)}${at.row.laterRun ? "†" : ""}` : apart.length && at.kind === "not-run" ? null : <span className="quiet">{at.kind === "unranked" ? "not ranked" : coming ? "run under way" : "not run"}</span>}
-      {apart.map((row, i) => (
-        <SeparateScore key={row.separateRun.campaign} track={track} row={row} label={i ? shortDay(row.separateRun.date) : "run separately"} />
-      ))}
+      {at.kind === "ranked" ? scoreText(track, at.row) : apart && at.kind === "not-run" ? null : <span className="quiet">{at.kind === "unranked" ? "not ranked" : coming ? "run under way" : "not run"}</span>}
+      {apart ? <SeparateScore track={track} row={apart} label="run separately" /> : null}
     </td>
   );
 }
@@ -105,24 +100,16 @@ export function SeparateScore({ track, row, label }: { track: CampaignTrack; row
 }
 
 /** One provider's line in the chart, ranked or from a separate run. */
-function ChartRow({ track, row, scale, intervals, id, earlier = null }: { track: CampaignTrack; row: Row; scale: Scale; intervals: boolean; id: string | undefined; earlier?: string | null }) {
+function ChartRow({ track, row, scale, intervals, id }: { track: CampaignTrack; row: Row; scale: Scale; intervals: boolean; id: string | undefined }) {
   const missed = shortfall(track, row);
   return (
-    <tr id={id} className={earlier ? "earlier-run" : undefined}>
+    <tr id={id}>
       <th scope="row">
-        {earlier ? (
-          <>
-            <span className="sr-only">{providerName(row.provider)}, earlier run, </span>
-            {shortDay(earlier)}
-          </>
-        ) : (
-          <Link href={`/providers/${providerSlug(row.provider)}`}>{providerName(row.provider)}</Link>
-        )}
-        {row.laterRun ? <span className="dagger" aria-label="later run">†</span> : null}
+        <Link href={`/providers/${providerSlug(row.provider)}`}>{providerName(row.provider)}</Link>
         {missed ? <span className="unit missed">{missed}</span> : null}
       </th>
       <td className="plot-cell">
-        <Plot track={track} row={row} scale={scale} earlier={earlier !== null} />
+        <Plot track={track} row={row} scale={scale} />
       </td>
       <td className="num score">{scoreText(track, row)}</td>
       {intervals ? <td className="num wide">{ciText(row.ci) ?? "none"}</td> : null}
@@ -131,13 +118,13 @@ function ChartRow({ track, row, scale, intervals, id, earlier = null }: { track:
   );
 }
 
-export function RankedChart({ campaign, track, anchor, notes = true }: { campaign: Campaign; track: CampaignTrack; anchor?: string; notes?: boolean }) {
+/** `brief` is the home page's chart: the key, the report's own caveats and a link. Every other note is on the track page. */
+export function RankedChart({ campaign, track, anchor, brief = false }: { campaign: Campaign; track: CampaignTrack; anchor?: string; brief?: boolean }) {
   const rows = ranked(track);
   const apart = separateByProvider(track);
   const scale = scaleOf(track);
   const tiers = rows.some((r) => r.tier !== null);
   const intervals = rows.some((r) => r.ci !== null);
-  const later = rows.filter((r) => r.laterRun);
   const missing = absent(campaign, track);
   const stopped = missing.filter((m) => m.stopped);
   const notRun = missing.filter((m) => !m.stopped && m.underWay === null);
@@ -149,7 +136,7 @@ export function RankedChart({ campaign, track, anchor, notes = true }: { campaig
       <div className="scroller" tabIndex={0} role="region" aria-label={`${trackName(track.id)} results, ${campaign.name}`}>
         <table className="ranked">
           <caption>
-            {track.scoreLabel}, and cost {track.cost.label}. Campaign {campaign.name}, run {track.campaign}, {day(track.date)}, {track.tasks} {track.cost.label === "per 1,000 pages" ? "pages" : "tasks"}.
+            {track.scoreLabel}, and cost {track.cost.label}. {track.tasks} {track.cost.label === "per 1,000 pages" ? "pages" : "tasks"}{brief ? "" : `, campaign ${campaign.name}`}.
           </caption>
           <thead>
             <tr>
@@ -178,84 +165,70 @@ export function RankedChart({ campaign, track, anchor, notes = true }: { campaig
             </tr>
           </thead>
           <tbody>
-            {rows.flatMap((r) => {
-              const id = anchor ? `${anchor}-${providerSlug(r.provider)}` : undefined;
-              return [
-                <ChartRow key={r.provider} track={track} row={r} scale={scale} intervals={intervals} id={id} />,
-                ...(r.earlier ?? []).map((e) => <ChartRow key={`${r.provider} ${e.campaign}`} track={track} row={{ ...e, laterRun: null }} scale={scale} intervals={intervals} id={id ? `${id}-${e.campaign}` : undefined} earlier={e.date} />),
-              ];
-            })}
+            {rows.map((r) => (
+              <ChartRow key={r.provider} track={track} row={r} scale={scale} intervals={intervals} id={anchor ? `${anchor}-${providerSlug(r.provider)}` : undefined} />
+            ))}
           </tbody>
           {apart.length ? (
             <tbody>
               <SeparateLabel columns={intervals ? 5 : 4} />
-              {apart.flatMap(({ newest, earlier }) => {
-                const id = anchor ? `${anchor.replace("ranked", "separate")}-${providerSlug(newest.provider)}` : undefined;
-                return [
-                  <ChartRow key={newest.provider} track={track} row={newest} scale={scale} intervals={intervals} id={id} />,
-                  ...earlier.map((r) => (
-                    <ChartRow key={`${r.provider} ${r.separateRun.campaign}`} track={track} row={r} scale={scale} intervals={intervals} id={id ? `${id}-${r.separateRun.campaign}` : undefined} earlier={r.separateRun.date} />
-                  )),
-                ];
-              })}
+              {apart.map(({ newest }) => (
+                <ChartRow key={newest.provider} track={track} row={newest} scale={scale} intervals={intervals} id={anchor ? `${anchor.replace("ranked", "separate")}-${providerSlug(newest.provider)}` : undefined} />
+              ))}
             </tbody>
           ) : null}
         </table>
       </div>
-      {notes ? (
-        <figcaption className="chart-notes">
-          {tiers ? (
-            <p>
-              <Key /> Filled, the gap to the best could be chance. <Key kind="oval-open" /> Open, the gap rules out chance.
-              {rows.some((r) => r.tier === null) ? (
-                <>
-                  {" "}
-                  <Key kind="oval-untested" /> Dashed, the gap was not tested.
-                </>
-              ) : null}
-            </p>
-          ) : null}
-          <p>{timed ? "The oval is the median call and the line runs to the 95th percentile." : track.intervalNote}</p>
-          {track.notes.map((n) => (
-            <p key={n}>{n}</p>
-          ))}
-          {later.map((r) => (
-            <p key={r.provider}>
-              † {providerName(r.provider)}, later run on {day(r.laterRun?.date ?? "")}, campaign {r.laterRun?.campaign}. {r.laterRun?.note}
-            </p>
-          ))}
-          {earlierNotes(track).map((n) => (
-            <p key={n}>
-              <Key kind="oval-earlier" /> {n}
-            </p>
-          ))}
-          {separateNotes(track).map((n) => (
-            <p key={n.text}>
-              <Key kind={n.earlier ? "oval-apart oval-earlier" : "oval-apart"} /> {n.text}
-            </p>
-          ))}
-          {stopped.length ? <p>Not ranked: {stopped.map((s) => `${providerName(s.provider)}, ${s.reason}`).join(". ")}.</p> : null}
-          {coming.map(([note, list]) => (
-            <p key={note}>
-              Run under way: {listText(list.map((m) => providerName(m.provider)))}, on the same tasks. {note}
-            </p>
-          ))}
-          {notRun.length ? (
-            <p>
-              Not run in this campaign: {listText(notRun.map((m) => providerName(m.provider)))}.{closed ? ` ${closed}` : null}
-            </p>
-          ) : null}
-        </figcaption>
-      ) : null}
+      <figcaption className="chart-notes">
+        {tiers ? (
+          <p>
+            <Key /> Filled, the gap to the best could be chance. <Key kind="oval-open" /> Open, the gap rules out chance.
+            {rows.some((r) => r.tier === null) ? (
+              <>
+                {" "}
+                <Key kind="oval-untested" /> Dashed, the gap was not tested.
+              </>
+            ) : null}
+          </p>
+        ) : null}
+        {brief && !timed ? null : <p>{timed ? "The oval is the median call and the line runs to the 95th percentile." : track.intervalNote}</p>}
+        {ownNotes(campaign, track).map((n) => (
+          <p key={n}>{n}</p>
+        ))}
+        {apart.length ? (
+          <p>
+            <Key kind="oval-apart" /> Run separately, on rebuilt pages and from another machine, so it has no rank.
+          </p>
+        ) : null}
+        {hasHistory(track) ? (
+          <p>
+            Each row is the provider&apos;s newest run. <Link href={`/${track.id}#runs-${campaign.id}`}>When each one ran, and the runs before it</Link>
+          </p>
+        ) : null}
+        {brief ? null : (
+          <>
+            {stopped.length ? <p>Not ranked: {stopped.map((s) => `${providerName(s.provider)}, ${s.reason}`).join(". ")}.</p> : null}
+            {coming.map(([note, list]) => (
+              <p key={note}>
+                Run under way: {listText(list.map((m) => providerName(m.provider)))}, on the same tasks. {note}
+              </p>
+            ))}
+            {notRun.length ? (
+              <p>
+                Not run in this campaign: {listText(notRun.map((m) => providerName(m.provider)))}.{closed ? ` ${closed}` : null}
+              </p>
+            ) : null}
+          </>
+        )}
+      </figcaption>
     </figure>
   );
 }
 
 const Key = ({ kind = "" }: { kind?: string }) => {
-  const box = kind === "oval-apart oval-earlier" ? 8 : 11;
   return (
     <svg width="13" height="18" viewBox="0 0 13 18" aria-hidden="true" className="plot key">
-      {kind.startsWith("oval-apart") ? <rect x={6.5 - box / 2} y={9 - box / 2} width={box} height={box} className={`oval ${kind}`} /> : kind === "oval-earlier" ? <ellipse cx="6.5" cy="9" rx="3.6" ry="5" className={`oval ${kind}`} /> : <ellipse cx="6.5" cy="9" rx="5.2" ry="7.6" className={`oval ${kind}`} />}
+      {kind === "oval-apart" ? <rect x="1" y="3.5" width="11" height="11" className={`oval ${kind}`} /> : <ellipse cx="6.5" cy="9" rx="5.2" ry="7.6" className={`oval ${kind}`} />}
     </svg>
   );
 };
@@ -265,14 +238,12 @@ export function DetailTable({ campaign, track }: { campaign: Campaign; track: Ca
   const rows = ranked(track);
   const agent = rows.some((r) => r.responseRate !== null);
   const recommended = rows.filter((r) => r.recommended);
-  const apart = separate(track);
+  const apart = separateByProvider(track).map((p) => p.newest);
   const parts = [...rows, ...apart].filter((r) => r.breakdown.length);
   const line = (r: Row) => (
     <tr key={`${r.provider} ${r.separateRun?.campaign ?? ""}`}>
       <th scope="row">
         {providerName(r.provider)}
-        {r.laterRun ? "†" : ""}
-        {r.separateRun ? <span className="unit dated">{shortDay(r.separateRun.date)}</span> : null}
       </th>
       <td className="num">{r.successes !== null && Number.isInteger(r.successes) ? `${r.successes} of ${r.tasks}` : scoreText(track, r)}</td>
       {agent ? <td className="num">{r.responseRate === null ? "not checked" : `${Math.round(r.responseRate * 100)}%`}</td> : null}
@@ -299,23 +270,7 @@ export function DetailTable({ campaign, track }: { campaign: Campaign; track: Ca
             </tr>
           </thead>
           <tbody>
-            {rows.flatMap((r) => [
-              line(r),
-              ...(r.earlier ?? []).map((e) => (
-                <tr key={`${r.provider} ${e.campaign}`} className="earlier-run">
-                  <th scope="row">
-                    <span className="sr-only">{providerName(r.provider)}, earlier run, </span>
-                    {shortDay(e.date)}
-                  </th>
-                  <td className="num">{e.successes !== null && Number.isInteger(e.successes) ? `${e.successes} of ${e.tasks}` : scoreText(track, { ...e, laterRun: null })}</td>
-                  {agent ? <td className="num">{e.responseRate === null ? "not checked" : `${Math.round(e.responseRate * 100)}%`}</td> : null}
-                  <td className="num">{e.medianMs === null ? "not timed" : seconds(e.medianMs)}</td>
-                  <td className="num">{e.p95Ms === null ? "not timed" : seconds(e.p95Ms)}</td>
-                  <td className="num">{costText(track, { ...e, laterRun: null })}</td>
-                  <td>{e.settings}</td>
-                </tr>
-              )),
-            ])}
+            {rows.map(line)}
           </tbody>
           {apart.length ? (
             <tbody>
@@ -336,11 +291,71 @@ export function DetailTable({ campaign, track }: { campaign: Campaign; track: Ca
         <ul className="breakdown">
           {parts.map((r) => (
             <li key={`${r.provider} ${r.separateRun?.campaign ?? ""}`}>
-              {`${providerName(r.provider)}${r.separateRun ? `, run separately on ${day(r.separateRun.date)}` : ""}`}: {r.breakdown.map((b) => `${b.name} ${b.pass} of ${b.total}`).join(", ")}.
+              {`${providerName(r.provider)}${r.separateRun ? ", run separately" : ""}`}: {r.breakdown.map((b) => `${b.name} ${b.pass} of ${b.total}`).join(", ")}.
             </li>
           ))}
         </ul>
       ) : null}
     </>
+  );
+}
+
+/**
+ * The record behind a chart: every run of each provider that was measured after the rest of the track, with its date,
+ * what it scored and what differed. The chart shows the newest of them and links here.
+ */
+export function RunHistory({ campaign, track }: { campaign: Campaign; track: CampaignTrack }) {
+  const runs = history(track);
+  if (!runs.length) return null;
+  const own = new Set(ownNotes(campaign, track));
+  const notes = [
+    ...ranked(track).flatMap((r) => (r.laterRun ? [`${providerName(r.provider)}, ${day(r.laterRun.date)}. ${r.laterRun.note}`] : [])),
+    ...separateNotes(track).map((n) => n.text),
+    ...track.notes.filter((n) => !own.has(n)),
+  ];
+  return (
+    <section id={`runs-${campaign.id}`} aria-labelledby={`runs-${campaign.id}-title`} className="run-history">
+      <h3 id={`runs-${campaign.id}-title`}>Runs behind this chart</h3>
+      <p className="section-note">Rows not listed here were measured on {day(track.date)}, in run {track.campaign}.</p>
+      <div className="scroller" tabIndex={0} role="region" aria-label={`Runs on ${trackName(track.id)}, ${campaign.name}`}>
+        <table className="plain">
+          <thead>
+            <tr>
+              <th scope="col">Provider</th>
+              <th scope="col">Measured</th>
+              <th scope="col">In the chart</th>
+              <th scope="col" className="num">Score</th>
+              <th scope="col" className="num">95% interval</th>
+              <th scope="col" className="num">Median time</th>
+              <th scope="col" className="num">Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {runs.map(({ row, date, run, shown }) => (
+              <tr key={`${row.provider} ${run}`}>
+                <th scope="row">{providerName(row.provider)}</th>
+                <td>
+                  {shortDay(date)}
+                  <span className="unit quiet">{run}</span>
+                </td>
+                <td>{shown ? "Yes" : <span className="quiet">Replaced</span>}</td>
+                <td className="num">
+                  {scoreText(track, row)}
+                  {row.successes !== null && Number.isInteger(row.successes) ? <span className="unit">{`${row.successes} of ${row.tasks}`}</span> : null}
+                </td>
+                <td className="num">{ciText(row.ci) ?? "none"}</td>
+                <td className="num">{row.medianMs === null ? "not timed" : seconds(row.medianMs)}</td>
+                <td className="num">{costText(track, row)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="chart-notes">
+        {notes.map((n) => (
+          <p key={n}>{n}</p>
+        ))}
+      </div>
+    </section>
   );
 }

@@ -1,0 +1,23 @@
+{
+ "checked": "2026-12-18",
+ "perMinute": [
+  { "provider": "spider", "first": { "plan": "Pay as you go", "printed": "10,000 requests per minute", "perMinute": 10000 }, "top": { "plan": "Pay as you go, level 4", "printed": "80,000 requests per minute", "perMinute": 80000 }, "url": "https://spider.cloud/docs/core/rate-limits/" },
+  { "provider": "firecrawl", "first": { "plan": "Hobby", "printed": "100 /scrape per minute", "perMinute": 100 }, "top": { "plan": "Scale", "printed": "10,000 /scrape per minute", "perMinute": 10000 }, "url": "https://docs.firecrawl.dev/rate-limits" },
+  { "provider": "exa", "first": { "plan": "Developer", "printed": "100 QPS on /contents", "perMinute": 6000 }, "top": { "plan": "Growth", "printed": "100 QPS on /contents", "perMinute": 6000 }, "url": "https://docs.exa.ai/reference/rate-limits" },
+  { "provider": "string", "first": { "plan": "Starter", "printed": "15 / sec", "perMinute": 900 }, "top": { "plan": "Volume", "printed": "90+ / sec", "perMinute": 5400 }, "url": "https://usestring.ai/pricing" },
+  { "provider": "jina", "first": { "plan": "Paid key", "printed": "500 RPM", "perMinute": 500 }, "top": { "plan": "Premium key", "printed": "5000 RPM", "perMinute": 5000 }, "url": "https://jina.ai/reader/" },
+  { "provider": "perplexity", "first": { "plan": "Tier 0", "printed": "50 query units per second", "perMinute": 3000 }, "top": { "plan": "Tier 5", "printed": "50 query units per second", "perMinute": 3000 }, "url": "https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers" },
+  { "provider": "tavily", "first": { "plan": "Pay as you go", "printed": "1,000 RPM", "perMinute": 1000 }, "top": { "plan": "Growth", "printed": "1,500 RPM", "perMinute": 1500 }, "url": "https://docs.tavily.com/documentation/rate-limits" },
+  { "provider": "linkup", "first": { "plan": "Every account", "printed": "10 queries per second", "perMinute": 600 }, "top": { "plan": "Every account", "printed": "10 queries per second", "perMinute": 600 }, "url": "https://docs.linkup.so/pages/documentation/development/rate-limits" },
+  { "provider": "you", "first": { "plan": "Self-serve", "printed": "10 requests/second", "perMinute": 600 }, "top": { "plan": "Self-serve", "printed": "10 requests/second", "perMinute": 600 }, "url": "https://you.com/docs/rate-limits" },
+  { "provider": "browserbase", "first": { "plan": "Developer", "printed": "Fetch RPS 5", "perMinute": 300 }, "top": { "plan": "Startup", "printed": "Fetch RPS 5", "perMinute": 300 }, "url": "https://docs.browserbase.com/optimizations/concurrency/overview" },
+  { "provider": "tinyfish", "first": { "plan": "Builder", "printed": "250 URLs / min", "perMinute": 250 }, "top": { "plan": "Builder", "printed": "250 URLs / min", "perMinute": 250 }, "url": "https://www.tinyfish.ai/pricing" }
+ ],
+ "atOnce": [
+  { "provider": "contextdev", "first": { "plan": "Pay as you go", "requests": 20 }, "top": { "plan": "Scale", "requests": 400 }, "url": "https://www.context.dev/pricing" },
+  { "provider": "scrapfly", "first": { "plan": "Discovery", "requests": 5 }, "top": { "plan": "Enterprise", "requests": 100 }, "url": "https://scrapfly.io/pricing" }
+ ],
+ "unpublished": [
+  { "provider": "brightdata", "url": "https://docs.brightdata.com/general/usage-monitoring/serp-rate-limit" }
+ ]
+}

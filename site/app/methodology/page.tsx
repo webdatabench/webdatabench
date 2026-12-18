@@ -49,7 +49,7 @@ export default function Methodology() {
             Keys come from official sources: a package registry, a project&apos;s own API, a sitemap checked by an independent crawl, or the page itself. If a source gives different answers while a task is running, that task is left out for every provider. Keys that drift after the freeze are listed in the report.
           </p>
           <p>
-            A provider that runs weeks after the rest meets keys that have since moved, such as a package version. From December 18, 2026, a later run on v2 is graded on keys read again from the same sources right before and right after it, for any provider. The row&apos;s note also gives its score on the original keys. We added this rule after Spider&apos;s own run of December 15 lost points to moved keys. <a href={repoFile("docs/MEASURE-v2.md")}>The full rule</a> is in the repository.
+            A provider that runs weeks after the rest meets keys that have since moved, such as a package version. From December 18, 2026, a later run on v2 is graded on keys read again from the same sources right before and right after it, for any provider. The run list on the track page gives its score on the original keys too. We added this rule after Spider&apos;s own run of December 15 lost points to moved keys. <a href={repoFile("docs/MEASURE-v2.md")}>The full rule</a> is in the repository.
           </p>
         </div>
       </Section>
@@ -115,7 +115,7 @@ export default function Methodology() {
               For some tracks OpenCore published its summaries and the source of its test pages, and not the exact tasks. A provider added to one of those tracks is called on the same kinds of page, rebuilt with a different seed. The calls come from another machine, and another checker grades them.
             </p>
             <p>
-              That is not the same measurement. The row is drawn below the ranked ones with a box in place of the oval. It gets no rank and no tier, and it does not count as a provider ranked. The note under each chart says what differed. If a provider has run this way more than once, the newest run is the row and each earlier one stays under it with its date and score. Any provider added this way is drawn the same.
+              That is not the same measurement. The row is drawn below the ranked ones with a box in place of the oval. It gets no rank and no tier, and it does not count as a provider ranked. The track page says what differed. If a provider has run more than once, the chart shows the newest run, and the track page lists every run with its date and score. Any provider added this way is drawn the same.
             </p>
           </div>
         </Section>

@@ -12,7 +12,7 @@ const spiderClosed = latest.tracks.filter((t) => t.closed && !spiderApart.includ
 const named = (tracks: typeof latest.tracks): string => listText(tracks.map((t) => trackNameInline(t.id)));
 const spiderComing = upcomingFor(latest, "spider").map((u) => ` A run on ${listText(u.tracks.map(trackNameInline))} is under way, on the same tasks, and has no score yet.`).join("");
 const spiderAnswer = [
-  rankedIn(latest, "spider") ? `Spider has rows in campaign ${latest.name}, drawn the same way as everyone else's. A dagger marks any that were measured later than the rest.` : `Spider has no ranked row in campaign ${latest.name}.`,
+  rankedIn(latest, "spider") ? `Spider has rows in campaign ${latest.name}, drawn the same way as everyone else's. Each is its newest run, and the track pages list when every run was measured.` : `Spider has no ranked row in campaign ${latest.name}.`,
   ...(spiderApart.length ? [`On ${named(spiderApart)}, Web Data Bench ran it separately. Those rows sit below the ranked ones and have no rank.`] : []),
   ...(spiderClosed.length ? [`It was not run on ${named(spiderClosed)}. The tasks for those tracks were not published, so no provider can be added to them.`] : []),
 ].join(" ");

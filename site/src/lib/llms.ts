@@ -2,6 +2,7 @@ import type { Campaign } from "@/lib/campaign-schema";
 import { campaigns, featured, featuredReason, latest, ordered, providers, ranked, scoreText, separate, shortfall, trackIds, trackName, trackNameInline, providerName } from "@/lib/campaigns";
 import { ciText, daySpan, listText } from "@/lib/format";
 import { absoluteUrl, dataPath, REPO, SITE_NAME, UPSTREAM_REPO } from "@/lib/site";
+import { rateLimits } from "@/lib/rate-limits";
 import { trackInfo } from "@/lib/tracks";
 
 /** One campaign's rows, a line a track, then who was not run and whose run is under way. */
@@ -59,6 +60,13 @@ ${results(latest)}
 ## Tracks
 
 ${trackIds.map((id) => row(trackName(id), `/${id}`, `${trackInfo(id).does} ${trackInfo(id).grading}`)).join("\n")}
+
+## Rate limits
+
+Published by each provider and read on ${rateLimits.checked}, not measured here. Requests a minute on the first paid plan, then on the highest plan sold without a sales call. Limits printed per second are multiplied by 60.
+
+${rateLimits.perMinute.map((r) => `- ${providerName(r.provider)}: ${r.first.perMinute} (${r.first.plan}), ${r.top.perMinute} (${r.top.plan}). ${r.url}`).join("\n")}
+${rateLimits.atOnce.map((r) => `- ${providerName(r.provider)}, requests at once: ${r.first.requests} (${r.first.plan}), ${r.top.requests} (${r.top.plan}). ${r.url}`).join("\n")}
 
 ## Campaigns
 
