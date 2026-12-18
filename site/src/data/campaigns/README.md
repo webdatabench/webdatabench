@@ -100,6 +100,10 @@ already shows, with the same tasks, score and tier, or the build stops. A gap to
 chance comes across with the row. If the new provider leads a track that has posted gaps, or moves another provider's
 tier, the whole track has to change together: rebuild `src/data/results.json` from the build instead.
 
+A rerun of a provider that already has a row is the exception. Its data file carries `standing`, every ranked
+provider's tier and gaps as the run's build computed them, and the newest rerun's `standing` applies to the track. So a
+rerun can take or lose the lead with no file rebuilt by hand. No score moves.
+
 A provider that already has a row on the track can be run again. Its posted row is never replaced in the build: it
 stays under the provider's own id, and the later run gets another id beside it. Tell `addon.json` which id holds the
 later row:

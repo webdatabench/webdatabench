@@ -34,7 +34,77 @@
      "separateRun": null
     }
    ],
-   "notes": []
+   "notes": [],
+   "standing": {
+    "tiers": {
+     "firecrawl": "below",
+     "contextdev": "top",
+     "tinyfish": "below",
+     "linkup": "below",
+     "scrapfly": "top",
+     "browserbase": "below",
+     "you": "below",
+     "jina": "below",
+     "string": "top",
+     "spider": "top"
+    },
+    "gaps": [
+     {
+      "provider": "linkup",
+      "reference": "contextdev",
+      "difference": -0.1,
+      "ci": [
+       -0.20512820512820512,
+       -0.023255813953488372
+      ]
+     },
+     {
+      "provider": "firecrawl",
+      "reference": "contextdev",
+      "difference": -0.15,
+      "ci": [
+       -0.2702702702702703,
+       -0.04878048780487805
+      ]
+     },
+     {
+      "provider": "tinyfish",
+      "reference": "contextdev",
+      "difference": -0.175,
+      "ci": [
+       -0.3333333333333333,
+       -0.047619047619047616
+      ]
+     },
+     {
+      "provider": "browserbase",
+      "reference": "contextdev",
+      "difference": -0.2,
+      "ci": [
+       -0.34146341463414637,
+       -0.07894736842105263
+      ]
+     },
+     {
+      "provider": "you",
+      "reference": "contextdev",
+      "difference": -0.225,
+      "ci": [
+       -0.3829787234042553,
+       -0.07894736842105263
+      ]
+     },
+     {
+      "provider": "jina",
+      "reference": "contextdev",
+      "difference": -0.8,
+      "ci": [
+       -0.9230769230769231,
+       -0.6666666666666666
+      ]
+     }
+    ]
+   }
   }
  ],
  "sources": [

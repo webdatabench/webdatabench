@@ -97,10 +97,17 @@ const nonEmpty = (fields: readonly ExpectedField[]): Task["expected"] => {
   return [head, ...rest];
 };
 
-/** The distinct keys a task may be graded on in the window, opening first. */
+/**
+ * The distinct keys a task may be graded on in the window, opening first. When only one set resolved the task, that
+ * live key is the only one: the frozen key the other set fell back to is out of date, and an old answer must not pass
+ * on it. The frozen key decides only when neither set resolved the task.
+ */
 export function windowKeys(task: Task, window: Window): Task["expected"][] {
-  const open = nonEmpty(window.open.tasks[task.id]?.expected ?? task.expected);
-  const close = nonEmpty(window.close.tasks[task.id]?.expected ?? task.expected);
+  const sets = [window.open.tasks[task.id], window.close.tasks[task.id]];
+  const live = sets.filter((e) => e?.source === "live").map((e) => nonEmpty(e!.expected));
+  const [open, close] = live;
+  if (!open) return [task.expected];
+  if (!close) return [open];
   return isDeepStrictEqual(open, close) ? [open] : [open, close];
 }
 
