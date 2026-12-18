@@ -16,7 +16,7 @@
 // Inputs, all written before or during the run: results/<campaign>/keys-open.json and keys-close.json
 // (scripts/window-keys.mjs), results/wb-v2-core-<track>-spider-<campaign>/ and
 // results/wb-v2-controls-<track>-none-cli-<campaign>/ (scripts/v2-spider.mjs with WDB_KEY_CAMPAIGN), and for scrape the
-// day's reference pages (scripts/v2-spider-scrape-reference.mjs with WDB_KEY_CAMPAIGN). Output: results/measure-v2-spider-<campaign>/.
+// day's reference pages (scripts/v2-spider-scrape-reference.mjs with WDB_KEY_CAMPAIGN). Output: results/measure-v2-spider-<track>-<campaign>/.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -44,7 +44,7 @@ const RUN = `wb-v2-core-${TRACK}-${PROVIDER}-${CAMPAIGN}`;
 const CONTROL_RUN = `wb-v2-controls-${TRACK}-none-cli-${CAMPAIGN}`;
 const KEYS_FROZEN = '2026-10-19';
 const results = 'results';
-const out = join(results, `measure-v2-${PROVIDER}-${CAMPAIGN}`);
+const out = join(results, `measure-v2-${PROVIDER}-${TRACK}-${CAMPAIGN}`);
 const privateDir = join(results, 'raw-private', `measure-v2-${PROVIDER}-${CAMPAIGN}`);
 const stage = process.argv.includes('--controls') ? 'controls' : process.argv.includes('--report') ? 'report' : 'all';
 const modelBaseUrl = process.env.WDB_MODEL_BASE_URL ?? 'http://127.0.0.1:8317';
@@ -87,8 +87,8 @@ if (stage === 'report') {
 }
 // A control replay and a provider replay of one task open with the same request; separate caches keep the model
 // endpoint's per-conversation sessions apart (see v2-spider-scrape-measure.mjs).
-const controlCache = new ModelCache({ dir: join(privateDir, 'model'), client });
-const cache = new ModelCache({ dir: join(privateDir, 'model-run'), client });
+const controlCache = new ModelCache({ dir: join(privateDir, TRACK, 'model'), client });
+const cache = new ModelCache({ dir: join(privateDir, TRACK, 'model-run'), client });
 
 // Scrape only: the day's reference copies, for page coverage, noise and the correct-page control.
 const refs = new Map();
@@ -308,7 +308,7 @@ if (missed.length) {
 const intro = [`# v2 ${TRACK}, with a later Spider run graded on its own key window`, '', `The tables below are ${BASE} with one more ${TRACK} row, \`${ROW}\`. No other provider was called again, and the build checks that no earlier row moved. The gates from the base build are kept as they were.`, ''];
 await writeReport({ summary, out, intro, after });
 
-// The folder the site reads (site/src/data/campaigns/README.md). Copy it to site/src/data/addons/v2-spider-<campaign>/.
+// The folder the site reads (site/src/data/campaigns/README.md). Copy it to site/src/data/addons/v2-spider-<track>-<campaign>/.
 const day = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const note = [
   `Web Data Bench ran Spider on ${ranOn.map(day).join(' and ')}, on the same ${core.length} tasks with the same harness and grader.`,
@@ -319,6 +319,6 @@ const note = [
 ].join(' ');
 const folder = join(out, 'site-addon');
 await mkdir(folder, { recursive: true });
-await writeFile(join(folder, 'addon.json'), `${JSON.stringify({ addsTo: 'v2', campaign: `measure-v2-${PROVIDER}-${CAMPAIGN}`, date: ranOn.at(-1), note, providers: [{ id: PROVIDER, name: 'Spider' }], rowIds: { [PROVIDER]: ROW }, tracks: { [TRACK]: `${TRACK}.json` }, sources: [`results/measure-v2-${PROVIDER}-${CAMPAIGN}`, `results/${RUN}`, `results/${CAMPAIGN}`] }, null, 2)}\n`);
+await writeFile(join(folder, 'addon.json'), `${JSON.stringify({ addsTo: 'v2', campaign: `measure-v2-${PROVIDER}-${TRACK}-${CAMPAIGN}`, date: ranOn.at(-1), note, providers: [{ id: PROVIDER, name: 'Spider' }], rowIds: { [PROVIDER]: ROW }, tracks: { [TRACK]: `${TRACK}.json` }, sources: [`results/measure-v2-${PROVIDER}-${TRACK}-${CAMPAIGN}`, `results/${RUN}`, `results/${CAMPAIGN}`] }, null, 2)}\n`);
 await writeFile(join(folder, `${TRACK}.json`), `${JSON.stringify(built, null, 2)}\n`);
 log(`cache hits ${cache.hits + controlCache.hits}, misses ${cache.misses + controlCache.misses}; ${TRACK} ${ROW} ${mine.agent.successes}/${mine.agent.tasks} tier ${mine.tier} (frozen keys ${frozenEntry.agent.successes}/${frozenEntry.agent.tasks})`);
