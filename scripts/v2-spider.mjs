@@ -33,7 +33,25 @@ const modelBaseUrl = process.env.WDB_MODEL_BASE_URL ?? 'http://127.0.0.1:8317';
 const bounds = { scrape: { maxCallUsd: config.bounds.scrape.spider, apiMaxUsd: 3 }, search: { maxCallUsd: 0.02, apiMaxUsd: 3 }, map: { maxCallUsd: 0.12, apiMaxUsd: 4 }, crawl: { maxCallUsd: 0.15, apiMaxUsd: 3 } }[track];
 const core = z.array(taskSchema).parse(await read(`${root}/core-${track}.json`));
 const tasks = kind === 'smoke' ? core.slice(0, 1) : core;
-const rev = process.env.WEB_BENCH_REV ?? 'v1';
+// A later run graded on the keys of its own window (measure/window-keys.ts) names its campaign. The opening key set must
+// already exist, be under two hours old and cover every task; its hash goes in the wallet before the first call. The
+// campaign id is also the run's revision, so each window has its own run folder.
+const keyCampaign = process.env.WDB_KEY_CAMPAIGN ?? null;
+if (keyCampaign && process.env.WEB_BENCH_REV && process.env.WEB_BENCH_REV !== keyCampaign) throw Error('WEB_BENCH_REV and WDB_KEY_CAMPAIGN differ');
+let keys = null;
+if (keyCampaign && kind === 'core') {
+  const { readFile } = await import('node:fs/promises');
+  const { keySetHash, keySetSchema } = await import('../measure/window-keys.ts');
+  const body = await readFile(`results/${keyCampaign}/keys-open.json`, 'utf8');
+  const open = keySetSchema.parse(JSON.parse(body));
+  const age = Date.now() - Date.parse(open.at);
+  if (open.campaign !== keyCampaign || open.phase !== 'open') throw Error('keys-open.json is not this campaign\'s opening set');
+  if (!(age >= 0 && age < 2 * 3600_000)) throw Error(`The opening key set is ${Math.round(age / 60000)} minutes old; write a new campaign's set right before the run`);
+  const missing = tasks.filter(t => !Object.hasOwn(open.tasks, t.id));
+  if (missing.length) throw Error(`The opening key set lacks ${missing.length} ${track} tasks`);
+  keys = { campaign: keyCampaign, openAt: open.at, openSha256: keySetHash(body) };
+}
+const rev = keyCampaign ?? process.env.WEB_BENCH_REV ?? 'v1';
 const provider = kind === 'controls' ? 'none' : 'spider';
 const runId = kind === 'controls' ? `wb-v2-controls-${track}-none-cli-${rev}` : `wb-v2-${kind}-${track}-spider-${rev}`;
 const providerConfig = kind === 'controls'
@@ -54,7 +72,7 @@ let wallet = [];
 try { wallet = await read(walletPath); } catch (e) { if (e.code !== 'ENOENT') throw e; }
 const note = async entry => { wallet.push({ at: new Date().toISOString(), ...entry }); await save(walletPath, wallet); };
 const backend = await modelBackend();
-if (kind !== 'controls') await note({ phase: 'before', modelBackend: backend, credits: await credits() });
+if (kind !== 'controls') await note({ phase: 'before', modelBackend: backend, credits: await credits(), ...(keys ? { keys } : {}) });
 process.env.SPIDER_AUTH_MODE = 'key';
 delete process.env.SPIDER_METER_BALANCE;
 process.env.WEB_BENCH_SMOKE = '1';

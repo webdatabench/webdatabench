@@ -139,6 +139,24 @@ These are reported but don't fail the build:
 - How often the agent hits the reading limit, by provider.
 - Parse failures, by provider.
 
+## A later run is graded on the keys of its own window
+
+OpenCore froze the v2 keys on 2026-10-19, the day the providers ran. Each posted row was graded on what was true while it ran. A provider added weeks later meets keys that have moved since. A package ships a release, or a project tags a new version. Graded on the October keys, a later run loses a point each time it returns today's answer.
+
+So a later run, by any provider, is graded the way the posted rows were:
+
+1. Right before the run's first provider call, `scripts/window-keys.mjs open` resolves every task's key again from the task's own recipe, with no cache, through a forward proxy. It writes `results/<campaign>/keys-open.json`.
+2. The run records that file's SHA-256 before its first call (`scripts/v2-spider.mjs` with `WDB_KEY_CAMPAIGN`). It refuses to start when the opening set is more than two hours old or lacks a task.
+3. Right after the last call, `scripts/window-keys.mjs close` writes `keys-close.json`.
+4. The build (`scripts/v2-later-measure.mjs`) checks that the opening set came before the first call, that the closing set came after the last, and that the opening set is the one the run recorded. It stops otherwise.
+5. A task passes when the answer matches its opening key or its closing key. A release that lands mid-run counts against no one.
+
+Only the key changes. A task whose fresh resolution asks a different question, such as a new fiscal year, keeps its frozen key. So does a task whose recipe can't be resolved. The report lists each one with the reason.
+
+The later row ranks on its window. The same answers graded on the October keys appear beside it in the report and in the site's note, and that number never ranks. Posted rows keep their October keys and their numbers, and the build stops if any of them moves. Controls stay on the frozen keys, because they compare the model endpoint with the posted controls on the same tasks.
+
+The earlier later runs (Spider on 2026-12-15, String on 2026-10-24) were graded on the October keys and stay as published. Their drift reports (`drift.json`) show which misses were moved keys.
+
 ## Known limits
 
 These can't be fixed without new provider calls, and they're stated on the site:

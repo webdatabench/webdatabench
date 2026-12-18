@@ -15,7 +15,8 @@ import { reference } from '../measure/coverage.ts';
 const proxy = process.env.HTTPS_PROXY ?? process.env.https_proxy ?? process.env.HTTP_PROXY ?? process.env.http_proxy;
 if (!proxy && process.env.WDB_REQUIRE_PROXY === '1') throw Error('WDB_REQUIRE_PROXY=1 but neither HTTPS_PROXY nor HTTP_PROXY is set');
 if (proxy && process.env.NODE_USE_ENV_PROXY !== '1') throw Error('A proxy is set but NODE_USE_ENV_PROXY is not 1, so fetch would go direct');
-const dir = 'results/raw-private/measure-v2-spider-scrape/reference';
+// A later run under its own key window (scripts/v2-later-measure.mjs) fetches its own copies, on its own day.
+const dir = process.env.WDB_KEY_CAMPAIGN ? `results/raw-private/measure-v2-spider-${process.env.WDB_KEY_CAMPAIGN}/reference` : 'results/raw-private/measure-v2-spider-scrape/reference';
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const tasks = await readJson('results/wb-v2-corrected/tasks/scrape.json');
 const core = new Set((await readJson('results/campaign-v2/core-scrape.json')).map(t => t.id));
