@@ -36,7 +36,7 @@ The files share one shape. \`format\` is 1. \`tracks\` holds one entry per track
 
 - \`rows[]\` is one provider each. \`rate\` is the score from 0 to 1, \`ci\` is its 95% interval or null, \`tier\` is "top", "below" or null when the run tested no gap.
 - \`costUsd\` is in US dollars, in the unit \`cost.label\` names. \`medianMs\` is the median time in milliseconds.
-- \`rankBy\` names the field the rows are ranked by: \`rate\`, or \`medianMs\` where lower is better.
+- \`rankBy\` names the field the rows are ranked by: \`rate\`, or \`medianMs\` where lower is better. Rows with the same value are tied, and are listed by the lower \`costUsd\`.
 - \`laterRun\` is set when a row was measured after the rest of its track, with the date and the reason. \`earlier[]\` on such a row holds the provider's earlier runs on the same tasks, as they were posted.
 - \`separateRun\` is set when a row comes from a run of its own, on rebuilt pages, with another checker and another machine. It gives the \`campaign\`, the \`date\` and what differs in \`pages\`, \`checker\` and \`client\`. Do not rank such a row against the others, and do not count it among the providers ranked. A provider can have several such rows on one track, newest first. Quote the newest, and \`changed\` says what changed since the run before it. The field is null on every other row.
 - \`gaps[]\` lists the gaps that rule out chance. Quote an order between two providers only from that list.

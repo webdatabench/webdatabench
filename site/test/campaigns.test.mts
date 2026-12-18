@@ -49,6 +49,18 @@ test("tracks rank by score, or by median time with the fastest first", () => {
     }
 });
 
+test("equal scores are listed by the lower cost, a missing cost last, then by name, and stay tied", () => {
+  const base = track("v2", "scrape");
+  const row = ranked(base)[0]!;
+  const rows = [["linkup", 0.02], ["firecrawl", null], ["spider", 0.01], ["contextdev", null], ["tinyfish", 0.01]].map(([provider, costUsd]) => ({ ...row, provider, costUsd, rate: 0.9 }) as typeof row);
+  const tied = { ...base, rows };
+  assert.deepEqual(ranked(tied).map((r) => r.provider), ["spider", "tinyfish", "linkup", "contextdev", "firecrawl"]);
+  for (const r of rows) {
+    const s = standing(tied, r.provider);
+    assert.ok(s.kind === "ranked" && s.place === 1 && s.tied, r.provider);
+  }
+});
+
 test("an add-on row joins the campaign, carries its date and leaves the not-run list", () => {
   const base = campaignById("v3");
   assert.ok(base);
