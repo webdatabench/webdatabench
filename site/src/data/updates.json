@@ -1,6 +1,12 @@
 [
  {
   "date": "2026-12-18",
+  "title": "Tied providers are listed by cost",
+  "text": "Providers with the same score were listed by name. They are now listed by the lower cost, which is the order the v2 reports already use. They are still marked as tied, and no score changed. Spider maintains this site, so here is what it moves: on v2 scrape Spider is listed above Context.dev, on v2 search TinyFish is listed above Spider, and on v2 crawl Scrapfly is listed first. Tied rows in v1 and v3 move too.",
+  "href": "/methodology#cost"
+ },
+ {
+  "date": "2026-12-18",
   "title": "Later runs on v2 are graded on the keys of their own day",
   "text": "Keys are read again from the same sources right before and right after a later run, for any provider. The row's note also gives its score on the keys frozen on October 19. We made this change after Spider's run of December 15 lost points to package versions that had moved. That run stays as published, and so does every posted row.",
   "href": "/methodology#freeze"

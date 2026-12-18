@@ -124,7 +124,7 @@ export default function Methodology() {
       <Section id="cost" title="Cost">
         <div className="prose">
           <p>
-            The figure to look at is cost per finished task: what was spent on every task, failures included, divided by the tasks the agent finished. Reported charges come first. Where a provider reports none, the cost uses its list price on the date in the repository.
+            The figure to look at is cost per finished task: what was spent on every task, failures included, divided by the tasks the agent finished. Reported charges come first. Where a provider reports none, the cost uses its list price on the date in the repository. Providers with the same score are tied. The lower cost is listed first.
           </p>
           <p>Two units differ, and each chart names its own. Some {latest.name} tracks divide by the tasks the raw response answered, and the API tracks quote a price per 1,000 pages.</p>
         </div>

@@ -12,10 +12,16 @@ import { trackInfo, TRACK_IDS } from "@/lib/tracks";
 
 const DIR = join(process.cwd(), "src/data/campaigns");
 
-/** The rows that compare with each other, best first. A row from a separate run is never among them. */
+/** A row without a cost goes after one with a cost. Two of them are equal, and Infinity minus Infinity would not say so. */
+const cheaperFirst = (a: Row, b: Row): number => (a.costUsd === b.costUsd ? 0 : (a.costUsd ?? Infinity) - (b.costUsd ?? Infinity));
+
+/**
+ * The rows that compare with each other, best first. Equal scores go by the lower cost, as in measure/aggregate.ts, then
+ * by name. They still share a place: see `standing`. A row from a separate run is never among them.
+ */
 export const ranked = (track: CampaignTrack): Row[] => {
   const by = track.rankBy === "medianMs" ? (r: Row) => -(r.medianMs ?? Infinity) : (r: Row) => r.rate;
-  return track.rows.filter((r) => !r.separateRun).sort((a, b) => by(b) - by(a) || a.provider.localeCompare(b.provider, "en"));
+  return track.rows.filter((r) => !r.separateRun).sort((a, b) => by(b) - by(a) || cheaperFirst(a, b) || a.provider.localeCompare(b.provider, "en"));
 };
 
 export type SeparateRow = Row & { separateRun: SeparateRun };
