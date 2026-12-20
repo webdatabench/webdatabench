@@ -26,13 +26,26 @@ typography:
 The site is a machine-read answer sheet. White stock, rules and boxes printed in form green, marks in pencil. The
 tokens live in `app/globals.css`.
 
-## The intro
+## The home page
 
-One table, full width, under a two-line heading: a row per agent track with a real task id, what the agent had to
-return, and the key written one character to a box. A black timing mark sits in the margin beside each row. The last
-column links to the ranked chart that track resolves into. The charts are the featured campaign's, which
-`src/data/site.json` names, and one sentence under the table says why it is shown first. Keep it one composition. No buttons, cards or figures beside
-the heading.
+One screen that never scrolls, at 390x664 and up. The heading takes the top band, with one sentence, one filled button
+to the results and one quiet link to the method beside it on a wide screen and under it on a phone. The rest of the
+screen is one chart, `src/components/ds/marking.tsx`: the featured campaign's agent tracks, one at a time, ranked and
+marked as on the results page, between two form-green rules. Each row keeps a black timing mark in the margin, and a
+track with fewer rows keeps its blank ruled lines, so the sheet holds one shape as it steps. The rows share whatever
+height the window leaves; nothing is clipped. A one-line footer says who maintains the bench and links to how to
+dispute a score.
+
+The server renders the first track as a whole frame, so the page is complete with no script. The script steps to the
+next track every few seconds, holds while the pointer or focus is on the chart and while the tab is hidden, shows Pause
+and Next, and never moves under reduced motion. Frames swap with no transition, and no CSS animation runs.
+
+## The results page
+
+`/results` holds everything the home page held before 2026-12-20, under the same anchors: the featured campaign's
+charts first, then one task from each track as the answer sheet (one table, a row per track, the key written one
+character to a box, the last column linking to that track's chart), the rate limits, the API tracks, the newest
+campaign, the reading notes and the agent lines. The home page forwards an old anchor to it.
 
 ## Charts
 
@@ -60,4 +73,4 @@ The mono sets task ids, keys and scores, and nothing else. Prose lines stop near
 
 ## Refused
 
-Split heroes, stat strips, eyebrow labels, icon cards, gradients, shadows, tilted boxes, illustration and motion.
+Split heroes, stat strips, eyebrow labels, icon cards, gradients, shadows, tilted boxes and illustration. Motion, except the home chart stepping on its timer.

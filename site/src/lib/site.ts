@@ -21,7 +21,8 @@ export const dataPath = (id: string): string => `/data/${id}.json`;
 export const pages = (): { path: string; title: string; date: string }[] => {
   const newest = campaigns.map(updatedOn).sort().at(-1) ?? "";
   return [
-    { path: "/", title: "Results", date: newest },
+    { path: "/", title: "Home", date: newest },
+    { path: "/results", title: "Results", date: newest },
     ...ordered.map((c) => ({ path: `/${c.id}`, title: `Campaign ${c.name}`, date: updatedOn(c) })),
     ...trackIds.map((id) => ({ path: `/${id}`, title: trackName(id), date: runsOfTrack(id).map((r) => updatedOn(r.campaign)).sort().at(-1) ?? newest })),
     { path: "/providers", title: "Providers", date: newest },

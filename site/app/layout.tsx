@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { Footer, Header } from "@/components/ds/shell";
+import { Header } from "@/components/ds/shell";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -28,8 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <div className="page">
           <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          {children}
         </div>
       </body>
     </html>
