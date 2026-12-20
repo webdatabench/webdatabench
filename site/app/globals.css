@@ -1210,4 +1210,70 @@
   .home-foot a {
     padding-block: 5px;
   }
+
+  /*
+   * A short phone, 375x553 with Safari's bars up. The same page in the same order, spaced to fit: a tighter masthead,
+   * a smaller h1 and sentence, and a chart with a shorter row and header. Every size from 390x664 up is untouched.
+   */
+  @media (max-width: 30rem) and (max-height: 37rem) {
+    .page:has(> .home) .masthead {
+      padding-block: 4px 0;
+    }
+
+    .home {
+      gap: 6px;
+      padding-block: 0 2px;
+    }
+
+    .home-head {
+      gap: 4px;
+    }
+
+    .home h1 {
+      font-size: 1.5rem;
+    }
+
+    .home-act p {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+
+    .home-links {
+      gap: 0 22px;
+      margin-top: 6px;
+    }
+
+    .marking-head {
+      padding-block: 2px 0;
+    }
+
+    .marking-controls button {
+      min-height: 28px;
+    }
+
+    .marking-sheet {
+      min-height: calc(var(--rows) * 15px + 26px);
+    }
+
+    .marks {
+      --row: clamp(14px, calc((100cqh - 26px) / var(--rows) - 1px), 60px);
+      font-size: 0.82rem;
+    }
+
+    .marks thead th {
+      height: 22px;
+    }
+
+    .marking-key {
+      padding-block: 0;
+    }
+
+    .home-foot {
+      padding-block: 2px;
+    }
+
+    .home-foot a {
+      padding-block: 1px;
+    }
+  }
 }
