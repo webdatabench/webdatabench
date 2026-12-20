@@ -1,0 +1,19 @@
+{
+ "checked": "2026-12-20",
+ "sites": {
+  "brightdata": "https://brightdata.com",
+  "browserbase": "https://www.browserbase.com",
+  "contextdev": "https://www.context.dev",
+  "exa": "https://exa.ai",
+  "firecrawl": "https://www.firecrawl.dev",
+  "jina": "https://jina.ai",
+  "linkup": "https://www.linkup.so",
+  "perplexity": "https://www.perplexity.ai",
+  "scrapfly": "https://scrapfly.io",
+  "spider": "https://spider.cloud",
+  "string": "https://usestring.ai",
+  "tavily": "https://www.tavily.com",
+  "tinyfish": "https://www.tinyfish.ai",
+  "you": "https://you.com"
+ }
+}

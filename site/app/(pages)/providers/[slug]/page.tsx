@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/ds/json-ld";
 import { Section } from "@/components/ds/shell";
 import { campaigns, closedNote, history, latest, ordered, providerBySlug, providers, rankedIn, ranIn, scoreText, separate, separateByProvider, separateText, shortfall, standing, trackName, trackNameInline, underWay, upcomingFor, type Provider, type SeparateRow, type Standing } from "@/lib/campaigns";
 import { ciText, cents, daySpan, dollars, listText, seconds } from "@/lib/format";
-import { providerFiles } from "@/lib/providers";
+import { providerFiles, providerSite, siteHost } from "@/lib/providers";
 import { absoluteUrl, pageMetadata, repoFile } from "@/lib/site";
 import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
 
@@ -130,6 +130,7 @@ export default async function ProviderPage({ params }: Props) {
   if (!p) notFound();
   const runs = scoredIn(p);
   const files = providerFiles(p.id);
+  const site = providerSite(p.id);
   const absentFromLatest = !ranIn(latest, p.id);
   const unranked = campaigns.filter((c) => ranIn(c, p.id) && !rankedIn(c, p.id));
   const apart = campaigns.some((c) => c.tracks.some((t) => separate(t).some((r) => r.provider === p.id)));
@@ -144,7 +145,7 @@ export default async function ProviderPage({ params }: Props) {
           "@type": "WebPage",
           name: `${p.name} in Web Data Bench`,
           url: absoluteUrl(`/providers/${p.slug}`),
-          about: { "@type": "Thing", name: p.name },
+          about: site ? { "@type": "Organization", name: p.name, url: site, sameAs: [site] } : { "@type": "Thing", name: p.name },
           isBasedOn: runs.map((c) => absoluteUrl(`/data/${c.id}.json`)),
         }}
       />
@@ -155,6 +156,11 @@ export default async function ProviderPage({ params }: Props) {
           {unranked.length ? `Run separately beside campaign ${listText(unranked.map((c) => c.name).reverse())} and not ranked there. ` : ""}
           {scored.length ? `Scored in ${scored.map((c) => c.name).reverse().join(", ")}.` : unranked.length ? "" : "It has not run in a campaign yet."} The tasks, the agent and the grader are the same for every {apart ? "ranked row" : "provider"}.
         </p>
+        {site ? (
+          <p className="provider-site">
+            Website <a href={site}>{siteHost(site)}</a>
+          </p>
+        ) : null}
       </div>
       {ordered
         .filter((c) => ranIn(c, p.id) || c.providers.some((x) => x.id === p.id))
