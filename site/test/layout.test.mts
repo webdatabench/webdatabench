@@ -35,3 +35,23 @@ test("the home page fits 375x553 through one short-phone query that 390x664 neve
   assert.match(rules, /\.home h1 \{\s*font-size: 1\.5rem;/);
   assert.match(rules, /font-size: 0\.9375rem;/);
 });
+
+test("no line length is written in ch, which changes when the web font swaps in", () => {
+  assert.doesNotMatch(css, /\d\s*ch\b/);
+});
+
+test("the fallback fonts are scaled to the web fonts, one face for regular text and one for bold", () => {
+  assert.match(css, /font-family: "Atkinson Fallback";\s*src: local\("Arial"\);\s*font-weight: 200 599;\s*size-adjust: 99\.09%;/);
+  assert.match(css, /font-family: "Atkinson Fallback";\s*src: local\("Arial Bold"\), local\("Arial-BoldMT"\);\s*font-weight: 600 800;\s*size-adjust: 97\.31%;/);
+  assert.match(css, /font-family: "Atkinson Mono Fallback";\s*src: local\("Menlo Regular"\)/);
+  const layout = read("app/layout.tsx");
+  assert.match(layout, /fallback: \["Atkinson Fallback", "sans-serif"\]/);
+  assert.match(layout, /fallback: \["Atkinson Mono Fallback"/);
+  assert.equal(layout.match(/adjustFontFallback: false/g)?.length, 2);
+});
+
+test("the results headline wraps to two lines in the web font and in its fallback", () => {
+  // The web font's headline is 939.4px wide at 1280px; 17em (939.3px) sat 0.1px under it, so a fallback a hair narrower
+  // kept one line and the swap added one. 16em is 884px: both fonts take two lines.
+  assert.match(block("  .intro h1 {"), /max-width: 16em;/);
+});

@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+/*
+ * Fallback faces. The page paints in a system font until the web font arrives, then swaps. A fallback whose letters are
+ * a different width reflows the headline and the sentence under it when the swap happens, and the page jumps. These
+ * faces are scaled so each weight of Arial, and Menlo for the data font, is as wide as the web font it stands in for,
+ * measured on the same strings the page prints. Line lengths below are written in em, never ch, because ch is the width
+ * of a zero in whichever font is showing and so would change at the swap too (0.648em in the web font).
+ */
+
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial");
+  font-weight: 200 599;
+  size-adjust: 99.09%;
+  ascent-override: 99.3%;
+  descent-override: 31.89%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 800;
+  size-adjust: 97.31%;
+  ascent-override: 101.12%;
+  descent-override: 32.47%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Atkinson Mono Fallback";
+  src: local("Menlo Regular"), local("Menlo-Regular");
+  font-weight: 200 800;
+  size-adjust: 104.97%;
+}
+
 /* An answer sheet: white stock, rules and boxes in form green, marks in pencil. One text family and its mono. */
 
 :root {
@@ -202,7 +237,7 @@
     font-size: 1.2rem;
     font-weight: 700;
     line-height: 1.35;
-    max-width: 44ch;
+    max-width: 28.5em;
     text-wrap: pretty;
   }
 
@@ -228,7 +263,7 @@
   .colophon-credit {
     color: var(--soft);
     font-size: 0.9rem;
-    max-width: 50ch;
+    max-width: 32.4em;
     text-wrap: balance;
   }
 
@@ -238,15 +273,16 @@
     padding-top: clamp(24px, 4vw, 40px);
   }
 
+  /* The headline wraps to two lines in the web font and in its fallback, with room to spare in both. */
   .intro h1 {
-    max-width: 17em;
+    max-width: 16em;
   }
 
   .lede {
     font-size: 1.2rem;
     line-height: 1.45;
     margin-top: 16px;
-    max-width: 50ch;
+    max-width: 32.4em;
     text-wrap: pretty;
   }
 
@@ -256,7 +292,7 @@
 
   .page-head > p:not(.lede) {
     margin-top: 14px;
-    max-width: 50ch;
+    max-width: 32.4em;
   }
 
   .section {
@@ -277,13 +313,13 @@
 
   .section-note {
     margin-top: 10px;
-    max-width: 50ch;
+    max-width: 32.4em;
     text-wrap: pretty;
   }
 
   .prose {
     margin-top: 12px;
-    max-width: 50ch;
+    max-width: 32.4em;
     text-wrap: pretty;
   }
 
@@ -684,7 +720,7 @@
     gap: 6px;
     line-height: 1.5;
     margin-top: 14px;
-    max-width: 50ch;
+    max-width: 32.4em;
     text-wrap: pretty;
   }
 
@@ -725,7 +761,7 @@
     font-family: var(--font-data), monospace;
     font-size: 0.9rem;
     margin-top: 18px;
-    max-width: 50ch;
+    max-width: 32.4em;
     overflow-x: auto;
     padding: 14px 16px;
   }
@@ -748,7 +784,7 @@
 
   .task-instruction {
     margin-top: 10px;
-    max-width: 50ch;
+    max-width: 32.4em;
   }
 
   .task-facts,
@@ -769,7 +805,7 @@
   }
 
   .task-facts dd {
-    max-width: 50ch;
+    max-width: 32.4em;
     overflow-wrap: anywhere;
   }
 
@@ -804,7 +840,7 @@
   }
 
   .not-run dd {
-    max-width: 50ch;
+    max-width: 32.4em;
   }
 
   @media (min-width: 720px) {
@@ -844,7 +880,7 @@
   .breakdown {
     font-size: 0.9rem;
     margin-top: 18px;
-    max-width: 50ch;
+    max-width: 32.4em;
   }
 
   .breakdown li + li {
@@ -877,7 +913,7 @@
 
   .log p {
     margin-top: 6px;
-    max-width: 50ch;
+    max-width: 32.4em;
     text-wrap: pretty;
   }
 
@@ -894,7 +930,7 @@
 
   .questions p {
     margin-top: 8px;
-    max-width: 50ch;
+    max-width: 32.4em;
     text-wrap: pretty;
   }
 

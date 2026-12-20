@@ -6,8 +6,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Atkinson Hyperlegible: drawn so that no character can be taken for another, which is what an answer key needs.
-const text = localFont({ src: "./fonts/atkinson-hyperlegible-next-latin.woff2", variable: "--font-text", weight: "200 800", display: "swap" });
-const data = localFont({ src: "./fonts/atkinson-hyperlegible-mono-latin.woff2", variable: "--font-data", weight: "200 800", display: "swap", adjustFontFallback: false, fallback: ["ui-monospace", "Menlo", "monospace"] });
+const text = localFont({ src: "./fonts/atkinson-hyperlegible-next-latin.woff2", variable: "--font-text", weight: "200 800", display: "swap", adjustFontFallback: false, fallback: ["Atkinson Fallback", "sans-serif"] });
+const data = localFont({ src: "./fonts/atkinson-hyperlegible-mono-latin.woff2", variable: "--font-data", weight: "200 800", display: "swap", adjustFontFallback: false, fallback: ["Atkinson Mono Fallback", "ui-monospace", "Menlo", "monospace"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
