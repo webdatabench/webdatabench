@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ScoreCell } from "@/components/ds/chart";
 import { featured, providers, rankedIn, trackName, campaigns } from "@/lib/campaigns";
 import { daySpan } from "@/lib/format";
+import { providerSite, siteHost } from "@/lib/providers";
 import { pageMetadata, REPO } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
 
@@ -10,6 +11,11 @@ export const metadata = pageMetadata({
   title: "Every web data API in the benchmark",
   description: `${providers.length} web data APIs, with each one's score on every agent track of campaign ${featured.name} or the fact that it was not run.`,
 });
+
+function Site({ id }: { id: string }) {
+  const site = providerSite(id);
+  return site ? <a href={site}>{siteHost(site)}</a> : <span className="quiet">not listed</span>;
+}
 
 const tracks = featured.tracks.filter((t) => trackInfo(t.id).kind === "agent");
 
@@ -36,6 +42,7 @@ export default function Providers() {
               <th scope="col" className="num">
                 Campaigns
               </th>
+              <th scope="col">Website</th>
             </tr>
           </thead>
           <tbody>
@@ -54,6 +61,7 @@ export default function Providers() {
                     .reverse()
                     .join(", ") || <span className="quiet">none yet</span>}
                 </td>
+                <td><Site id={p.id} /></td>
               </tr>
             ))}
           </tbody>
