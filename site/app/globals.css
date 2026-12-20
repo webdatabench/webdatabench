@@ -173,6 +173,25 @@
     text-decoration-color: currentColor;
   }
 
+  @media (max-width: 719px) {
+    .masthead {
+      gap: 0 32px;
+      padding-block: 10px 2px;
+    }
+
+    .wordmark {
+      min-height: 28px;
+    }
+
+    .masthead-nav {
+      gap: 0 16px;
+    }
+
+    .masthead-nav a {
+      min-height: 26px;
+    }
+  }
+
   .colophon {
     border-top: 2px solid var(--form);
     margin-top: 88px;
@@ -209,7 +228,7 @@
   .colophon-credit {
     color: var(--soft);
     font-size: 0.9rem;
-    max-width: 54ch;
+    max-width: 50ch;
     text-wrap: balance;
   }
 
@@ -227,7 +246,7 @@
     font-size: 1.2rem;
     line-height: 1.45;
     margin-top: 16px;
-    max-width: 54ch;
+    max-width: 50ch;
     text-wrap: pretty;
   }
 
@@ -237,7 +256,7 @@
 
   .page-head > p:not(.lede) {
     margin-top: 14px;
-    max-width: 54ch;
+    max-width: 50ch;
   }
 
   .section {
@@ -258,13 +277,13 @@
 
   .section-note {
     margin-top: 10px;
-    max-width: 54ch;
+    max-width: 50ch;
     text-wrap: pretty;
   }
 
   .prose {
     margin-top: 12px;
-    max-width: 54ch;
+    max-width: 50ch;
     text-wrap: pretty;
   }
 
@@ -665,7 +684,7 @@
     gap: 6px;
     line-height: 1.5;
     margin-top: 14px;
-    max-width: 54ch;
+    max-width: 50ch;
     text-wrap: pretty;
   }
 
@@ -706,7 +725,7 @@
     font-family: var(--font-data), monospace;
     font-size: 0.9rem;
     margin-top: 18px;
-    max-width: 54ch;
+    max-width: 50ch;
     overflow-x: auto;
     padding: 14px 16px;
   }
@@ -729,7 +748,7 @@
 
   .task-instruction {
     margin-top: 10px;
-    max-width: 54ch;
+    max-width: 50ch;
   }
 
   .task-facts,
@@ -750,7 +769,7 @@
   }
 
   .task-facts dd {
-    max-width: 54ch;
+    max-width: 50ch;
     overflow-wrap: anywhere;
   }
 
@@ -785,7 +804,7 @@
   }
 
   .not-run dd {
-    max-width: 54ch;
+    max-width: 50ch;
   }
 
   @media (min-width: 720px) {
@@ -825,7 +844,7 @@
   .breakdown {
     font-size: 0.9rem;
     margin-top: 18px;
-    max-width: 54ch;
+    max-width: 50ch;
   }
 
   .breakdown li + li {
@@ -858,7 +877,7 @@
 
   .log p {
     margin-top: 6px;
-    max-width: 54ch;
+    max-width: 50ch;
     text-wrap: pretty;
   }
 
@@ -875,7 +894,320 @@
 
   .questions p {
     margin-top: 8px;
-    max-width: 54ch;
+    max-width: 50ch;
     text-wrap: pretty;
+  }
+
+  /*
+   * The home page: one screen that never scrolls. The page is a column the height of the window; the chart takes what
+   * the heading and the footer leave, and its rows share that height. Nothing is clipped: a window too small for the
+   * longest track grows the page instead.
+   */
+
+  .page:has(> .home) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  .home {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: clamp(10px, 6svh - 24px, 36px);
+    min-height: 0;
+    padding-block: clamp(4px, 5svh - 24px, 32px) clamp(6px, 3svh - 10px, 24px);
+  }
+
+  .home-head {
+    display: grid;
+    gap: clamp(8px, 1.8svh - 2px, 18px) 56px;
+  }
+
+  .home h1 {
+    font-size: clamp(1.75rem, 1rem + 3vw, 3.1rem);
+    max-width: 13em;
+  }
+
+  .home-act {
+    max-width: 30rem;
+  }
+
+  .home-act p {
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .home-links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin-top: clamp(8px, 1.8svh - 2px, 18px);
+  }
+
+  .home-links a:not(.button) {
+    display: inline-block;
+    padding-block: 4px;
+  }
+
+  @media (min-width: 900px) {
+    .home-head {
+      align-items: end;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+  }
+
+  .button {
+    align-items: center;
+    background: var(--form);
+    border: 2px solid var(--form);
+    color: var(--paper);
+    display: inline-flex;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 20px;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* The living chart */
+
+  .marking {
+    border-bottom: 2px solid var(--form);
+    border-top: 2px solid var(--form);
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .marking-head {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    justify-content: space-between;
+    padding-block: 6px 2px;
+  }
+
+  .marking-title {
+    color: var(--soft);
+    font-size: 0.9rem;
+  }
+
+  .marking-title b {
+    color: var(--ink);
+    font-size: 1rem;
+    margin-right: 6px;
+  }
+
+  @media (max-width: 1023px) {
+    .marking-does {
+      display: none;
+    }
+  }
+
+  .marking-controls {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+  }
+
+  .marking-controls .is-off,
+  .marking-controls.is-off {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marking-controls [data-pause] {
+      visibility: hidden;
+    }
+  }
+
+  .marking-step {
+    color: var(--soft);
+    font-family: var(--font-data), monospace;
+    font-size: 0.82rem;
+    margin-right: 4px;
+  }
+
+  .marking-controls button {
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.82rem;
+    min-height: 32px;
+    min-width: 56px;
+    padding: 0 12px;
+  }
+
+  .marking-controls button:hover {
+    border-color: var(--form);
+    color: var(--form);
+  }
+
+  .marking-controls button[aria-pressed="true"] {
+    background: var(--sheet);
+  }
+
+  .marking-sheet {
+    container-type: size;
+    flex: 1 1 0;
+    min-height: calc(var(--rows) * 17px + 32px);
+  }
+
+  .marks {
+    --row: clamp(16px, calc((100cqh - 32px) / var(--rows) - 1px), 60px);
+    font-size: 0.9rem;
+    line-height: 1.2;
+    width: 100%;
+  }
+
+  .marks thead th {
+    border-bottom: 2px solid var(--form);
+    color: var(--form);
+    font-size: 0.82rem;
+    height: 28px;
+    padding: 0 12px 2px 0;
+    vertical-align: bottom;
+  }
+
+  .marks tbody tr {
+    border-bottom: 1px solid var(--rule);
+    height: var(--row);
+  }
+
+  .marks tbody:last-child tr:last-child {
+    border-bottom: 0;
+  }
+
+  .marks tbody th {
+    font-weight: 700;
+    line-height: 1;
+    padding: 0 12px 0 0;
+    position: relative;
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  .marks .apart th {
+    color: var(--form);
+    font-weight: inherit;
+    vertical-align: bottom;
+  }
+
+  .marks .unit {
+    color: var(--soft);
+    display: inline;
+    font-weight: 400;
+    margin-left: 6px;
+  }
+
+  .marks td {
+    padding: 0;
+    line-height: 1;
+  }
+
+  .marks .marks-plot {
+    min-width: 96px;
+    padding-inline: 4px 20px;
+  }
+
+  .marks .marks-plot svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .marks tbody .marks-plot svg {
+    height: var(--row);
+  }
+
+  .marks-plot text {
+    fill: var(--form);
+    font-size: 0.82rem;
+  }
+
+  .marks .num {
+    padding-left: 14px;
+    text-align: right;
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  .marks .score {
+    font-family: var(--font-data), monospace;
+    font-weight: 700;
+  }
+
+  /* A timing mark in the margin beside each row, as on the answer sheet. */
+  @media (min-width: 1100px) {
+    .marks tbody:not(.blank) tr:not(.apart) th::before {
+      background: var(--ink);
+      content: "";
+      height: 7px;
+      left: -34px;
+      position: absolute;
+      top: calc(50% - 3.5px);
+      width: 18px;
+    }
+  }
+
+  .marking-key {
+    color: var(--soft);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    gap: 0 18px;
+    padding-block: 4px;
+  }
+
+  .home-foot {
+    color: var(--soft);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    padding-block: 6px 10px;
+  }
+
+  .home-foot p,
+  .home-foot nav {
+    display: inline;
+  }
+
+  .home-foot nav {
+    margin-left: 0.6em;
+  }
+
+  @media (min-width: 720px) {
+    .home-foot {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  .key-short {
+    display: none;
+  }
+
+  @media (max-width: 479px) {
+    .marks-cost,
+    .key-long {
+      display: none;
+    }
+
+    .key-short {
+      display: inline;
+    }
+  }
+
+  .home-foot a {
+    padding-block: 5px;
   }
 }

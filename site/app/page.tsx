@@ -1,18 +1,21 @@
 import Link from "next/link";
-import { RankedChart, SeparateLabel, SeparateScore } from "@/components/ds/chart";
-import { RateLimits } from "@/components/ds/limits";
+import { costText, ovalClass, scaleOf } from "@/components/ds/chart";
 import { JsonLd } from "@/components/ds/json-ld";
-import { Section } from "@/components/ds/shell";
-import { AnswerSheet } from "@/components/ds/sheet";
-import type { Campaign, CampaignTrack } from "@/lib/campaign-schema";
-import { absent, featured, featuredReason, latest, providerName, ranked, scoreText, separate, separateByProvider, separateText, trackName, trackNameInline } from "@/lib/campaigns";
+import { type Frame, type MarkRow, Marking } from "@/components/ds/marking";
+import { HomeFooter } from "@/components/ds/shell";
+import type { CampaignTrack, Row } from "@/lib/campaign-schema";
+import { featured, latest, providerName, ranked, scoreText, separateByProvider, shortfall, trackName, trackNameInline } from "@/lib/campaigns";
 import { daySpan, listText } from "@/lib/format";
-import { dataPath, datasetLd, pageMetadata, REPO, SITE_NAME, SITE_URL } from "@/lib/site";
+import { datasetLd, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
 import { trackInfo } from "@/lib/tracks";
 
-/** The home page leads with the featured campaign. The newest one follows in a short section when it is another. */
+/**
+ * The home page is one screen. It holds the h1, one sentence, a way to the results and the method, and one living
+ * chart: the featured campaign's agent tracks, ranked the way the results page ranks them, one track at a time.
+ * Everything else the home page used to hold is on /results.
+ */
+
 const agentTracks = featured.tracks.filter((t) => trackInfo(t.id).kind === "agent");
-const apiTracks = featured.tracks.filter((t) => trackInfo(t.id).kind === "api");
 const span = daySpan(featured.from, featured.to);
 const newest = latest.id === featured.id ? null : latest;
 
@@ -22,180 +25,78 @@ export const metadata = pageMetadata({
   description: `An open benchmark of web data APIs for AI agents. Same agent, same frozen tasks, a script checks every answer. Campaign ${featured.name}, ${span}: ${listText(agentTracks.map((t) => trackNameInline(t.id)))}, with 95% intervals where the run gives them, cost and raw JSON.${newest ? ` Campaign ${newest.name} is the newest.` : ""}`,
 });
 
-/** The API tracks side by side: a row for each provider, a column for each track. */
-function ApiTracks({ tracks }: { tracks: readonly CampaignTrack[] }) {
-  const names = (rows: readonly { provider: string }[]) => [...new Set(rows.map((r) => r.provider))].sort((a, b) => providerName(a).localeCompare(providerName(b), "en"));
-  const ids = names(tracks.flatMap(ranked));
-  const apart = names(tracks.flatMap(separate));
-  return (
-    <div className="scroller" tabIndex={0} role="region" aria-label="API tracks by provider">
-      <table className="plain">
-        <caption>
-          Campaign {featured.name}. Providers in alphabetical order.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Provider</th>
-            {tracks.map((t) => (
-              <th scope="col" key={t.id} className="num">
-                <Link href={`/${t.id}`}>{trackName(t.id)}</Link>
-                <span className="unit">{t.rankBy === "medianMs" ? "median call" : "pages right"}</span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {ids.map((id) => (
-            <tr key={id}>
-              <th scope="row">{providerName(id)}</th>
-              {tracks.map((t) => {
-                const row = ranked(t).find((r) => r.provider === id);
-                return (
-                  <td key={t.id} className="num">
-                    {row ? scoreText(t, row) : <span className="quiet">{separate(t).some((r) => r.provider === id) ? "see below" : "not run"}</span>}
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-        {apart.length ? (
-          <tbody>
-            <SeparateLabel columns={tracks.length + 1} />
-            {apart.map((id) => {
-              const runs = tracks.map((track) => ({ track, all: separateByProvider(track).find((p) => p.newest.provider === id) }));
-              return (
-                <tr key={id}>
-                  <th scope="row">{providerName(id)}</th>
-                  {runs.map(({ track, all }) => (
-                    <td key={track.id} className="num">
-                      {all ? <SeparateScore track={track} row={all.newest} /> : <span className="quiet">{ranked(track).some((r) => r.provider === id) ? "see above" : "not run"}</span>}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </tbody>
-        ) : null}
-      </table>
-    </div>
-  );
+/** One row of the chart, with every position worked out here so the client gets plain strings. */
+function markRow(track: CampaignTrack, row: Row, at: (v: number) => string): MarkRow {
+  const timed = track.rankBy === "medianMs";
+  const value = timed ? (row.medianMs ?? 0) : row.rate;
+  const range: readonly [number, number] | null = timed ? (row.p95Ms === null ? null : [value, row.p95Ms]) : row.ci;
+  return {
+    provider: row.provider,
+    name: providerName(row.provider),
+    at: at(value),
+    range: range && range[1] > range[0] ? [at(range[0]), at(range[1])] : null,
+    capLow: !timed,
+    score: scoreText(track, row),
+    cost: costText(track, row),
+    missed: shortfall(track, row),
+    mark: ovalClass(track, row),
+    apart: Boolean(row.separateRun),
+  };
 }
 
-const capital = (text: string): string => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
-
-/** The newest campaign, when another one leads the page: what it ran, which agent tracks take later runs, and any run under way. */
-function Newest({ campaign }: { campaign: Campaign }) {
-  const agent = campaign.tracks.filter((t) => trackInfo(t.id).kind === "agent");
-  const open = agent.filter((t) => !t.closed).map((t) => trackNameInline(t.id));
-  const shut = agent.filter((t) => t.closed).map((t) => trackNameInline(t.id));
-  return (
-    <Section id="newest" title={`Campaign ${campaign.name}, the newest`}>
-      <div className="prose">
-        {featuredReason ? <p>{featuredReason}</p> : null}
-        <p>
-          {campaign.about[0]} It ran from {daySpan(campaign.from, campaign.to)}.
-        </p>
-        <p>
-          {open.length ? `Of its agent tracks, ${listText(open)} ${open.length === 1 ? "is" : "are"} open to later runs. ` : null}
-          {shut.length ? `${capital(listText(shut))} ${shut.length === 1 ? "was" : "were"} published as ${shut.length === 1 ? "a summary" : "summaries"} only, so no provider can be added to ${shut.length === 1 ? "it" : "them"}. ` : null}
-          Scores from two campaigns cannot be compared, because each used its own tasks.
-        </p>
-        {(campaign.upcoming ?? []).map((u) => (
-          <p key={`${u.provider} ${u.tracks.join(" ")}`}>
-            Run under way: {providerName(u.provider)} on {listText(u.tracks.map(trackNameInline))}, on the same tasks. {u.note}
-          </p>
-        ))}
-        <p>
-          <Link href={`/${campaign.id}`}>Every chart of campaign {campaign.name}</Link>
-        </p>
-      </div>
-    </Section>
-  );
+function frameOf(track: CampaignTrack): Frame {
+  const scale = scaleOf(track);
+  const rows = ranked(track);
+  const apart = separateByProvider(track).map((p) => p.newest);
+  const timed = track.rankBy === "medianMs";
+  const unit = track.cost.label === "per 1,000 pages" ? "pages" : "tasks";
+  const tiers = rows.some((r) => r.tier !== null);
+  const key = [
+    ...(tiers ? [{ kind: "", text: "Filled, the gap to the best could be chance.", short: "Could be chance" }, { kind: "oval-open", text: "Open, the gap rules out chance.", short: "Rules out chance" }] : []),
+    ...(tiers && rows.some((r) => r.tier === null) ? [{ kind: "oval-untested", text: "Dashed, the gap was not tested.", short: "Not tested" }] : []),
+    ...(apart.length ? [{ kind: "oval-apart", text: "Run separately, so not ranked.", short: "Run separately" }] : []),
+  ];
+  return {
+    id: track.id,
+    name: trackName(track.id),
+    does: trackInfo(track.id).does,
+    size: `${track.tasks} ${unit}`,
+    cost: track.cost.label,
+    caption: `${trackName(track.id)}, campaign ${featured.name}. ${track.scoreLabel}, and cost ${track.cost.label}. ${track.tasks} ${unit}.`,
+    scaleLabel: timed ? "Median call, with a line to the 95th percentile" : "Score on a scale from 0 to 100%",
+    scoreHead: timed ? "Median" : "Score",
+    ticks: scale.ticks,
+    rows: rows.map((r) => markRow(track, r, scale.at)),
+    apart: apart.map((r) => markRow(track, r, scale.at)),
+    key,
+  };
 }
+
+const frames = agentTracks.map(frameOf);
+/** Every frame gets the row height of the longest, so the chart keeps one size as it steps. */
+const rows = Math.max(...frames.map((f) => f.rows.length + (f.apart.length ? f.apart.length + 1 : 0)));
 
 export default function Home() {
-  const [lead, ...rest] = agentTracks;
-  const apart = separateText(apiTracks.flatMap((track) => separate(track).map((row) => ({ track, row }))));
-  const everywhereAbsent = featured.providers.filter((p) => featured.tracks.every((t) => absent(featured, t).some((a) => a.provider === p.id && !a.stopped))).sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL }} />
       <JsonLd data={datasetLd(featured, featured.tracks, "/")} />
-      <div className="intro">
-        <h1>Web data APIs, graded on whether the agent finished the task</h1>
-        <p className="lede">
-          Every provider is the only tool of the same agent, on the same frozen tasks. A script checks each answer against a key from an official source.
-        </p>
-        <AnswerSheet />
-      </div>
-
-      {lead ? (
-        <section id={lead.id} aria-labelledby={`${lead.id}-title`} className="section lead-track">
-          <h2 id={`${lead.id}-title`}>{trackName(lead.id)}</h2>
-          <p className="section-note">
-            {trackInfo(lead.id).does} {featured.ranBy.name === SITE_NAME ? "" : `${featured.ranBy.name} ran campaign ${featured.name}. `}
-            <Link href={`/${lead.id}`}>Times and settings</Link>
-          </p>
-          <RankedChart campaign={featured} track={lead} anchor={`${lead.id}-ranked`} brief />
-        </section>
-      ) : null}
-
-      <section className="section track-pairs" aria-label="More agent tracks">
-        {rest.map((t) => (
-          <div key={t.id} id={t.id} className="track-pair">
-            <h2>{trackName(t.id)}</h2>
-            <p className="section-note">
-              {trackInfo(t.id).does} <Link href={`/${t.id}`}>More on {trackNameInline(t.id)}</Link>
+      <main id="main" className="home">
+        <div className="home-head">
+          <h1>Web data APIs, graded on finished tasks</h1>
+          <div className="home-act">
+            <p>Each provider is the only tool of the same agent, and a script checks every answer against an official key.</p>
+            <p className="home-links">
+              <Link href="/results" className="button">
+                See every result
+              </Link>
+              <Link href="/methodology">How it is graded</Link>
             </p>
-            <RankedChart campaign={featured} track={t} anchor={`${t.id}-ranked`} brief />
           </div>
-        ))}
-      </section>
-
-      <RateLimits />
-
-      {apiTracks.length ? (
-        <Section id="api-tracks" title="The API by itself">
-          <p className="section-note">These tracks leave the agent out. Each provider is called once for every hosted test page, and the right answer is known.</p>
-          <ApiTracks tracks={apiTracks} />
-          {apart.shared ? (
-            <p className="section-note">
-              {apart.shared}
-              {apart.own.length ? " Each track's page says what else its run changed." : null}
-            </p>
-          ) : null}
-        </Section>
-      ) : null}
-
-      {newest ? <Newest campaign={newest} /> : null}
-
-      <Section id="reading" title="Before you quote a number">
-        <div className="prose">
-          <p>
-            Many gaps between providers are too small to call. Where a report tests them, a gap counts only when its 95% interval leaves out zero. Each track stands alone, and there is no overall rank.
-          </p>
-          {everywhereAbsent.length ? (
-            <p>
-              {listText(everywhereAbsent.map((p) => p.name))} {everywhereAbsent.length === 1 ? "was" : "were"} not run in campaign {featured.name}. That says nothing about how they would score.
-            </p>
-          ) : null}
-          <p>
-            <Link href="/methodology">How a campaign is frozen, run and graded</Link>
-          </p>
         </div>
-      </Section>
-
-      <Section id="agents" title="Read it from an agent">
-        <div className="prose">
-          <p>
-            Every number here is in one JSON file per campaign, and the pages are built from those files. <a href="/llms.txt">llms.txt</a> lists them with each track and field. The code, tasks and rows are in <a href={REPO}>the repository</a>.
-          </p>
-        </div>
-        <pre className="command" tabIndex={0}>
-          <code>curl {SITE_URL}{dataPath(featured.id)}</code>
-        </pre>
-      </Section>
+        {frames.length ? <Marking frames={frames} rows={rows} label={`Campaign ${featured.name}, one agent track at a time`} /> : null}
+      </main>
+      <HomeFooter />
     </>
   );
 }

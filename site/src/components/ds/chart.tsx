@@ -20,8 +20,8 @@ function timeScale(track: CampaignTrack): { max: number; step: number } {
   return { max: Math.ceil(top / step) * step, step };
 }
 
-type Scale = { at: (v: number) => string; ticks: { x: string; label: string; minor: boolean }[] };
-function scaleOf(track: CampaignTrack): Scale {
+export type Scale = { at: (v: number) => string; ticks: { x: string; label: string; minor: boolean }[] };
+export function scaleOf(track: CampaignTrack): Scale {
   // 3% of air on each side keeps the ovals at 0 and 100 whole.
   const place = (share: number): string => `${(3 + share * 94).toFixed(3)}%`;
   if (track.rankBy === "medianMs") {
@@ -32,7 +32,7 @@ function scaleOf(track: CampaignTrack): Scale {
 }
 
 /** Filled, open, or dashed when the chart has tiers and this row's gap was never tested. */
-const ovalClass = (track: CampaignTrack, row: Row): string =>
+export const ovalClass = (track: CampaignTrack, row: Row): string =>
   row.tier === "below" ? "oval oval-open" : row.tier === null && track.rows.some((r) => r.tier !== null) ? "oval oval-untested" : "oval";
 
 /** The label over the rows from separate runs. `columns` is how many the table has. */
@@ -73,7 +73,7 @@ function Plot({ track, row, scale }: { track: CampaignTrack; row: Row; scale: Sc
   );
 }
 
-const costText = (track: CampaignTrack, row: Row): string => (row.costUsd === null ? "no figure" : track.cost.label === "per 1,000 pages" ? dollars(row.costUsd) : cents(row.costUsd));
+export const costText = (track: CampaignTrack, row: Row): string => (row.costUsd === null ? "no figure" : track.cost.label === "per 1,000 pages" ? dollars(row.costUsd) : cents(row.costUsd));
 
 /** One provider's score on one track, for the tables that set many tracks side by side. */
 export function ScoreCell({ campaign, track, provider }: { campaign: Campaign; track: CampaignTrack; provider: string }) {

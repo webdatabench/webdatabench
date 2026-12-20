@@ -70,7 +70,7 @@ ${rateLimits.atOnce.map((r) => `- ${providerName(r.provider)}, requests at once:
 
 ## Campaigns
 
-${ordered.map((c) => row(`Campaign ${c.name}`, `/${c.id}`, `${daySpan(c.from, c.to)}${featured !== latest && c === featured ? ". Shown first on the home and track pages" : ""}${featured !== latest && c === latest ? ". The newest" : ""}`)).join("\n")}
+${ordered.map((c) => row(`Campaign ${c.name}`, `/${c.id}`, `${daySpan(c.from, c.to)}${featured !== latest && c === featured ? ". Shown first on the results and track pages" : ""}${featured !== latest && c === latest ? ". The newest" : ""}`)).join("\n")}
 
 ## Providers
 
@@ -78,11 +78,12 @@ ${providers.map((p) => row(p.name, `/providers/${p.slug}`, "its rows in every ca
 
 ## About
 
+${row("Results", "/results", "every chart of the featured campaign, the task behind each track, rate limits and the API tracks")}
 ${row("Methodology", "/methodology", "how tasks are frozen and graded, and when a gap counts")}
 ${row("Changelog", "/updates", "campaigns, later runs and project changes")}
 ${row("Questions", "/faq", "who runs it, what counts as finished, what the cost includes")}
 - [Contributing](${REPO}/blob/main/CONTRIBUTING.md): add a provider, change settings, dispute a key
 
-On a track page the featured campaign's chart is first and each other campaign's chart follows under its own heading. Anchors are stable: /<campaign>#<track>, /<track>#ranked-<provider>, /<track>#ranked-<campaign>, /<track>#separate-<provider>, /<track>#task, /providers/<provider>#<campaign>.
+On a track page the featured campaign's chart is first and each other campaign's chart follows under its own heading. Anchors are stable: /results#<track>, /results#rate-limits, /<campaign>#<track>, /<track>#ranked-<provider>, /<track>#ranked-<campaign>, /<track>#separate-<provider>, /<track>#task, /providers/<provider>#<campaign>.
 `;
 }

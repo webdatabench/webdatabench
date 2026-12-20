@@ -33,7 +33,7 @@ export const faqs: readonly Faq[] = [
     ? [
         {
           id: "featured-campaign",
-          q: `Why does the home page start with campaign ${featured.name} when ${latest.name} is newer?`,
+          q: `Why do the results start with campaign ${featured.name} when ${latest.name} is newer?`,
           a: `${featuredReason} Campaign ${latest.name} is the newest by date, and it has its own page and its own charts. Scores from the two cannot be compared, because each used its own tasks.`,
           link: { href: `/${latest.id}`, text: `Campaign ${latest.name}` },
         },

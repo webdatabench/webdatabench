@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { featured, ordered, trackIds, trackName } from "@/lib/campaigns";
+import { ordered, trackIds, trackName } from "@/lib/campaigns";
 import { MAINTAINED_BY, REPO, SITE_NAME, UPSTREAM_REPO } from "@/lib/site";
 
 /** The mark: three answer ovals, the middle one filled in. */
@@ -15,7 +15,7 @@ export function Mark() {
 }
 
 const NAV = [
-  { href: `/${featured.id}`, label: "Results" },
+  { href: "/results", label: "Results" },
   { href: "/providers", label: "Providers" },
   { href: "/methodology", label: "Methodology" },
   { href: "/updates", label: "Changelog" },
@@ -70,6 +70,21 @@ export function Footer() {
       <p className="colophon-credit">
         Forked from <a href={UPSTREAM_REPO}>scraping-bench</a> by OpenCore. Tasks, grader, harness and result rows are MIT licensed.
       </p>
+    </footer>
+  );
+}
+
+/**
+ * The home page's footer: one line with who maintains the bench and where to dispute a score. The full footer, with
+ * how the bench is run and every track and campaign, closes every other page.
+ */
+export function HomeFooter() {
+  return (
+    <footer className="home-foot">
+      <p>Maintained by Spider, which is also measured here.</p>
+      <nav aria-label="Disputes">
+        <Link href="/faq#wrong-key">Dispute a score</Link>
+      </nav>
     </footer>
   );
 }

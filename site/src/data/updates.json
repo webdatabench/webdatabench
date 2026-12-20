@@ -1,9 +1,15 @@
 [
  {
+  "date": "2026-12-20",
+  "title": "The home page is one screen, and every chart is on the results page",
+  "text": "The home page now holds one chart that steps through the agent tracks of the featured campaign, one track at a time. Pause stops it, and it holds still for anyone who has asked their system for less motion. Everything the home page held before is on the results page under the same anchors, and an old link to one of them on the home page opens it there. No score changed.",
+  "href": "/results"
+ },
+ {
   "date": "2026-12-18",
   "title": "Rate limits added, and one row a provider in every chart",
   "text": "The home page now lists the rate limits each provider publishes, read from their own pages on December 18, 2026. Charts show each provider once, with its newest run. Run dates and earlier runs moved to a list under each chart on the track pages, and no score changed. Spider, which maintains this site, is the provider with the most runs on that list.",
-  "href": "/"
+  "href": "/results#rate-limits"
  },
  {
   "date": "2026-12-18",
