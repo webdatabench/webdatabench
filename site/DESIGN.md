@@ -28,7 +28,7 @@ tokens live in `app/globals.css`.
 
 ## The home page
 
-One screen that never scrolls, at 390x664 and up. The heading takes the top band, with one sentence, one filled button
+One screen that never scrolls, at 390x664 and up, and at 375x553 (a phone with the browser bars up) through a short-phone query that only spaces and sizes. The heading takes the top band, with one sentence, one filled button
 to the results and one quiet link to the method beside it on a wide screen and under it on a phone. The rest of the
 screen is one chart, `src/components/ds/marking.tsx`: the featured campaign's agent tracks, one at a time, ranked and
 marked as on the results page, between two form-green rules. Each row keeps a black timing mark in the margin, and a
