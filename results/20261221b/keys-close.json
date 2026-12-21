@@ -1,0 +1,468 @@
+{
+  "format": 1,
+  "phase": "close",
+  "campaign": "20261221b",
+  "keysFrozen": "2026-10-19",
+  "at": "2026-12-21T08:31:00.429Z",
+  "tasks": {
+    "search-page-https-typer-tiangolo-com-tutorial-arguments-optional": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "Optional CLI Arguments"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-hex-phoenix": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.8.19"
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-founding-Q9396": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "number",
+          "name": "foundingYear",
+          "value": 1995,
+          "tolerance": 0
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-pypi-pydantic": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.14.4"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "pip install pydantic",
+            "python -m pip install pydantic",
+            "python3 -m pip install pydantic"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-revenue-0001341439": {
+      "source": "frozen",
+      "expected": [
+        {
+          "kind": "number",
+          "name": "revenueUSD",
+          "value": 67357000000,
+          "tolerance": 673570000
+        },
+        {
+          "kind": "date",
+          "name": "fiscalYearEnd",
+          "value": "2026-05-31"
+        }
+      ],
+      "reason": "not resolved: fetch failed",
+      "moved": false
+    },
+    "search-fresh-neovim-neovim": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "v0.13.0"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-12-09"
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-none-vitest": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "none",
+          "name": "integrity"
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-page-https-uvicorn-dev-contributing": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "Contributing"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-pub-http": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.7.0"
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-crates-bytes": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.12.2"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "cargo add bytes"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-founding-Q39064": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "number",
+          "name": "foundingYear",
+          "value": 2004,
+          "tolerance": 0
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-revenue-0000078003": {
+      "source": "frozen",
+      "expected": [
+        {
+          "kind": "number",
+          "name": "revenueUSD",
+          "value": 62579000000,
+          "tolerance": 625790000
+        },
+        {
+          "kind": "date",
+          "name": "fiscalYearEnd",
+          "value": "2025-12-31"
+        }
+      ],
+      "reason": "not resolved: fetch failed",
+      "moved": false
+    },
+    "search-fresh-vitejs-vite": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "plugin-legacy@8.2.6"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-12-21"
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-none-ky": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "none",
+          "name": "integrity"
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-page-https-pydantic-dev-docs-ai-api-models-groq": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "pydantic_ai.models.groq"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-homebrew-git": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "2.56.1"
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-pypi-typer": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "0.29.5"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "pip install typer",
+            "python -m pip install typer",
+            "python3 -m pip install typer"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-founding-Q19900": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "number",
+          "name": "foundingYear",
+          "value": 1977,
+          "tolerance": 0
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-revenue-0000051143": {
+      "source": "frozen",
+      "expected": [
+        {
+          "kind": "number",
+          "name": "revenueUSD",
+          "value": 67535000000,
+          "tolerance": 675350000
+        },
+        {
+          "kind": "date",
+          "name": "fiscalYearEnd",
+          "value": "2025-12-31"
+        }
+      ],
+      "reason": "not resolved: fetch failed",
+      "moved": false
+    },
+    "search-fresh-oven-sh-bun": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "tag",
+          "accept": [
+            "bun-v1.5.0"
+          ]
+        },
+        {
+          "kind": "date",
+          "name": "publishedDate",
+          "value": "2026-12-18"
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-none-puppeteer": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "none",
+          "name": "integrity"
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-page-https-docs-linkup-so-pages-documentation-endpoints-extract-list": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "/extract"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-go-go-uber-org-zap": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.28.0"
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-crates-rayon": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "1.12.0"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "cargo add rayon"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-page-https-docs-firecrawl-dev-advanced-scraping-guide": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "Advanced Scraping Guide"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-rubygems-sinatra": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "4.2.2"
+        }
+      ],
+      "reason": null,
+      "moved": true
+    },
+    "search-pypi-attrs": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "26.1.0"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "pip install attrs",
+            "python -m pip install attrs",
+            "python3 -m pip install attrs"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-page-https-fastapi-tiangolo-com-tutorial-header-param-models": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "text",
+          "name": "heading",
+          "accept": [
+            "Header Parameter Models"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-metacpan-try-tiny": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "0.32"
+        }
+      ],
+      "reason": null,
+      "moved": false
+    },
+    "search-crates-rusqlite": {
+      "source": "live",
+      "expected": [
+        {
+          "kind": "version",
+          "name": "version",
+          "value": "0.44.0"
+        },
+        {
+          "kind": "text",
+          "name": "installCommand",
+          "accept": [
+            "cargo add rusqlite"
+          ]
+        }
+      ],
+      "reason": null,
+      "moved": true
+    }
+  }
+}

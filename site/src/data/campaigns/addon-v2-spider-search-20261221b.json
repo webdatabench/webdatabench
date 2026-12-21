@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "addsTo": "v2",
+ "campaign": "measure-v2-spider-search-20261221b",
+ "date": "2026-12-21",
+ "note": "Web Data Bench ran Spider on December 21, 2026, on the same 30 tasks with the same harness and grader. It is graded on each task's key as resolved at the start and the end of the run, the way every posted row was graded on the keys of its own day; 11 of 30 keys had changed since October 19, 2026. On the keys frozen on October 19, 2026 it scores 19 of 30. Earlier Spider runs stay under it. The agent's model was reached through a different client. The control tasks showed no gap between the two clients that rules out chance.",
+ "providers": [
+  {
+   "id": "spider",
+   "name": "Spider"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "search",
+   "rows": [
+    {
+     "provider": "spider",
+     "rate": 0.9666666666666667,
+     "successes": 29,
+     "tasks": 30,
+     "ci": [
+      0.875,
+      1
+     ],
+     "tier": "top",
+     "costUsd": 0.010123586206896552,
+     "medianMs": 6498.467082999996,
+     "p95Ms": null,
+     "responseRate": 0.9629629629629629,
+     "settings": "default settings",
+     "recommended": null,
+     "breakdown": [],
+     "separateRun": null
+    }
+   ],
+   "notes": [],
+   "standing": {
+    "tiers": {
+     "firecrawl": "top",
+     "contextdev": "top",
+     "tinyfish": "top",
+     "linkup": "top",
+     "browserbase": "below",
+     "you": "below",
+     "string": "top",
+     "spider": "top"
+    },
+    "gaps": [
+     {
+      "provider": "you",
+      "reference": "spider",
+      "difference": -0.26666666666666666,
+      "ci": [
+       -0.4642857142857143,
+       -0.10714285714285714
+      ]
+     },
+     {
+      "provider": "browserbase",
+      "reference": "spider",
+      "difference": -0.26666666666666666,
+      "ci": [
+       -0.4444444444444444,
+       -0.1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "sources": [
+  "site/src/data/addons/v2-spider-search-20261221b",
+  "results/measure-v2-spider-search-20261221b",
+  "results/wb-v2-core-search-spider-20261221b",
+  "results/20261221b"
+ ]
+}
