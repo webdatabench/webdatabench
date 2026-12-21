@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "modelBackend": "claude-cli",
+  "postedBackend": "openai-compatible-proxy",
+  "rule": "For each control, the paired difference (this run minus the posted one, on the same core tasks) has a 95% site-clustered bootstrap interval containing 0.",
+  "controls": [
+    {
+      "control": "model alone",
+      "oursRun": "wb-v2-controls-search-none-cli-20261221a",
+      "postedRun": "wb-v2-controls-search-none-v1",
+      "ours": {
+        "tasks": 30,
+        "successes": 6
+      },
+      "posted": {
+        "tasks": 30,
+        "successes": 5
+      },
+      "pairedTasks": 30,
+      "difference": 0.03333333333333333,
+      "ci": [
+        0,
+        0.1
+      ],
+      "withinInterval": true,
+      "disagreements": [
+        {
+          "taskId": "search-none-puppeteer",
+          "ours": true,
+          "posted": false
+        }
+      ]
+    }
+  ]
+}
